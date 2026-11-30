@@ -26,6 +26,11 @@ const nextConfig: NextConfig = {
         destination: "/solution-hub",
         permanent: true,
       },
+      {
+        source: "/apply",
+        destination: "/careers",
+        permanent: true,
+      },
     ];
   },
 };

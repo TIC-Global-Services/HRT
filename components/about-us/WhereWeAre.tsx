@@ -111,7 +111,7 @@ export default function WhereWeAre({
 
             <p className="inline-flex items-center gap-2 text-[#E56A1E] font-geist-mono text-xs font-semibold tracking-wider uppercase mb-2.5">
               <span className="w-1.5 h-1.5 rounded-full bg-[#E56A1E]" />
-              CAREERS AT CLARIPA
+              Join the HRT Talent Network
             </p>
             <h3
               id="careers-notice-title"
@@ -120,15 +120,15 @@ export default function WhereWeAre({
               {noOpeningsMessage}
             </h3>
             <p className="font-sora text-sm text-[#62737A] leading-relaxed mb-6">
-              Thank you for your interest in joining Team Claripa. Please check back later or connect with us if you would like to stay in touch for future roles.
+              We are always looking to connect with talented professionals who are passionate about what they do and ready for their next career opportunity. Share your profile with us and become a part of the HRT Talent Network. We will reach out when an opportunity aligns with your experience, skills and aspirations.
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
               <Link
-                href="/contact-us"
+                href="/careers"
                 className="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-[#1C4E5B] hover:bg-[#143B45] text-white font-geist-mono text-xs font-medium uppercase tracking-wider transition-colors"
               >
-                Contact Us
+                Apply Now
               </Link>
               <button
                 type="button"

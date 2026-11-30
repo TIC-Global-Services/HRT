@@ -386,7 +386,7 @@ const Footer: React.FC = () => {
                   </li>
                   <li>
                     <Link
-                      href="/contact-us"
+                      href="/careers"
                       className="text-white/90 hover:text-white transition-colors"
                     >
                       Careers
