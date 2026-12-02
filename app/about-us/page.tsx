@@ -18,7 +18,7 @@ export default function AboutUsPage() {
       <AboutHero />
 
       {/* 2. From an idea to a platform Timeline (Image 2) */}
-      <OurStoryTimeline />
+      {/* <OurStoryTimeline /> */}
 
       {/* 3. What Drives Us: Overview, Mission, Vision & 4 Core Values (Image 3) */}
       <MissionVision />

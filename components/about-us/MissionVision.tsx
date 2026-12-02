@@ -96,9 +96,9 @@ export default function MissionVision({
   overviewText = "Claripa is an AI-powered workforce intelligence platform that transforms people data into meaningful insights, helping organisations understand performance, strengthen alignment, and make informed people decisions.",
   imageSrc = "/next-evolve.png",
   missionKicker = "OUR MISSION",
-  missionText = "To connect workforce data, performance signals, and AI-driven insights into a unified intelligence platform that enables organisations to improve performance, align individual contributions with business goals, and make smarter, evidence-based people decisions.",
+  missionText = "Through our conversations with CEOs and CHROs, we recognized a recurring challenge — Performance Management was one of the most critical priorities for organizations, yet one of the most difficult to translate into meaningful action.",
   visionKicker = "OUR VISION",
-  visionText = "To make performance intelligence the foundation of better people decisions.",
+  visionText = "At HRT Consulting, we partner with organizations to translate business priorities into effective people strategies through practical HR expertise, thoughtful consulting, technology and solutions that create measurable impact. Our expertise spans Talent Acquisition, Talent Management, Compensation & Benefits, HR Strategy, HR Business Partnering, HR Operations and Performance Management.",
   values = defaultValues,
 }: MissionVisionProps) {
   // Map values to mobile timeline items
@@ -169,7 +169,7 @@ export default function MissionVision({
           <span className="font-geist-mono text-xl sm:text- text-[#96AAB2] tracking-wider uppercase mb-3.5 block font-medium">
             {missionKicker}
           </span>
-          <p className="font-sora text-sm sm:text-sm text-white/90 leading-relaxed font-normal">
+          <p className="font-sora text-sm sm:text-xl text-white/90 leading-relaxed font-normal">
             {missionText}
           </p>
         </article>
@@ -179,7 +179,7 @@ export default function MissionVision({
           <span className="font-geist-mono text-xs sm:text-sm text-[#62737A] tracking-wider uppercase mb-3.5 block font-medium">
             {visionKicker}
           </span>
-          <p className="font-sora text-xs sm:text-sm text-[#002E40] leading-relaxed font-normal">
+          <p className="font-sora text-xs sm:text-xl text-[#002E40] leading-relaxed font-normal">
             {visionText}
           </p>
         </article>

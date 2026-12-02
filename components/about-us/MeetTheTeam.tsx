@@ -50,48 +50,29 @@ const defaultTeamMembers: TeamMember[] = [
     linkedinUrl: "https://www.linkedin.com/in/poonam-dhanavati-3591755/",
     bio: "Responsible for driving business growth, managing client relationships, and leading the firm's overall strategic direction to achieve organizational goals.",
   },
-  {
-    name: "Kalyanee Khele",
-    role: "Senior Human Resource Consultant",
-    imageSrc: "/founding_members/Kalyanee_Khele.png",
-    linkedinUrl: "https://www.linkedin.com/in/kalyani-khele-00aa1b56/",
-    bio: "Provides strategic HR guidance, supports talent management and organizational development, and advises on HR policies and practices to improve employee performance, strengthen workforce effectiveness, and align people strategies with business goals.",
-  },
-  {
-    name: "Namrata Singh",
-    role: "Product Analyst",
-    imageSrc: "/founding_members/Namrata_Singh.png",
-    linkedinUrl: "https://www.linkedin.com/in/-namratasingh",
-    bio: "Drives product discovery and improvement by analyzing user needs, defining requirements, and evaluating product performance. Contributes to the development of Claripa, an AI-powered performance management platform, to strengthen goal alignment, workforce insights, and organizational performance.",
-  },
-  {
-    name: "Pranav Nalawade",
-    role: "Artificial Intelligence Engineer",
-    imageSrc: "/founding_members/Pranav_Nalawade.png",
-    linkedinUrl: "https://www.linkedin.com/in/pranav-nalawade",
-    bio: "Responsible for developing, training, testing, and deploying AI/ML models, preparing and processing datasets, and improving model accuracy. Contributes to integrating AI solutions into applications and enhancing product capabilities through intelligent automation and data-driven insights.",
-  },
-  {
-    name: "Tanvi Ingale",
-    role: "Senior Talent Acquisition Specialist",
-    imageSrc: "/founding_members/Tanvi_Ingale.png",
-    linkedinUrl: "https://www.linkedin.com/in/tanvi-ingale-9a2ab326a/",
-    bio: "Leads end-to-end recruitment, develops talent acquisition strategies, and manages candidate and stakeholder relationships to attract top talent. Focuses on aligning hiring practices with organizational goals and ensuring an efficient recruitment process.",
-  },
-  {
-    name: "Hardik Parikh",
-    role: "Full Stack Engineer",
-    imageSrc: "/founding_members/Hardik_Parikh.png",
-    linkedinUrl: "https://www.linkedin.com/in/hardik-parikh-784112249",
-    bio: "Responsible for designing, developing, testing, and maintaining end-to-end web applications. Works across frontend and backend systems, develops REST APIs, manages databases, integrates third-party services, and deploys applications.",
-  },
-  {
-    name: "Aakash Saxena",
-    role: "Test Engineer",
-    imageSrc: "/founding_members/Aakash_Saxena.png",
-    linkedinUrl: "https://www.linkedin.com/in/akash-saxena-qa",
-    bio: "Responsible for performing manual and automated testing to ensure software quality, identify defects, validate functionality, and improve reliability. Focuses on quality assurance to ensure the delivery of high-quality, reliable products that meet customer expectations.",
-  },
+ 
+
+  // {
+  //   name: "Tanvi Ingale",
+  //   role: "Senior Talent Acquisition Specialist",
+  //   imageSrc: "/founding_members/Tanvi_Ingale.png",
+  //   linkedinUrl: "https://www.linkedin.com/in/tanvi-ingale-9a2ab326a/",
+  //   bio: "Leads end-to-end recruitment, develops talent acquisition strategies, and manages candidate and stakeholder relationships to attract top talent. Focuses on aligning hiring practices with organizational goals and ensuring an efficient recruitment process.",
+  // },
+  // {
+  //   name: "Hardik Parikh",
+  //   role: "Full Stack Engineer",
+  //   imageSrc: "/founding_members/Hardik_Parikh.png",
+  //   linkedinUrl: "https://www.linkedin.com/in/hardik-parikh-784112249",
+  //   bio: "Responsible for designing, developing, testing, and maintaining end-to-end web applications. Works across frontend and backend systems, develops REST APIs, manages databases, integrates third-party services, and deploys applications.",
+  // },
+  // {
+  //   name: "Aakash Saxena",
+  //   role: "Test Engineer",
+  //   imageSrc: "/founding_members/Aakash_Saxena.png",
+  //   linkedinUrl: "https://www.linkedin.com/in/akash-saxena-qa",
+  //   bio: "Responsible for performing manual and automated testing to ensure software quality, identify defects, validate functionality, and improve reliability. Focuses on quality assurance to ensure the delivery of high-quality, reliable products that meet customer expectations.",
+  // },
 ];
 
 export default function MeetTheTeam({
@@ -146,7 +127,7 @@ export default function MeetTheTeam({
       </div>
 
       {/* Team Cards Grid (3 cards per row, bottom row centered) */}
-      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-2 sm:gap-7 max-w-6xl mx-auto">
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 gap-2 sm:gap-7 max-w-6xl mx-auto">
         {members.map((member, index) => {
           // Centering bottom row on 3-column layout
           const remainder = members.length % 3;

@@ -23,34 +23,34 @@ const navItems: NavItem[] = [
   {
     label: "Solutions",
     href: "/solution-hub",
-    children: [
-      {
-        title: "align goals and improve performance",
-        // description: "Explore all people intelligence and decision solutions",
-        href: "/solution-details/align-goals-and-improve-performance",
-        // icon: <Users className="w-4 h-4 text-[#F06A25]" />,
-      },
-      {
-        title: "track tasks and execution",
-        href: "/solution-details/track-tasks-and-execution",
-      },
-      {
-        title: "support employee development",
-        href: "/solution-details/support-employee-development",
-      },
-      {
-        title: "empower managers",
-        href: "/solution-details/empower-managers",
-      },
-      {
-        title: "gain workforce performance insights",
-        href: "/solution-details/gain-workforce-performance-insights",
-      },
-      {
-        title: "improve performance by development",
-        href: "/solution-details/improve-performance-by-development",
-      },
-    ],
+    // children: [
+    //   {
+    //     title: "align goals and improve performance",
+    //     // description: "Explore all people intelligence and decision solutions",
+    //     href: "/solution-details/align-goals-and-improve-performance",
+    //     // icon: <Users className="w-4 h-4 text-[#F06A25]" />,
+    //   },
+    //   {
+    //     title: "track tasks and execution",
+    //     href: "/solution-details/track-tasks-and-execution",
+    //   },
+    //   {
+    //     title: "support employee development",
+    //     href: "/solution-details/support-employee-development",
+    //   },
+    //   {
+    //     title: "empower managers",
+    //     href: "/solution-details/empower-managers",
+    //   },
+    //   {
+    //     title: "gain workforce performance insights",
+    //     href: "/solution-details/gain-workforce-performance-insights",
+    //   },
+    //   {
+    //     title: "improve performance by development",
+    //     href: "/solution-details/improve-performance-by-development",
+    //   },
+    // ],
   },
   {
     label: "Platform",
@@ -177,21 +177,42 @@ const Navabar: React.FC = () => {
         className="w-full transition-all font-geist-mono duration-200 py-3.5 bg-transparent border-none shadow-none"
       >
         <div className="px-4 sm:px-6 lg:px-[5%] flex items-center justify-between">
-          {/* Brand Logo */}
+          {/* Brand Logo (transitions to glowing Home pill on hover) */}
           <Link
             href="/"
-            className="flex items-center gap-2 group transition-opacity hover:opacity-95 shrink-0"
+            className="relative flex items-center gap-2 group shrink-0 rounded-[10px] focus-visible:outline-none"
             aria-label="Claripa - Home"
           >
             <div className="relative h-7 sm:h-11 w-auto aspect-[3.57/1]">
+              {/* Default Claripa Logo */}
               <Image
                 src="/claripa_logo.png"
                 alt="Claripa Logo"
                 fill
                 priority
                 sizes="(max-width: 768px) 130px, 160px"
-                className="object-cover"
+                className="object-cover transition-all duration-300 group-hover:opacity-0 group-hover:scale-95 group-focus-visible:opacity-0 group-focus-visible:scale-95"
               />
+
+              {/* Outer Blue Glow Halo */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-1 rounded-[14px] bg-gradient-to-r from-[#0095D9] via-[#34B6EC] to-[#87D6F8] opacity-0 blur-md transition-opacity duration-300 group-hover:opacity-75 group-focus-visible:opacity-75"
+              />
+
+              {/* Hover State: Blue Gradient Pill + Glowing White Home Icon */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 flex items-center justify-center rounded-[10px] bg-gradient-to-r from-[#0095D9] via-[#34B6EC] to-[#87D6F8] opacity-0 scale-95 shadow-[0_0_20px_rgba(0,149,217,0.55),0_0_32px_rgba(135,214,248,0.45)] transition-all duration-300 group-hover:opacity-100 group-hover:scale-100 group-focus-visible:opacity-100 group-focus-visible:scale-100"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                  className="h-4 w-4 sm:h-6 sm:w-6 text-white drop-shadow-[0_0_8px_rgba(255,255,255,0.9)] transition-transform duration-300 group-hover:scale-110"
+                >
+                  <path d="M12 3.172a1 1 0 0 1 .68.267l8.25 7.625a.75.75 0 0 1-.51 1.301H19v7.135A1.5 1.5 0 0 1 17.5 21h-3.25a.5.5 0 0 1-.5-.5v-5a.75.75 0 0 0-.75-.75h-2a.75.75 0 0 0-.75.75v5a.5.5 0 0 1-.5.5H6.5A1.5 1.5 0 0 1 5 19.5v-7.135H3.58a.75.75 0 0 1-.51-1.301l8.25-7.625A1 1 0 0 1 12 3.172Z" />
+                </svg>
+              </span>
             </div>
           </Link>
 
