@@ -24,7 +24,7 @@ export default function AboutUsPage() {
       <MissionVision />
 
       {/* 4. Real-world Impact Stats: 50+, 3+, 30+ (Image 4) */}
-      <AboutImpact />
+      {/* <AboutImpact /> */}
 
       {/* 5. Our People and Culture Team Grid (Image 5) */}
       <MeetTheTeam />

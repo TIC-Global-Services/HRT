@@ -4,6 +4,7 @@ import SolutionOutcomes from "./SolutionOutcomes";
 import BetterPeople from "./BetterPeople";
 import ThreeWays from "./ThreeWays";
 import PerformanceJorney from "./PerformanceJorney";
+import Outcomes from "./Outcomes";
 
 export default function SolutionHubContent() {
   return (
@@ -12,7 +13,8 @@ export default function SolutionHubContent() {
       <SolutionFinder />
       <ThreeWays/>
       <PerformanceJorney/>
-      <SolutionOutcomes />
+      {/* <SolutionOutcomes /> */}
+      <Outcomes />
       <BetterPeople/>
     </div>
   );

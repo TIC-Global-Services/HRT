@@ -127,7 +127,7 @@ export default function MeetTheTeam({
       </div>
 
       {/* Team Cards Grid (3 cards per row, bottom row centered) */}
-      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-2 gap-2 sm:gap-7 max-w-6xl mx-auto">
+      <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-7">
         {members.map((member, index) => {
           // Centering bottom row on 3-column layout
           const remainder = members.length % 3;
@@ -135,17 +135,17 @@ export default function MeetTheTeam({
           const isSecondLast = index === members.length - 2;
 
           let centeringClass = "";
-          if (remainder === 1 && isLast) {
-            // When 1 card is left on the bottom row, center it in the middle column
-            centeringClass = "lg:col-start-2";
-          } else if (remainder === 2) {
-            // When 2 cards are left on the bottom row, shift both by half column + half gap
-            if (isSecondLast) {
-              centeringClass = "lg:col-start-1 lg:translate-x-[calc(50%+14px)]";
-            } else if (isLast) {
-              centeringClass = "lg:col-start-2 lg:translate-x-[calc(50%+14px)]";
-            }
-          }
+          // if (remainder === 1 && isLast) {
+          //   // When 1 card is left on the bottom row, center it in the middle column
+          //   centeringClass = "lg:col-start-2";
+          // } else if (remainder === 2) {
+          //   // When 2 cards are left on the bottom row, shift both by half column + half gap
+          //   if (isSecondLast) {
+          //     centeringClass = "lg:col-start-1 lg:translate-x-[calc(50%+14px)]";
+          //   } else if (isLast) {
+          //     centeringClass = "lg:col-start-2 lg:translate-x-[calc(50%+14px)]";
+          //   }
+          // }
 
           return (
             <article

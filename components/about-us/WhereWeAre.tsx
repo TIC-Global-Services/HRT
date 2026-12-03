@@ -16,10 +16,10 @@ export interface WhereWeAreProps {
 
 export default function WhereWeAre({
   badgeText = "CAREER",
-  heading = "Shape the Future of Work with Claripa",
+  heading = "Join the HRT \nTalent Network",
   ctaText = "BEGIN A CAREER WITH US",
   noOpeningsMessage = "We don’t have any openings for now.",
-  imageSrc = "/along-with-team-claripa.png",
+  imageSrc = "/join_claripa.png",
   imageAlt = "Claripa team together in the office",
 }: WhereWeAreProps) {
   const [isOpeningsModalOpen, setIsOpeningsModalOpen] = useState(false);
@@ -60,7 +60,7 @@ export default function WhereWeAre({
         />
 
         {/* Frosted Glass "CAREER" Badge */}
-        <div className="absolute top-4 left-4 sm:top-6 sm:left-6 md:top-7 md:left-7 z-10">
+        {/* <div className="absolute top-4 left-4 sm:top-6 sm:left-6 md:top-7 md:left-7 z-10">
           <button
             type="button"
             onClick={() => setIsOpeningsModalOpen(true)}
@@ -68,18 +68,23 @@ export default function WhereWeAre({
           >
             {badgeText}
           </button>
-        </div>
+        </div> */}
 
         {/* Bottom Overlay Content: Careers Heading + CTA Button */}
         <div className="absolute inset-x-0 bottom-0 z-10 p-5 sm:p-7 md:p-9 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <h2 className="font-sora text-white text-xl sm:text-3xl md:text-4xl lg:text-[42px] font-normal tracking-tight leading-[1.12] max-w-lg drop-shadow-xs">
+          <div className="flex flex-col">
+            <h2 className="font-sora text-white text-xl sm:text-3xl md:text-4xl lg:text-[46px] font-semibold tracking-tight leading-[1.12] whitespace-pre-line drop-shadow-xs">
             {heading}
           </h2>
+          <p className="text-[#ECE9E3] font-normal max-w-3xl mt-2 font-sora tracking-tight">
+            We are always looking to connect with talented professionals who are passionate about what they do and ready for their next career opportunity. Share your profile with us and become a part of the HRT Talent Network. We will reach out when an opportunity aligns with your experience, skills and aspirations
+          </p>
+          </div>
 
           <button
             type="button"
             onClick={() => setIsOpeningsModalOpen(true)}
-            className="inline-flex items-center justify-center gap-2 self-start sm:self-end px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-white/20 hover:bg-white text-white hover:text-[#002E40] backdrop-blur-md border border-white/45 font-geist-mono text-[11px] sm:text-xs font-semibold tracking-wider uppercase transition-all duration-200 shadow-sm cursor-pointer shrink-0"
+            className="inline-flex items-center justify-center gap-2 self-start sm:self-end px-5 sm:px-6 py-2.5 sm:py-3 rounded-full bg-[#254F5F66] hover:bg-white text-white hover:text-[#002E40] backdrop-blur-md border border-[#254F5F80] font-geist-mono text-[11px] sm:text-xs font-semibold tracking-wider uppercase transition-all duration-200 shadow-sm cursor-pointer shrink-0"
           >
             <span>{ctaText}</span>
             <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />

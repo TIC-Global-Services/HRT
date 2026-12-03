@@ -16,6 +16,9 @@ export * from "./CompareModel";
 export { default as PerformanceJorney } from "./PerformanceJorney";
 export * from "./PerformanceJorney";
 
+export { default as Outcomes } from "./Outcomes";
+export * from "./Outcomes";
+
 export { default as SolutionHubContent } from "./SolutionHubContent";
 export { default } from "./SolutionHubContent";
 
