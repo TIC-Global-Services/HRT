@@ -17,7 +17,7 @@ export default function BetterPeople() {
       eyebrow="REAL WORLD IMPACTS"
       headingLines={["Better people decisions.", "Measurable outcomes."]}
       description="Discover how organisations use workforce intelligence to identify risks earlier, improve performance visibility and make more timely decisions about their people."
-      ctaLabel="READ MORE CASE STUDIES"
+      ctaLabel="READ MORE SUCCESS STUDIES"
       ctaHref="/insight"
     />
   );

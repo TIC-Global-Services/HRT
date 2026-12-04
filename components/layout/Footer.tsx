@@ -6,7 +6,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import MakeYourNextMove from "@/components/shared/MakeYourNextMove";
-import FlutedGlassBackground from "@/components/home/HeroBackground";
+import FlutedGlassBackground from "@/components/shared/FlutedGlassBackground";
 import BlurText from "@/components/ui/BlurText";
 import { defaultSolution, getSolutionBySlug } from "@/data/solutions";
 

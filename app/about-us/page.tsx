@@ -1,6 +1,8 @@
 import AboutHero from "@/components/about-us/AboutHero";
 import AboutImpact from "@/components/about-us/AboutImpact";
+import AboutStory from "@/components/about-us/AboutStory";
 import DottedWorldMap from "@/components/about-us/DottedWorldMap";
+import HRCapabilities from "@/components/about-us/HRCapabilities";
 import MeetTheTeam from "@/components/about-us/MeetTheTeam";
 import MissionVision from "@/components/about-us/MissionVision";
 import OurStoryTimeline from "@/components/about-us/OurStoryTimeline";
@@ -17,6 +19,9 @@ export default function AboutUsPage() {
       {/* 1. Hero with Photography & Meet the Team action (Image 1) */}
       <AboutHero />
 
+      {/* Story paragraphs that colour in as you scroll */}
+      <AboutStory />
+
           {/* 2. From an idea to a platform Timeline (Image 2) */}
       {/* <OurStoryTimeline /> */}
 
@@ -27,6 +32,9 @@ export default function AboutUsPage() {
       {/* <AboutImpact /> */}
 
       {/* 5. Our People and Culture Team Grid (Image 5) */}
+      <HRCapabilities />
+
+      {/* Team cards */}
       <MeetTheTeam />
 
       {/* 6. Where We Are: Offices and Teams */}

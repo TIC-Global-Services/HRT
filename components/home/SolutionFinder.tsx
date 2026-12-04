@@ -1,7 +1,15 @@
 "use client";
 
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
+import {
+  AnimatePresence,
+  motion,
+  MotionConfig,
+  useMotionValue,
+  useSpring,
+  type Variants,
+} from "motion/react";
 import {
   ArrowRight,
   Check,
@@ -258,10 +266,6 @@ function SolutionFinderCard({
   index,
   onSelect,
 }: SolutionFinderCardProps) {
-  const cardRef = useRef<HTMLButtonElement>(null);
-  const [isHovered, setIsHovered] = useState(false);
-  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
-
   const iconKey =
     solution.iconKey || FALLBACK_ICONS[index % FALLBACK_ICONS.length];
   const Icon = ICON_MAP[iconKey] || Search;
@@ -269,39 +273,61 @@ function SolutionFinderCard({
   const kickerLabel =
     solution.kicker || solution.tags.split(",")[0]?.trim() || "APPROACH";
 
-  const updateCursorPosition = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const rect = cardRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    setCursorPos({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
+  const [isHovered, setIsHovered] = useState(false);
+  const cursorX = useMotionValue(0);
+  const cursorY = useMotionValue(0);
+  const pillX = useSpring(cursorX, { stiffness: 600, damping: 40, mass: 0.5 });
+  const pillY = useSpring(cursorY, { stiffness: 600, damping: 40, mass: 0.5 });
+
+  // Visibility is driven by pointer events (not CSS :hover) so the real cursor
+  // is only hidden once the pill has a position to replace it with.
+  const trackPointer = (e: React.PointerEvent<HTMLButtonElement>) => {
+    if (e.pointerType !== "mouse") return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    cursorX.set(x);
+    cursorY.set(y);
+    if (!isHovered) {
+      // Appear under the cursor instead of flying in from the last position
+      pillX.jump(x);
+      pillY.jump(y);
+      setIsHovered(true);
+    }
   };
 
   return (
-    <button
-      ref={cardRef}
+    <motion.button
       type="button"
       onClick={onSelect}
-      onMouseEnter={(e) => {
-        updateCursorPosition(e);
-        setIsHovered(true);
-      }}
-      onMouseMove={updateCursorPosition}
-      onMouseLeave={() => setIsHovered(false)}
-      className="group relative flex flex-col shrink-0 md:shrink w-[86vw] max-w-[360px] md:max-w-none md:w-auto snap-center text-left rounded-[22px] sm:rounded-[24px] bg-white border border-[#EAE8E3] p-6 sm:p-7 lg:p-8 min-h-[260px] sm:min-h-[290px] lg:min-h-[310px] shadow-[0_2px_12px_rgba(0,0,0,0.025)] transition-all duration-300 hover:border-brand-orange hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange cursor-pointer md:hover:cursor-none"
+      onPointerEnter={trackPointer}
+      onPointerMove={trackPointer}
+      onPointerLeave={() => setIsHovered(false)}
+      // Cards rise in one after another across each row as they scroll into view
+      initial={{ opacity: 0, y: 40 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.6, delay: (index % 3) * 0.12, ease: [0.22, 1, 0.36, 1] }}
+      className={`group relative flex flex-col hover:z-10 shrink-0 md:shrink w-[86vw] max-w-[360px] md:max-w-none md:w-auto snap-center text-left rounded-[22px] sm:rounded-[24px] bg-white border border-[#EAE8E3] p-6 sm:p-7 lg:p-8 min-h-[260px] sm:min-h-[290px] lg:min-h-[310px] shadow-[0_2px_12px_rgba(0,0,0,0.025)] transition-[translate,box-shadow,border-color] duration-300 ease-out hover:-translate-y-1.5 hover:border-brand-orange hover:shadow-[0_18px_40px_rgba(248,114,12,0.14)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange cursor-pointer ${
+        isHovered ? "md:cursor-none" : ""
+      }`}
     >
-      {/* Inner Content Wrapper (reduces opacity on desktop hover when Explore pill appears) */}
-      <div className="flex flex-col justify-between flex-1 w-full transition-opacity duration-300 md:group-hover:opacity-25 md:group-focus-visible:opacity-25">
+      {/* Warm wash that fades in behind the content on hover */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 rounded-[inherit] bg-gradient-to-br from-transparent via-transparent to-[#FFF1E6] opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-visible:opacity-100"
+      />
+
+      <div className="relative flex flex-col justify-between flex-1 w-full">
         {/* Top Row: Soft Peach Icon Badge (Left) + 40px Geist Mono Number (Right) */}
         <div className="flex items-start justify-between w-full gap-4">
-          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#FFF3EA] border border-[#FFE5D1] text-brand-orange flex items-center justify-center shrink-0">
+          <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#FFF3EA] border border-[#FFE5D1] text-brand-orange flex items-center justify-center shrink-0 transition-all duration-300 group-hover:bg-brand-orange group-hover:border-brand-orange group-hover:text-white group-hover:-rotate-6 group-hover:scale-110">
             <Icon className="w-5 h-5" strokeWidth={1.75} aria-hidden="true" />
           </div>
 
           <span
             aria-hidden="true"
-            className="font-geist-mono text-[28px] sm:text-[34px] lg:text-[40px] font-normal text-[#B8BFC2] tracking-tight tabular-nums leading-none select-none"
+            className="font-geist-mono text-[28px] sm:text-[34px] lg:text-[40px] font-normal text-[#B8BFC2] tracking-tight tabular-nums leading-none select-none transition-colors duration-300 group-hover:text-brand-orange"
           >
             {stepNumber}
           </span>
@@ -329,22 +355,22 @@ function SolutionFinderCard({
         </div>
       </div>
 
-      {/* Floating Cursor-Following Explore Button (Desktop Hover) */}
-      <span
+      {/* Explore pill that takes the place of the cursor (desktop) */}
+      <motion.span
         aria-hidden="true"
-        style={{
-          transform: `translate3d(${cursorPos.x}px, ${cursorPos.y}px, 0) translate(-50%, -50%) scale(${
-            isHovered ? 1 : 0.8
-          })`,
-        }}
-        className={`hidden md:inline-flex items-center gap-1.5 pointer-events-none absolute top-0 left-0 z-20 rounded-full bg-brand-orange text-white px-5 py-2.5 font-geist-mono text-xs font-semibold uppercase tracking-wider shadow-[0_12px_28px_rgba(248,114,12,0.42)] transition-opacity duration-150 ${
-          isHovered ? "opacity-100" : "opacity-0"
-        }`}
+        style={{ x: pillX, y: pillY }}
+        className="pointer-events-none absolute top-0 left-0 z-20 hidden md:block"
       >
-        <span>Explore</span>
-        <ArrowRight className="w-3.5 h-3.5" />
-      </span>
-    </button>
+        <span
+          className={`absolute flex -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 whitespace-nowrap rounded-full bg-brand-orange px-5 py-2.5 font-geist-mono text-xs font-semibold uppercase tracking-wider text-white shadow-[0_12px_28px_rgba(248,114,12,0.42)] transition-[opacity,scale] duration-200 ease-out ${
+            isHovered ? "opacity-100 scale-100" : "opacity-0 scale-50"
+          }`}
+        >
+          Explore
+          <ArrowRight className="w-3.5 h-3.5" />
+        </span>
+      </motion.span>
+    </motion.button>
   );
 }
 
@@ -352,6 +378,33 @@ interface SolutionDetailModalProps {
   item: { solution: SolutionItem; index: number };
   onClose: () => void;
 }
+
+const EASE_OUT = [0.22, 1, 0.36, 1] as const;
+
+const overlayVariants: Variants = {
+  hidden: { opacity: 0, transition: { duration: 0.25, delay: 0.05 } },
+  show: { opacity: 1, transition: { duration: 0.3 } },
+};
+
+const panelVariants: Variants = {
+  hidden: { opacity: 0, y: 40, scale: 0.95, transition: { duration: 0.25, ease: "easeIn" } },
+  show: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    transition: { duration: 0.55, ease: EASE_OUT, delayChildren: 0.15, staggerChildren: 0.05 },
+  },
+};
+
+const photoVariants: Variants = {
+  hidden: { scale: 1.15 },
+  show: { scale: 1, transition: { duration: 1.1, ease: EASE_OUT } },
+};
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 14 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.45, ease: EASE_OUT } },
+};
 
 function SolutionDetailModal({ item, onClose }: SolutionDetailModalProps) {
   const { solution, index } = item;
@@ -386,15 +439,21 @@ function SolutionDetailModal({ item, onClose }: SolutionDetailModalProps) {
   }, [onClose]);
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#001A24]/60 backdrop-blur-xs animate-in fade-in duration-150"
+    <motion.div
+      variants={overlayVariants}
+      initial="hidden"
+      animate="show"
+      exit="hidden"
+      data-lenis-prevent
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-[#001A24]/60 backdrop-blur-xs"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="solution-modal-title"
     >
-      <div
-        className="relative w-full max-w-6xl max-h-[92vh] overflow-y-auto md:overflow-hidden rounded-[22px] sm:rounded-[26px] bg-white border border-[#EAE8E3] shadow-2xl animate-in zoom-in-95 duration-150 grid grid-cols-1 md:grid-cols-[46%_54%]"
+      <motion.div
+        variants={panelVariants}
+        className="relative w-full max-w-6xl max-h-[92vh] overflow-y-auto md:overflow-hidden rounded-[22px] sm:rounded-[26px] bg-white border border-[#EAE8E3] shadow-2xl grid grid-cols-1 md:grid-cols-[46%_54%]"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Close Button */}
@@ -408,7 +467,8 @@ function SolutionDetailModal({ item, onClose }: SolutionDetailModalProps) {
         </button>
 
         {/* Left Column: Full-bleed Photo */}
-        <div className="relative h-56 sm:h-68 md:h-auto md:min-h-[540px] w-full bg-[#1E293B]">
+        <div className="relative h-56 sm:h-68 md:h-auto md:min-h-[540px] w-full overflow-hidden bg-[#1E293B]">
+          <motion.div variants={photoVariants} className="absolute inset-0">
           <Image
             src={modalData.imageSrc}
             alt={modalData.imageAlt}
@@ -417,42 +477,44 @@ function SolutionDetailModal({ item, onClose }: SolutionDetailModalProps) {
             sizes="(max-width: 768px) 100vw, 460px"
             className="object-cover object-center"
           />
+          </motion.div>
         </div>
 
         {/* Right Column: Phase Details */}
         <div className="flex flex-col justify-between p-6 sm:p-8 lg:p-9 bg-white md:max-h-[92vh] md:overflow-y-auto">
           <div>
             {/* Eyebrow */}
-            <div className="inline-flex items-center gap-2 font-geist-mono text-[11px] sm:text-xs font-semibold tracking-wider text-brand-orange uppercase pr-8">
+            <motion.div variants={itemVariants} className="inline-flex items-center gap-2 font-geist-mono text-[11px] sm:text-xs font-semibold tracking-wider text-brand-orange uppercase pr-8">
               <span className="w-1.5 h-1.5 rounded-full bg-brand-orange shadow-[0_0_8px_rgba(248,114,12,0.55)] shrink-0" />
               <span>{modalData.phaseEyebrow}</span>
-            </div>
+            </motion.div>
 
             {/* Modal Headline */}
-            <h3
+            <motion.h3
+              variants={itemVariants}
               id="solution-modal-title"
               className="mt-2.5 font-sora text-xl sm:text-2xl lg:text-[36px] font-normal tracking-[-0.03em] leading-[1.18] text-[#254F5F] whitespace-pre-line pr-3"
             >
               {modalData.headline}
-            </h3>
+            </motion.h3>
 
             {/* Intro Paragraph */}
-            <p className="mt-3 font-sora font-normal text-xs sm:text-base leading-[1.2] text-[#62737A] whitespace-pre-line">
+            <motion.p variants={itemVariants} className="mt-3 font-sora font-normal text-xs sm:text-base leading-[1.2] text-[#62737A] whitespace-pre-line">
               {modalData.intro}
-            </p>
+            </motion.p>
 
             {/* WHAT WE DO Divider */}
-            <div className="mt-5 mb-3.5 flex items-center gap-3">
+            <motion.div variants={itemVariants} className="mt-5 mb-3.5 flex items-center gap-3">
               <span className="font-geist-mono text-[10px] sm:text-sm font-semibold tracking-wider text-[#62737A] uppercase shrink-0">
                 WHAT WE DO
               </span>
               <span className="h-px flex-1 bg-[#EAE8E3]" aria-hidden="true" />
-            </div>
+            </motion.div>
 
             {/* Checklist Items */}
             <ul className="space-y-2.5">
               {modalData.whatWeDo.map((bullet, idx) => (
-                <li key={idx} className="flex items-start gap-2.5">
+                <motion.li variants={itemVariants} key={idx} className="flex items-start gap-2.5">
                   <span
                     aria-hidden="true"
                     className="mt-0.5 w-4 h-4 sm:w-[18px] sm:h-[18px] rounded-full bg-[#FFF0E5] text-brand-orange flex items-center justify-center shrink-0"
@@ -462,14 +524,14 @@ function SolutionDetailModal({ item, onClose }: SolutionDetailModalProps) {
                   <span className="font-sans text-xs sm:text-[14px] leading-[1.2] text-[#374B54]">
                     {bullet}
                   </span>
-                </li>
+                </motion.li>
               ))}
             </ul>
           </div>
 
           {/* Outcome Callout Box (rendered only when outcome is present) */}
           {modalData.outcome && (
-            <div className="mt-6 rounded-2xl bg-[#FFF4EB] border border-[#FCE1CB] p-4 sm:p-4.5 flex items-center gap-3.5 sm:gap-4">
+            <motion.div variants={itemVariants} className="mt-6 rounded-2xl bg-[#FFF4EB] border border-[#FCE1CB] p-4 sm:p-4.5 flex items-center gap-3.5 sm:gap-4">
               <div
                 aria-hidden="true"
                 className="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/85 border border-[#FADAC0] text-brand-orange flex items-center justify-center shrink-0"
@@ -485,11 +547,11 @@ function SolutionDetailModal({ item, onClose }: SolutionDetailModalProps) {
                   {modalData.outcome}
                 </p>
               </div>
-            </div>
+            </motion.div>
           )}
         </div>
-      </div>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 }
 
@@ -586,14 +648,16 @@ export default function SolutionFinder({
         onScroll={updateScrollState}
         className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 overflow-x-auto md:overflow-x-visible snap-x snap-mandatory scrollbar-none pb-4 md:pb-0 -mx-[5%] px-[5%] md:mx-0 md:px-0 w-auto md:w-full"
       >
-        {filteredSolutions.map((solution, index) => (
-          <SolutionFinderCard
-            key={`${solution.title}-${index}`}
-            solution={solution}
-            index={index}
-            onSelect={() => setSelectedSolution({ solution, index })}
-          />
-        ))}
+        <MotionConfig reducedMotion="user">
+          {filteredSolutions.map((solution, index) => (
+            <SolutionFinderCard
+              key={`${solution.title}-${index}`}
+              solution={solution}
+              index={index}
+              onSelect={() => setSelectedSolution({ solution, index })}
+            />
+          ))}
+        </MotionConfig>
       </div>
 
       {/* Pagination Indicator Dots (Mobile Only) */}
@@ -617,12 +681,16 @@ export default function SolutionFinder({
       </div>
 
       {/* Phase Detail Split Modal */}
-      {selectedSolution && (
-        <SolutionDetailModal
-          item={selectedSolution}
-          onClose={() => setSelectedSolution(null)}
-        />
-      )}
+      <MotionConfig reducedMotion="user">
+        <AnimatePresence>
+          {selectedSolution && (
+            <SolutionDetailModal
+              item={selectedSolution}
+              onClose={() => setSelectedSolution(null)}
+            />
+          )}
+        </AnimatePresence>
+      </MotionConfig>
     </section>
   );
 }

@@ -9,7 +9,9 @@ import {
   UploadCloud,
   FileText,
   X,
+  ArrowLeft,
   ArrowRight,
+  Check,
   CheckCircle2,
   Loader2,
   AlertCircle,
@@ -73,7 +75,74 @@ export const applicationFormSchema = z.object({
 
 export type ApplicationFormValues = z.infer<typeof applicationFormSchema>;
 
+const steps: { label: string; title: string; fields: (keyof ApplicationFormValues)[] }[] = [
+  { label: "Personal", title: "Personal Information", fields: ["fullName", "email", "phone", "location"] },
+  { label: "Resume", title: "Resume & Profile", fields: ["resume", "linkedinUrl", "additionalInfo"] },
+  { label: "Submit", title: "Consent & Submission", fields: ["consent"] },
+];
+
+// Panels stay mounted and are only hidden, so typed values and the chosen file survive going back
+const panelClass = (visible: boolean) =>
+  visible ? "animate-in fade-in slide-in-from-right-4 duration-300 motion-reduce:animate-none" : "hidden";
+
+function Stepper({ current, onSelect }: { current: number; onSelect: (step: number) => void }) {
+  return (
+    <ol className="mb-6 sm:mb-8 flex items-start">
+      {steps.map((step, index) => {
+        const done = index < current;
+        const active = index === current;
+
+        return (
+          <li key={step.label} className="relative flex flex-1 justify-center">
+            {index > 0 && (
+              <span
+                aria-hidden="true"
+                className="absolute top-[19px] right-[calc(50%+28px)] h-0.5 w-[calc(100%-56px)] overflow-hidden rounded-full bg-[#DCE3E6]"
+              >
+                <span
+                  className={`block h-full origin-left bg-[#F8720C] transition-transform duration-500 ${
+                    index <= current ? "scale-x-100" : "scale-x-0"
+                  }`}
+                />
+              </span>
+            )}
+            {/* Only finished steps can be revisited; moving forward goes through validation */}
+            <button
+              type="button"
+              onClick={() => onSelect(index)}
+              disabled={!done}
+              aria-current={active ? "step" : undefined}
+              className="flex flex-col items-center gap-2 enabled:cursor-pointer"
+            >
+              <span
+                className={`flex size-10 items-center justify-center rounded-full border-2 font-geist-mono text-sm font-semibold transition-colors duration-300 ${
+                  done
+                    ? "border-[#F8720C] bg-[#F8720C] text-white"
+                    : active
+                    ? "border-[#F8720C] bg-white text-[#F8720C] ring-4 ring-[#F8720C]/15"
+                    : "border-[#DCE3E6] bg-white text-[#8B9DA6]"
+                }`}
+              >
+                {done ? <Check className="size-5" strokeWidth={2.5} /> : index + 1}
+              </span>
+              <span
+                className={`font-geist-mono text-[11px] sm:text-xs font-semibold uppercase ${
+                  active || done ? "text-[#002E40]" : "text-[#8B9DA6]"
+                }`}
+              >
+                {step.label}
+              </span>
+            </button>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
+
 export default function ApplicationForm() {
+  const [step, setStep] = useState(0);
+  const topRef = useRef<HTMLDivElement>(null);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -85,6 +154,7 @@ export default function ApplicationForm() {
     register,
     handleSubmit,
     setValue,
+    trigger,
     reset,
     formState: { errors },
   } = useForm<ApplicationFormValues>({
@@ -171,8 +241,31 @@ export default function ApplicationForm() {
     }
   };
 
+  const goToStep = (target: number) => {
+    setStep(target);
+    // Bring the stepper back into view if the previous panel left the page scrolled past it
+    const top = topRef.current?.getBoundingClientRect().top ?? 0;
+    if (top < 0) window.scrollTo({ top: window.scrollY + top - 100, behavior: "smooth" });
+  };
+
+  const isLastStep = step === steps.length - 1;
+
+  const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!isLastStep) {
+      // Enter key and the Continue button both land here
+      if (await trigger(steps[step].fields, { shouldFocus: true })) goToStep(step + 1);
+      return;
+    }
+    await handleSubmit(onSubmit, (invalid) => {
+      const firstInvalid = steps.findIndex(({ fields }) => fields.some((field) => invalid[field]));
+      if (firstInvalid >= 0) goToStep(firstInvalid);
+    })();
+  };
+
   const handleResetForm = () => {
     reset();
+    setStep(0);
     setSelectedFile(null);
     setIsSubmitted(false);
     setSubmitError(null);
@@ -181,7 +274,7 @@ export default function ApplicationForm() {
   // SUCCESS STATE (Exact matching Image 3 + button to route to home page)
   if (isSubmitted) {
     return (
-      <div className="w-full max-w-3xl mx-auto py-10 px-4 sm:px-6 animate-in fade-in zoom-in-95 duration-300">
+      <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 animate-in fade-in zoom-in-95 duration-300">
         <div className="bg-[#EEF6F0] border border-[#CDE3D5] rounded-[24px] p-7 sm:p-10 shadow-xs">
           <div className="flex items-start gap-3 sm:gap-4 mb-4">
             <div className="w-10 h-10 rounded-full bg-[#1B5E20]/10 text-[#1B5E20] flex items-center justify-center shrink-0 mt-0.5">
@@ -232,7 +325,7 @@ export default function ApplicationForm() {
 
   // ACTIVE APPLICATION FORM (Matching Image 1 & Image 2)
   return (
-    <div className="w-full max-w-3xl mx-auto py-8 sm:py-12 px-4 sm:px-6">
+    <div ref={topRef} className="w-full max-w-3xl mx-auto px-4 sm:px-6">
       {submitError && (
         <div className="mb-6 p-4 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm flex items-center gap-3">
           <AlertCircle className="w-5 h-5 shrink-0 text-red-600" />
@@ -240,21 +333,24 @@ export default function ApplicationForm() {
         </div>
       )}
 
-      <form onSubmit={handleSubmit(onSubmit)} className="space-y-6 sm:space-y-8" noValidate>
-        {/* =========================================================================
-            CARD 1: 1. Personal Information (Matching Image 1)
-            ========================================================================= */}
-        <div className="bg-white rounded-2xl border border-gray-200/90 p-6 sm:p-8 shadow-xs">
+      <Stepper current={step} onSelect={goToStep} />
+
+      <form
+        onSubmit={handleFormSubmit}
+        className="bg-white rounded-[28px] border border-[#E3E8EA] p-6 sm:p-9 shadow-[0_18px_50px_-24px_rgba(0,46,64,0.18)] overflow-hidden"
+        noValidate
+      >
+        <div className={panelClass(step === 0)}>
           <div className="mb-5">
             <h2 className="font-sora text-lg sm:text-xl font-bold text-[#111827] tracking-tight">
-              1. Personal Information
+              {steps[0].title}
             </h2>
             <p className="font-sans text-sm text-[#6B7280] mt-1">
               Tell us a little about yourself.
             </p>
           </div>
 
-          <div className="space-y-4 sm:space-y-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
             {/* Full Name */}
             <div>
               <label
@@ -268,7 +364,7 @@ export default function ApplicationForm() {
                 type="text"
                 placeholder="Enter your full name"
                 {...register("fullName")}
-                className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-[#111827] placeholder:text-gray-400 focus:outline-none focus:ring-2 transition-all ${
+                className={`w-full px-4 py-3 rounded-xl border bg-[#FBFBFA] focus:bg-white text-sm text-[#111827] placeholder:text-gray-400 focus:outline-none focus:ring-2 transition-all ${
                   errors.fullName
                     ? "border-red-400 focus:border-red-500 focus:ring-red-100"
                     : "border-gray-300 focus:border-[#1C4E5B] focus:ring-[#1C4E5B]/15"
@@ -292,7 +388,7 @@ export default function ApplicationForm() {
                 type="email"
                 placeholder="Enter your email address"
                 {...register("email")}
-                className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-[#111827] placeholder:text-gray-400 focus:outline-none focus:ring-2 transition-all ${
+                className={`w-full px-4 py-3 rounded-xl border bg-[#FBFBFA] focus:bg-white text-sm text-[#111827] placeholder:text-gray-400 focus:outline-none focus:ring-2 transition-all ${
                   errors.email
                     ? "border-red-400 focus:border-red-500 focus:ring-red-100"
                     : "border-gray-300 focus:border-[#1C4E5B] focus:ring-[#1C4E5B]/15"
@@ -316,7 +412,7 @@ export default function ApplicationForm() {
                 type="tel"
                 placeholder="Enter your contact number"
                 {...register("phone")}
-                className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-[#111827] placeholder:text-gray-400 focus:outline-none focus:ring-2 transition-all ${
+                className={`w-full px-4 py-3 rounded-xl border bg-[#FBFBFA] focus:bg-white text-sm text-[#111827] placeholder:text-gray-400 focus:outline-none focus:ring-2 transition-all ${
                   errors.phone
                     ? "border-red-400 focus:border-red-500 focus:ring-red-100"
                     : "border-gray-300 focus:border-[#1C4E5B] focus:ring-[#1C4E5B]/15"
@@ -340,7 +436,7 @@ export default function ApplicationForm() {
                 type="text"
                 placeholder="City / State / Country"
                 {...register("location")}
-                className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-[#111827] placeholder:text-gray-400 focus:outline-none focus:ring-2 transition-all ${
+                className={`w-full px-4 py-3 rounded-xl border bg-[#FBFBFA] focus:bg-white text-sm text-[#111827] placeholder:text-gray-400 focus:outline-none focus:ring-2 transition-all ${
                   errors.location
                     ? "border-red-400 focus:border-red-500 focus:ring-red-100"
                     : "border-gray-300 focus:border-[#1C4E5B] focus:ring-[#1C4E5B]/15"
@@ -353,13 +449,10 @@ export default function ApplicationForm() {
           </div>
         </div>
 
-        {/* =========================================================================
-            CARD 2: 4. Resume & Profile (Matching Image 2)
-            ========================================================================= */}
-        <div className="bg-white rounded-2xl border border-gray-200/90 p-6 sm:p-8 shadow-xs">
+        <div className={panelClass(step === 1)}>
           <div className="mb-5">
             <h2 className="font-sora text-lg sm:text-xl font-bold text-[#111827] tracking-tight">
-              4. Resume & Profile
+              {steps[1].title}
             </h2>
           </div>
 
@@ -472,7 +565,7 @@ export default function ApplicationForm() {
                 type="url"
                 placeholder="Paste your LinkedIn profile URL"
                 {...register("linkedinUrl")}
-                className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-[#111827] placeholder:text-gray-400 focus:outline-none focus:ring-2 transition-all ${
+                className={`w-full px-4 py-3 rounded-xl border bg-[#FBFBFA] focus:bg-white text-sm text-[#111827] placeholder:text-gray-400 focus:outline-none focus:ring-2 transition-all ${
                   errors.linkedinUrl
                     ? "border-red-400 focus:border-red-500 focus:ring-red-100"
                     : "border-gray-300 focus:border-[#1C4E5B] focus:ring-[#1C4E5B]/15"
@@ -496,7 +589,7 @@ export default function ApplicationForm() {
                 rows={3}
                 placeholder="Anything else you would like us to know about your profile or career interests?"
                 {...register("additionalInfo")}
-                className={`w-full px-3.5 py-2.5 rounded-lg border text-sm text-[#111827] placeholder:text-gray-400 focus:outline-none focus:ring-2 transition-all resize-y ${
+                className={`w-full px-4 py-3 rounded-xl border bg-[#FBFBFA] focus:bg-white text-sm text-[#111827] placeholder:text-gray-400 focus:outline-none focus:ring-2 transition-all resize-y ${
                   errors.additionalInfo
                     ? "border-red-400 focus:border-red-500 focus:ring-red-100"
                     : "border-gray-300 focus:border-[#1C4E5B] focus:ring-[#1C4E5B]/15"
@@ -509,13 +602,10 @@ export default function ApplicationForm() {
           </div>
         </div>
 
-        {/* =========================================================================
-            CARD 3: 5. Consent & Submission (Matching Image 2)
-            ========================================================================= */}
-        <div className="bg-white rounded-2xl border border-gray-200/90 p-6 sm:p-8 shadow-xs">
+        <div className={panelClass(step === 2)}>
           <div className="mb-4">
             <h2 className="font-sora text-lg sm:text-xl font-bold text-[#111827] tracking-tight">
-              5. Consent & Submission
+              {steps[2].title}
             </h2>
             <p className="font-sans text-sm text-[#4B5563] mt-1">
               Before submitting, candidates should confirm the following:
@@ -540,34 +630,46 @@ export default function ApplicationForm() {
               </p>
             )}
           </div>
+        </div>
 
-          {/* Form Action Buttons */}
-          <div className="pt-6 sm:pt-8 border-t border-gray-100 mt-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#1C4E5B] hover:bg-[#143B45] disabled:bg-gray-400 text-white font-geist-mono text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all shadow-xs hover:shadow active:scale-[0.99] cursor-pointer disabled:cursor-not-allowed"
-            >
-              {isSubmitting ? (
-                <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Submitting...</span>
-                </>
-              ) : (
-                <>
-                  <span>Submit Profile</span>
-                  <ArrowRight className="w-4 h-4" />
-                </>
-              )}
-            </button>
-
+        {/* Step navigation */}
+        <div className="pt-6 border-t border-gray-100 mt-7 flex flex-col-reverse sm:flex-row sm:items-center justify-between gap-4">
+          {step === 0 ? (
             <Link
               href="/"
-              className="text-xs font-geist-mono text-[#62737A] hover:text-[#142938] uppercase tracking-wider text-center sm:text-right transition-colors"
+              className="text-xs font-geist-mono text-[#62737A] hover:text-[#142938] uppercase text-center transition-colors"
             >
               Cancel & Return Home
             </Link>
-          </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => goToStep(step - 1)}
+              disabled={isSubmitting}
+              className="inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full border border-[#D5DCDD] text-[#254F5F] hover:border-[#254F5F] font-geist-mono text-xs sm:text-sm font-semibold uppercase transition-colors cursor-pointer disabled:cursor-not-allowed"
+            >
+              <ArrowLeft className="w-4 h-4" />
+              <span>Back</span>
+            </button>
+          )}
+
+          <button
+            type="submit"
+            disabled={isSubmitting}
+            className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full bg-[#1C4E5B] hover:bg-[#143B45] disabled:bg-gray-400 text-white font-geist-mono text-xs sm:text-sm font-semibold uppercase tracking-wider transition-all shadow-xs hover:shadow active:scale-[0.99] cursor-pointer disabled:cursor-not-allowed"
+          >
+            {isSubmitting ? (
+              <>
+                <Loader2 className="w-4 h-4 animate-spin" />
+                <span>Submitting...</span>
+              </>
+            ) : (
+              <>
+                <span>{isLastStep ? "Submit Profile" : "Continue"}</span>
+                <ArrowRight className="w-4 h-4" />
+              </>
+            )}
+          </button>
         </div>
       </form>
     </div>

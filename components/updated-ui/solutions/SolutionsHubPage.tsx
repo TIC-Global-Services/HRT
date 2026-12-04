@@ -1,2 +1,2 @@
-export { default } from "@/components/solution";
-export * from "@/components/solution";
+export { default } from "@/components/home";
+export * from "@/components/home";

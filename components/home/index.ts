@@ -1,5 +1,5 @@
-export { default as SolutionsHero } from "./SolutionsHero";
-export * from "./SolutionsHero";
+export { default as HomeHero } from "./HomeHero";
+export * from "./HomeHero";
 
 export { default as SolutionFinder } from "./SolutionFinder";
 export * from "./SolutionFinder";
@@ -19,6 +19,6 @@ export * from "./PerformanceJorney";
 export { default as Outcomes } from "./Outcomes";
 export * from "./Outcomes";
 
-export { default as SolutionHubContent } from "./SolutionHubContent";
-export { default } from "./SolutionHubContent";
+export { default as HomeContent } from "./HomeContent";
+export { default } from "./HomeContent";
 

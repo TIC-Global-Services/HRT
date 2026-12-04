@@ -148,8 +148,8 @@ const Navabar: React.FC = () => {
         className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ${
           isHome
             ? scrolled || mobileMenuOpen
-              ? "bg-white/95 backdrop-blur-md border-b border-[#EAE6DF] shadow-[0_4px_20px_rgba(0,0,0,0.03)]"
-              : "bg-white/80 backdrop-blur-md border-b border-transparent"
+              ? "bg-[#F7F6F3] backdrop-blur-md border-b border-[#EAE6DF] shadow-[0_4px_20px_rgba(0,0,0,0.03)]"
+              : "bg-[#F7F6F3] backdrop-blur-md border-b border-transparent"
             : scrolled || mobileMenuOpen
               ? "bg-[#F7F6F3]/95 backdrop-blur-md border-b border-[#EAE6DF] shadow-[0_4px_20px_rgba(0,0,0,0.03)]"
               : "bg-[#F7F6F3]/80 backdrop-blur-md border-b border-transparent"

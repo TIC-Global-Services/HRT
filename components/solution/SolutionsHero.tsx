@@ -1,292 +1,213 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { AlertCircle, Crown } from "lucide-react";
-import { AnimatedCounter } from "@/components/ui/AnimatedCounter";
+import { ArrowUp, ArrowRight, Sparkles } from "lucide-react";
+import { BreadcrumbBadge } from "@/components/ui/Breadcrumb";
+import FlutedGlassBackground from "@/components/shared/FlutedGlassBackground";
 import BlurText from "@/components/ui/BlurText";
 
-export interface SolutionsHeroProps {
-  eyebrow?: string;
-  title?: string;
-  description?: string;
-  ctaText?: string;
-  ctaHref?: string;
-}
-
-function RetentionPreview({ isTriggered }: { isTriggered: boolean }) {
-  const barHeights = [92, 85, 75, 55, 38, 26];
-
-  return (
-    <article className="relative min-w-0 p-5 rounded-[23px] border border-[#eee6df] bg-white/85 shadow-[0_22px_42px_rgba(28,43,48,0.09)] min-h-[220px] lg:mt-9.5 pt-6 transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_28px_50px_rgba(28,43,48,0.14)]">
-      <div className="font-geist-mono text-[9px] text-[#7d8587] tracking-wider uppercase mb-7 leading-normal">
-        RETAIN KEY TALENT
-      </div>
-      <AlertCircle
-        aria-hidden="true"
-        className="absolute top-5 right-4.5 p-1.5 rounded-[9px] bg-[#ff6b0a] text-white shadow-xs"
-        size={28}
-      />
-      <h3 className="text-base font-semibold text-[#292b2c] tracking-[-0.03em] leading-tight">
-        Flight risk detected
-      </h3>
-      <p className="text-xs text-[#7e898c] mt-1 leading-normal">
-        Senior Engineer · 6 weeks before resignation
-      </p>
-      <div className="flex h-[42px] items-end gap-1 mt-5" aria-hidden="true">
-        {barHeights.map((h, idx) => (
-          <span
-            key={idx}
-            className={`flex-1 rounded-t-[5px] rounded-b-[2px] transition-all duration-1000 ease-out ${
-              idx < 3 ? "bg-[#285768]" : idx === 3 ? "bg-[#f4a15f]" : "bg-[#ff6b0a]"
-            }`}
-            style={{
-              height: isTriggered ? `${h}%` : "0%",
-              transitionDelay: `${idx * 80 + 200}ms`,
-            }}
-          />
-        ))}
-      </div>
-      <div className="mt-1.5 text-[10px] text-[#7e898c]">
-        Engagement signal, last 6 weeks
-      </div>
-    </article>
-  );
-}
-
-function RampUpPreview({ isTriggered }: { isTriggered: boolean }) {
-  return (
-    <article className="min-w-0 p-5 rounded-[23px] border border-[#eee6df] bg-[#fffcf9] shadow-[0_22px_42px_rgba(28,43,48,0.09)] min-h-[224px] lg:-mt-9 transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_28px_50px_rgba(28,43,48,0.14)]">
-      <div className="font-geist-mono text-[9px] text-[#7d8587] tracking-wider uppercase mb-3.5 leading-normal">
-        ONBOARD &amp; RAMP UP
-      </div>
-      <h3 className="text-base font-semibold text-[#292b2c] tracking-[-0.03em] leading-tight">
-        New-hire ramp-up
-      </h3>
-      <p className="text-xs text-[#7e898c] mt-0.5 mb-3 leading-normal">
-        Cohort of 12 · week 3
-      </p>
-      <div className="flex items-center justify-between mt-2 text-[11px] text-[#45494a]">
-        <span>On track</span>
-        <strong className="text-[#4a9145] font-semibold tabular-nums">
-          <AnimatedCounter value={9} start={isTriggered} />
-        </strong>
-      </div>
-      <div className="h-1.25 overflow-hidden rounded-full bg-[#efedea] w-full mt-1">
-        <span
-          className="block h-full rounded-full bg-[#4f9a4c] transition-all duration-1000 ease-out"
-          style={{
-            width: isTriggered ? "76%" : "0%",
-            transitionDelay: "200ms",
-          }}
-        />
-      </div>
-      <div className="flex items-center justify-between mt-2 text-[11px] text-[#45494a]">
-        <span>Early friction</span>
-        <strong className="text-[#e66c2c] font-semibold tabular-nums">
-          <AnimatedCounter value={3} start={isTriggered} />
-        </strong>
-      </div>
-      <div className="h-1.25 overflow-hidden rounded-full bg-[#efedea] w-full mt-1">
-        <span
-          className="block h-full rounded-full bg-[#ff6b0a] transition-all duration-1000 ease-out"
-          style={{
-            width: isTriggered ? "27%" : "0%",
-            transitionDelay: "400ms",
-          }}
-        />
-      </div>
-      <div className="mt-3 text-[10px] font-semibold text-[#df641d]">
-        Schedule role-clarity check-ins →
-      </div>
-    </article>
-  );
-}
-
-function PerformancePreview({ isTriggered }: { isTriggered: boolean }) {
-  return (
-    <article className="min-w-0 p-5 rounded-[23px] border border-[#eee6df] bg-[#fffaf5] shadow-[0_22px_42px_rgba(28,43,48,0.09)] min-h-[217px] lg:mt-14 transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_28px_50px_rgba(28,43,48,0.14)]">
-      <div className="font-geist-mono text-[9px] text-[#7d8587] tracking-wider uppercase mb-4 leading-normal">
-        CONTINUOUS PERFORMANCE
-      </div>
-      <h3 className="text-base font-semibold text-[#292b2c] tracking-[-0.03em] leading-tight">
-        Goal alignment
-      </h3>
-      <div className="mt-1.5 text-[40px] font-normal text-[#263638] tracking-[-0.06em] leading-tight flex items-baseline gap-2 tabular-nums">
-        <AnimatedCounter value={82} start={isTriggered} suffix="%" />
-        <span className="text-[11px] font-semibold text-[#4e8d42] tracking-normal inline-flex items-center">
-          <AnimatedCounter value={27} start={isTriggered} prefix="↑ " suffix="%" />
-        </span>
-      </div>
-      <svg
-        aria-label="Goal alignment trending upward"
-        className="w-full h-12 mt-3.5 block overflow-visible"
-        preserveAspectRatio="none"
-        role="img"
-        viewBox="0 0 220 54"
-      >
-        <polyline
-          fill="none"
-          points="0,43 38,39 76,42 115,29 154,24 190,11 220,4"
-          stroke="#ff6b0a"
-          strokeWidth="2.5"
-          vectorEffect="non-scaling-stroke"
-          strokeDasharray="300"
-          style={{
-            strokeDashoffset: isTriggered ? 0 : 300,
-            transition: "stroke-dashoffset 1.5s cubic-bezier(0.16, 1, 0.3, 1)",
-          }}
-        />
-      </svg>
-    </article>
-  );
-}
-
-function SuccessionPreview() {
-  return (
-    <article className="min-w-0 p-5 rounded-[23px] border border-[#345b60] bg-[#355a5d] text-white shadow-[0_22px_42px_rgba(28,43,48,0.09)] min-h-[198px] lg:-mt-2.5 transition-all duration-300 hover:scale-[1.03] hover:shadow-[0_28px_50px_rgba(28,43,48,0.14)]">
-      <div className="font-geist-mono text-[9px] text-[#f39963] tracking-wider uppercase mb-4 leading-normal">
-        GROW &amp; PLAN SUCCESSION
-      </div>
-      <div className="flex items-center gap-3 mt-4">
-        <span className="w-11 h-11 shrink-0 rounded-[13px] bg-[#241a12] text-[#ff6b0a] flex items-center justify-center shadow-xs">
-          <Crown aria-hidden="true" size={22} />
-        </span>
-        <div>
-          <h3 className="text-base font-semibold text-white tracking-[-0.03em] leading-tight">
-            Ready to step up
-          </h3>
-          <p className="text-xs text-[#c0cbcb] mt-0.5 leading-normal">
-            Analyst → Team Lead
-          </p>
-        </div>
-      </div>
-      <p className="mt-4 p-3 rounded-[13px] bg-white/10 text-[#d3dddd] text-[11px] leading-relaxed">
-        3 succession-ready people in Engineering this quarter.
-      </p>
-    </article>
-  );
-}
-
-export default function SolutionsHero({
-  eyebrow = "Solutions",
-  title = "Intelligence for the people decisions that matter most.",
-  description = "Claripa helps organizations connect strategic goals, employee performance, daily tasks, and workforce insights in one platform. With AI-assisted OKR creation, performance tracking, check-ins, and skill gap analysis, Claripa helps leaders and HR teams identify areas that need attention, improve alignment, and make more informed people decisions.",
-  ctaText = "Book a demo",
-  ctaHref = "/contact-us",
-}: SolutionsHeroProps) {
-  const containerRef = useRef<HTMLDivElement>(null);
-  const [isTriggered, setIsTriggered] = useState(false);
+const SolutionsHero: React.FC = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY || window.pageYOffset || 0;
-      let inView = false;
-      if (containerRef.current) {
-        const rect = containerRef.current.getBoundingClientRect();
-        const windowHeight = window.innerHeight || document.documentElement.clientHeight;
-        inView = rect.top < windowHeight * 0.9;
-      }
-
-      if (scrollY > 30 || inView) {
-        setIsTriggered(true);
-      } else if (scrollY < 10) {
-        setIsTriggered(false);
+      if (scrollY > 35) {
+        setIsScrolled(true);
+      } else if (scrollY < 15) {
+        setIsScrolled(false);
       }
     };
 
+    // Check initial scroll on mount
     handleScroll();
+
     window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+    };
   }, []);
 
   return (
-    <section className="pt-10 sm:pt-12 pb-0">
-      <div className="flex flex-col items-center text-center px-6 max-w-4xl mx-auto">
-        <p className="inline-flex items-center gap-2 text-brand-orange font-geist-mono text-xs sm:text-sm font-semibold uppercase tracking-tight">
-          {eyebrow}
-        </p>
-        <BlurText
-          as="h1"
-          text={title}
-          trigger="load"
-          delay={20}
-          className="my-2.5 text-[#002E40] font-sora text-3xl sm:text-5xl lg:text-6xl font-normal tracking-[-0.035em] leading-[1.08]"
+    <section className="relative w-full pt-12 pb-24 md:pt-16 md:pb-32 overflow-hidden bg-white">
+      {/* Background Hero Blinds Layer (Interactive WebGL2 Shader preserving exact design shape) */}
+      <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden flex justify-center">
+        <div className="relative w-full max-w-[1400px] h-[550px] sm:h-[700px] md:h-[860px] lg:h-[980px] -top-6 sm:-top-10 md:-top-14">
+          {/* Instant SSR/first-paint fallback */}
+          <Image
+            src="/hero-gradient-blinds.png"
+            alt="Claripa Hero Ambient Blinds Background"
+            fill
+            priority
+            sizes="(max-width: 1400px) 100vw, 1400px"
+            className="object-contain object-top pointer-events-none"
+          />
+          {/* Live interactive WebGL2 Shader Layer */}
+          <div className="absolute inset-0">
+            <FlutedGlassBackground />
+          </div>
+        </div>
+
+        {/* Soft bottom fade right above the dashboard */}
+        <div
+          className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none"
+          aria-hidden="true"
         />
-        <BlurText
-          as="p"
-          text={description}
-          trigger="load"
-          delay={20}
-          className="max-w-4xl text-[#62737A] text-sm sm:text-base md:text-lg font-normal font-sora leading-[1.3]"
-        />
-        <Link
-          className="inline-flex font-geist-mono text-xs sm:text-sm font-medium items-center justify-center gap-2 mt-6 py-3.5 px-7 rounded-full bg-[#254F5F] hover:bg-[#174453] text-white tracking-tight uppercase transition-all duration-200 hover:-translate-y-0.5 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-orange focus-visible:ring-offset-2"
-          href={ctaHref}
-        >
-          {ctaText}
-        </Link>
       </div>
 
-      {/* 
-        Examples of workforce insights: 4 preview cards with staggered pop-up spring transitions on scroll 
-      */}
-      <div
-        ref={containerRef}
-        aria-label="Examples of workforce insights"
-        className="mt-9 mx-4 sm:mx-6 lg:mx-auto max-w-[1330px] min-h-[436px] flex items-center justify-center p-6 sm:p-10 lg:px-14 overflow-hidden rounded-[28px] border border-[#b7cdd2] bg-gradient-to-r from-white via-[#fffaf5] to-[#fff0e4] font-sora"
-        role="group"
-      >
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4.5 w-full max-w-[1112px] items-center">
-          {/* Card 1: Retention */}
-          <div
-            className={`transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] will-change-transform ${
-              isTriggered
-                ? "opacity-100 scale-100 translate-y-0"
-                : "opacity-0 scale-75 translate-y-8 pointer-events-none"
-            }`}
-            style={{ transitionDelay: isTriggered ? "100ms" : "0ms" }}
-          >
-            <RetentionPreview isTriggered={isTriggered} />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* 1. Top Breadcrumb Pill Tag matching Image 2 */}
+        <div className="flex justify-center mb-4 md:mb-6">
+          <BreadcrumbBadge
+            label="THE FUTURE OF PEOPLE DECISIONS"
+            dotColor="#F8720C"
+            className="shadow-xs hover:border-slate-300"
+          />
+        </div>
+
+        {/* 2. Headline matching Image 2 */}
+        <div className="text-center max-w-5xl mx-auto">
+          <BlurText
+            as="h1"
+            delay={20}
+            trigger="load"
+            text={"From Performance Data to People\nIntelligence"}
+            className="text-3xl sm:text-5xl lg:text-6xl font-sora font-normal text-[#002E40] tracking-[-0.035em] leading-[1.08] lg:whitespace-pre-line hidden lg:block"
+          />
+          <BlurText
+            as="h1"
+            delay={20}
+            trigger="load"
+            text={"From Performance Data to People Intelligence"}
+            className="text-3xl sm:text-5xl lg:text-6xl font-sora font-normal text-[#002E40] tracking-[-0.035em] leading-[1.08] lg:whitespace-pre-line  lg:hidden"
+          />
+
+          {/* 3. Subtitle matching Image 2 */}
+          <BlurText
+            as="p"
+            delay={20}
+            trigger="load"
+            text="Claripa is an AI-powered workforce intelligence platform that transforms people data into actionable insights, helping organisations improve performance and make better people decisions."
+            className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg font-sora text-[#62737A] max-w-4xl mx-auto leading-[1.3] tracking-tight font-normal"
+          />
+
+          {/* 4. Action Buttons matching Image 2 */}
+          <div className="mt-6 sm:mt-6 flex flex-col flex-col-reverse md:flex-wrap items-center justify-center gap-3 sm:gap-4">
+            <Link
+              href="/contact-us"
+              className="inline-flex items-center justify-center bg-[#254F5F] hover:bg-[#143B45] text-[#FBF7F3] text-xs sm:text-sm font-medium font-geist-mono tracking-tight uppercase px-7 sm:px-8 py-3.5 rounded-full shadow-md shadow-teal-950/15 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+            >
+              BOOK A DEMO
+            </Link>
+            {/* <Link
+              href="/platform"
+              className="inline-flex items-center justify-center gap-1.5 bg-white/90 hover:bg-white border border-slate-300/80 hover:border-slate-400 text-slate-800 text-xs sm:text-sm font-semibold tracking-tight font-geist uppercase px-7 sm:px-8 py-3.5 rounded-full shadow-xs transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
+            >
+              <span>EXPLORE PLATFORM</span>
+              <ArrowUpRight className="w-4 h-4 text-slate-600" />
+            </Link> */}
+          </div>
+        </div>
+
+        {/* 5. Dashboard Preview Container with 3 Floating Indicator Cards matching Image 2 */}
+        <div className="relative max-w-5xl lg:max-w-[1100px] mx-auto mt-12 sm:mt-16 md:mt-10">
+          {/* Main Mockup Frame */}
+          <div className="relative rounded-2xl sm:rounded-3xl lg:rounded-[38px] overflow-hidden isolate [transform:translateZ(0)] shadow-[0_25px_60px_-15px_rgba(0,46,64,0.12)] border border-[#DCE8EC] h-[250px] sm:h-[400px] md:h-[500px] lg:h-[700px]">
+            <Image
+              src="/claripa-dashboard-curved.png"
+              alt="Claripa AI Dashboard - Welcome back, Maya"
+              fill
+              priority
+              className="object-cover object-top rounded-2xl sm:rounded-3xl lg:rounded-[36px]"
+            />
           </div>
 
-          {/* Card 2: Ramp Up */}
+          {/* Floating Card 1: Left - "New hire on track" */}
           <div
-            className={`transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] will-change-transform ${
-              isTriggered
-                ? "opacity-100 scale-100 translate-y-0"
-                : "opacity-0 scale-75 translate-y-8 pointer-events-none"
-            }`}
-            style={{ transitionDelay: isTriggered ? "240ms" : "0ms" }}
+            className={`absolute -left-2 sm:-left-2 lg:-left-10 top-[20%] sm:top-[32%] z-20 transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] will-change-transform ${isScrolled
+              ? "opacity-100 scale-100 translate-x-0 translate-y-0"
+              : "opacity-0 scale-50 -translate-x-8 translate-y-6 pointer-events-none"
+              }`}
+            style={{ transitionDelay: isScrolled ? "100ms" : "0ms" }}
           >
-            <RampUpPreview isTriggered={isTriggered} />
+            <div className="animate-float-1">
+              <div className="bg-white/95 backdrop-blur-md border border-slate-100 shadow-[0_14px_30px_rgba(0,0,0,0.09)] rounded-2xl px-3.5 py-3 md:px-4 md:py-3.5 flex items-center gap-3 transition-transform hover:scale-[1.03]">
+                <div className="w-6 h-6 sm:w-9 sm:h-9 rounded-full bg-[#16A34A] text-white flex items-center justify-center shrink-0 shadow-xs">
+                  <ArrowUp className="w-4 h-4 stroke-[2.75]" />
+                </div>
+                <div className="text-left">
+                  <div className="text-[11px] sm:text-[13px] font-bold text-slate-900 leading-snug">
+                    New hire on track
+                  </div>
+                  <div className="text-[8px] sm:text-[11px] font-medium text-slate-500 mt-0.5">
+                    Week 3 · Design team
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
-          {/* Card 3: Performance */}
+          {/* Floating Card 2: Bottom-Left - "Ask Claripa" peach card */}
           <div
-            className={`transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] will-change-transform ${
-              isTriggered
-                ? "opacity-100 scale-100 translate-y-0"
-                : "opacity-0 scale-75 translate-y-8 pointer-events-none"
-            }`}
-            style={{ transitionDelay: isTriggered ? "380ms" : "0ms" }}
+            className={`absolute -left-1 sm:-left-2 lg:-left-8 -bottom-20 sm:-bottom-10 md:-bottom-12 z-20 transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] will-change-transform ${isScrolled
+              ? "opacity-100 scale-100 translate-x-0 translate-y-0"
+              : "opacity-0 scale-50 -translate-x-6 translate-y-10 pointer-events-none"
+              }`}
+            style={{ transitionDelay: isScrolled ? "280ms" : "0ms" }}
           >
-            <PerformancePreview isTriggered={isTriggered} />
+            <div className="animate-float-2">
+              <div className="bg-[#FFF6EF] border border-[#FED7AA]/80 shadow-[0_18px_36px_rgba(240,106,37,0.14)] rounded-2xl p-4 sm:p-5 max-w-[280px] sm:max-w-[340px] text-left transition-transform hover:scale-[1.02]">
+                <div className="flex items-center gap-1.5 text-slate-900">
+                  <Sparkles className="w-4 h-4 text-[#F06A25] fill-[#F06A25]" />
+                  <span className="text-[10px] sm:text-[13px] font-bold tracking-tight">
+                    Ask Claripa
+                  </span>
+                </div>
+                <p className="text-[10px] sm:text-xs text-slate-700 leading-[1.2] tracking-tight font-normal mt-2">
+                  2 people on your team show early disengagement signals. A growth
+                  conversation this week is recommended.
+                </p>
+                <Link
+                  href="/solution-details"
+                  className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold text-[#EA580C] hover:text-[#C2410C] mt-2.5 transition-colors group"
+                >
+                  <span>View suggested actions</span>
+                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                </Link>
+              </div>
+            </div>
           </div>
 
-          {/* Card 4: Succession */}
+          {/* Floating Card 3: Right - "Manager attention needed" */}
           <div
-            className={`transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] will-change-transform ${
-              isTriggered
-                ? "opacity-100 scale-100 translate-y-0"
-                : "opacity-0 scale-75 translate-y-8 pointer-events-none"
-            }`}
-            style={{ transitionDelay: isTriggered ? "520ms" : "0ms" }}
+            className={`absolute -right-2 sm:-right-6 lg:-right-10 top-[45%] sm:top-[48%] z-20 transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] will-change-transform ${isScrolled
+              ? "opacity-100 scale-100 translate-x-0 translate-y-0"
+              : "opacity-0 scale-50 translate-x-8 translate-y-6 pointer-events-none"
+              }`}
+            style={{ transitionDelay: isScrolled ? "460ms" : "0ms" }}
           >
-            <SuccessionPreview />
+            <div className="animate-float-3">
+              <div className="bg-white/95 backdrop-blur-md border border-slate-100 shadow-[0_14px_30px_rgba(0,0,0,0.09)] rounded-2xl px-3.5 py-3 md:px-4 md:py-3.5 flex items-center gap-3 transition-transform hover:scale-[1.03]">
+                <div className="w-6 h-6 sm:w-9 sm:h-9 rounded-xl bg-[#F06A25] text-white flex items-center justify-center shrink-0 font-black text-sm sm:text-base shadow-xs select-none">
+                  !
+                </div>
+                <div className="text-left">
+                  <div className="text-[10px] sm:text-[13px] font-bold text-slate-900 leading-snug">
+                    Manager attention needed
+                  </div>
+                  <div className="text-[8px] sm:text-[11px] font-medium text-slate-500 mt-0.5">
+                    Sales · sentiment dipping
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
   );
-}
+};
+
+export default SolutionsHero;

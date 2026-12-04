@@ -50,9 +50,64 @@ type Props = {
     style?: React.CSSProperties
 }
 
+const NOISE = `
+vec3 mod289(vec3 x){ return x - floor(x*(1./289.))*289.; }
+vec2 mod289(vec2 x){ return x - floor(x*(1./289.))*289.; }
+vec3 permute(vec3 x){ return mod289(((x*34.)+1.)*x); }
+float snoise(vec2 v){
+  const vec4 C = vec4(.211324865405187,.366025403784439,-.577350269189626,.024390243902439);
+  vec2 i = floor(v + dot(v, C.yy));
+  vec2 x0 = v - i + dot(i, C.xx);
+  vec2 i1 = (x0.x > x0.y) ? vec2(1.,0.) : vec2(0.,1.);
+  vec4 x12 = x0.xyxy + C.xxzz; x12.xy -= i1;
+  i = mod289(i);
+  vec3 p = permute(permute(i.y + vec3(0., i1.y, 1.)) + i.x + vec3(0., i1.x, 1.));
+  vec3 m = max(.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.);
+  m = m*m; m = m*m;
+  vec3 x = 2.*fract(p*C.www) - 1.;
+  vec3 h = abs(x) - .5;
+  vec3 ox = floor(x + .5);
+  vec3 a0 = x - ox;
+  m *= 1.79284291400159 - .85373472095314*(a0*a0 + h*h);
+  vec3 g; g.x = a0.x*x0.x + h.x*x0.y; g.yz = a0.yz*x12.xz + h.yz*x12.yw;
+  return 130.*dot(m, g);
+}
+`
+
+// The blob drift offsets are identical for every pixel in a frame, so they are
+// computed here (3 vertices) instead of in the fragment shader (every pixel).
 const VERT = `
+#ifdef GL_FRAGMENT_PRECISION_HIGH
+precision highp float;
+#else
+precision mediump float;
+#endif
 attribute vec2 a_pos;
-void main(){ gl_Position = vec4(a_pos, 0.0, 1.0); }
+uniform float u_time;
+uniform float u_preset;
+varying vec2 v_d1;
+varying vec2 v_d2;
+varying vec2 v_d3;
+varying vec2 v_d4;
+${NOISE}
+vec2 drift(float x){ return vec2(snoise(vec2(x, 1.)), snoise(vec2(x, 4.))); }
+vec2 drift(float x, float a, float b){ return vec2(snoise(vec2(x, a)), snoise(vec2(x, b))); }
+void main(){
+  if (u_preset > 0.5) {
+    float t = u_time * .12;
+    v_d1 = drift(t*.8) * .06;
+    v_d2 = drift(t*.65, 9., 13.) * .07;
+    v_d3 = drift(t*.75, 21., 27.) * .06;
+    v_d4 = drift(t*.55, 33., 39.) * .06;
+  } else {
+    float t = u_time * .12;
+    v_d1 = drift(t*.9) * .12;
+    v_d2 = drift(t*.7, 9., 13.) * .14;
+    v_d3 = drift(t*.8, 21., 27.) * .10;
+    v_d4 = drift(t*.6, 33., 39.) * .12;
+  }
+  gl_Position = vec4(a_pos, 0.0, 1.0);
+}
 `
 
 const FRAG = `
@@ -75,29 +130,12 @@ uniform sampler2D u_tex;
 uniform float u_hasTex;
 uniform float u_texAspect;
 uniform float u_preset;
+varying vec2 v_d1;
+varying vec2 v_d2;
+varying vec2 v_d3;
+varying vec2 v_d4;
 
-vec3 mod289(vec3 x){ return x - floor(x*(1./289.))*289.; }
-vec2 mod289(vec2 x){ return x - floor(x*(1./289.))*289.; }
-vec3 permute(vec3 x){ return mod289(((x*34.)+1.)*x); }
-float snoise(vec2 v){
-  const vec4 C = vec4(.211324865405187,.366025403784439,-.577350269189626,.024390243902439);
-  vec2 i = floor(v + dot(v, C.yy));
-  vec2 x0 = v - i + dot(i, C.xx);
-  vec2 i1 = (x0.x > x0.y) ? vec2(1.,0.) : vec2(0.,1.);
-  vec4 x12 = x0.xyxy + C.xxzz; x12.xy -= i1;
-  i = mod289(i);
-  vec3 p = permute(permute(i.y + vec3(0., i1.y, 1.)) + i.x + vec3(0., i1.x, 1.));
-  vec3 m = max(.5 - vec3(dot(x0,x0), dot(x12.xy,x12.xy), dot(x12.zw,x12.zw)), 0.);
-  m = m*m; m = m*m;
-  vec3 x = 2.*fract(p*C.www) - 1.;
-  vec3 h = abs(x) - .5;
-  vec3 ox = floor(x + .5);
-  vec3 a0 = x - ox;
-  m *= 1.79284291400159 - .85373472095314*(a0*a0 + h*h);
-  vec3 g; g.x = a0.x*x0.x + h.x*x0.y; g.yz = a0.yz*x12.xz + h.yz*x12.yw;
-  return 130.*dot(m, g);
-}
-float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
+${NOISE}float hash(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233)))*43758.5453); }
 float blob(vec2 p, vec2 c, vec2 r){ vec2 d = (p - c)/r; return exp(-dot(d,d)); }
 
 vec2 coverTopUV(vec2 uv, float boxAspect, float texAspect) {
@@ -167,10 +205,7 @@ vec3 fieldTimeline(vec2 p, float aspect){
   vec2 w = vec2(snoise(p*1.15 + vec2(t, -t*.7)), snoise(p*1.15 + vec2(-t*.8, t) + 7.3));
   p += w * .055;
 
-  vec2 d1 = vec2(snoise(vec2(t*.8, 1.)),  snoise(vec2(t*.8, 4.)))  * .06;
-  vec2 d2 = vec2(snoise(vec2(t*.65, 9.)), snoise(vec2(t*.65, 13.))) * .07;
-  vec2 d3 = vec2(snoise(vec2(t*.75, 21.)), snoise(vec2(t*.75, 27.))) * .06;
-  vec2 d4 = vec2(snoise(vec2(t*.55, 33.)), snoise(vec2(t*.55, 39.))) * .06;
+  vec2 d1 = v_d1, d2 = v_d2, d3 = v_d3, d4 = v_d4;
 
   // 4-Card continuous diagonal wave matching image 100%:
   // Card 1 (0..0.24): faint top-right peach tail
@@ -227,10 +262,7 @@ vec3 field(vec2 p, float aspect){
   vec2 w = vec2(snoise(p*1.3 + vec2(t, -t*.7)), snoise(p*1.3 + vec2(-t*.8, t) + 7.3));
   p += w * .07;
 
-  vec2 d1 = vec2(snoise(vec2(t*.9, 1.)),  snoise(vec2(t*.9, 4.)))  * .12;
-  vec2 d2 = vec2(snoise(vec2(t*.7, 9.)),  snoise(vec2(t*.7, 13.))) * .14;
-  vec2 d3 = vec2(snoise(vec2(t*.8, 21.)), snoise(vec2(t*.8, 27.))) * .10;
-  vec2 d4 = vec2(snoise(vec2(t*.6, 33.)), snoise(vec2(t*.6, 39.))) * .12;
+  vec2 d1 = v_d1, d2 = v_d2, d3 = v_d3, d4 = v_d4;
 
   vec2 cA = vec2(.47*aspect, .40) + d1;
   vec2 cB = vec2(.40*aspect, .27) + d2;
@@ -356,7 +388,7 @@ export default function FlutedGlassBackground({
             gl = canvas.getContext("webgl", {
                 antialias: false,
                 alpha: true,
-                powerPreference: "high-performance",
+                powerPreference: "low-power",
             })
         } catch {
             gl = null
@@ -563,7 +595,10 @@ export default function FlutedGlassBackground({
         const resize = () => {
             if (disposed || !gl) return
             const r = canvas.getBoundingClientRect()
-            const dpr = Math.min(window.devicePixelRatio || 1, 1.5)
+            // Procedural gradients are soft, so render them below CSS resolution.
+            // Image textures stay at 1x to keep the artwork sharp.
+            const pr = propsRef.current
+            const dpr = pr.textureSrc || pr.compositeSources?.length ? 1 : 0.75
             cssW = Math.max(1, r.width)
             const cssH = Math.max(1, r.height)
             W = Math.floor(cssW * dpr)
@@ -578,13 +613,7 @@ export default function FlutedGlassBackground({
         ro.observe(canvas)
         resize()
 
-        // IntersectionObserver pauses rendering when element is off-screen to save GPU
-        let isVisible = true
-        const io = new IntersectionObserver((entries) => {
-            const entry = entries[0]
-            if (entry) isVisible = entry.isIntersecting
-        }, { threshold: 0 })
-        io.observe(canvas)
+        let isVisible = false
 
         const handleContextLost = (e: Event) => {
             e.preventDefault()
@@ -598,6 +627,7 @@ export default function FlutedGlassBackground({
         const target = { x: 0.55, y: 0.55 }, cur = { x: 0.55, y: 0.55 }
         let inf = 0, infTarget = 0, lastMove = -1e9
         const onMove = (cx: number, cy: number) => {
+            if (!isVisible) return
             const r = canvas.getBoundingClientRect()
             if (r.width <= 0 || r.height <= 0) return
             const nx = (cx - r.left) / r.width
@@ -634,11 +664,8 @@ export default function FlutedGlassBackground({
             if (disposed || !gl) return
             raf = requestAnimationFrame(frame)
 
-            // Pause GPU render loop when element is completely off-screen
-            if (!isVisible) {
-                prev = now
-                return
-            }
+            // Cap at ~30fps: the drift is slow, and 60fps heats up laptops
+            if (now - prev < 32) return
 
             const p = propsRef.current
             const dt = Math.min((now - prev) / 1000, 0.05)
@@ -686,7 +713,17 @@ export default function FlutedGlassBackground({
 
             gl.drawArrays(gl.TRIANGLES, 0, 3)
         }
-        raf = requestAnimationFrame(frame)
+
+        // Run the render loop only while the canvas is on screen
+        const io = new IntersectionObserver((entries) => {
+            isVisible = entries[entries.length - 1].isIntersecting
+            cancelAnimationFrame(raf)
+            if (isVisible && !disposed) {
+                prev = performance.now() - 33
+                raf = requestAnimationFrame(frame)
+            }
+        }, { threshold: 0 })
+        io.observe(canvas)
 
         return () => {
             disposed = true

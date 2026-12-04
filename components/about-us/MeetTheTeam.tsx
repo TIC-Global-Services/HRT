@@ -163,14 +163,14 @@ export default function MeetTheTeam({
               className={`group cursor-pointer rounded-[24px] sm:rounded-[28px] bg-white border border-[#E9ECEF] hover:border-[#E56A1E]/45 active:scale-[0.98] active:border-[#E56A1E] p-3 sm:p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E56A1E] flex flex-col justify-between ${centeringClass}`}
             >
               {/* Photo Box */}
-              <div className="relative aspect-square w-full rounded-[18px] sm:rounded-[22px] overflow-hidden bg-slate-100 mb-3.5">
+              <div className="relative aspect-[6/7] w-fullrounded-[18px] sm:rounded-[22px] overflow-hidden bg-slate-100 mb-3.5">
                 <Image
                   src={member.imageSrc}
                   alt={member.name}
                   fill
-                  className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-                  style={{ objectPosition: "50% 5%" }}
-                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 340px"
+                  // Anchored to the top so a head is never trimmed
+                  className="object-cover object-top origin-top transition-transform duration-300 group-hover:scale-[1.03]"
+                  sizes="(max-width: 1024px) 50vw, 400px"
                 />
                 {member.bio && (
                   <span className="absolute bottom-2 right-2 sm:bottom-2.5 sm:right-2.5 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full bg-[#002E40]/85 backdrop-blur-xs text-white font-geist-mono text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider flex items-center gap-1 shadow-xs border border-white/15 opacity-100 lg:opacity-0 lg:group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
@@ -237,13 +237,12 @@ export default function MeetTheTeam({
             {/* Modal Card */}
             <div className="relative w-full rounded-[24px] sm:rounded-[28px] overflow-hidden bg-white shadow-2xl border border-white/15 grid grid-cols-1 md:grid-cols-[0.9fr_1.35fr] max-h-[82vh] overflow-y-auto">
               {/* Left Photo Column */}
-              <div className="relative aspect-[4/3] md:aspect-auto md:min-h-[380px] bg-[#E9ECEF]">
+              <div className="relative aspect-[6/7] md:aspect-auto md:min-h-[380px] bg-[#E9ECEF]">
                 <Image
                   src={selectedMember.imageSrc}
                   alt={selectedMember.name}
                   fill
-                  className="object-cover"
-                  style={{ objectPosition: "50% 8%" }}
+                  className="object-cover object-top"
                   sizes="(max-width: 768px) 100vw, 340px"
                 />
               </div>

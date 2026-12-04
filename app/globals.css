@@ -48,6 +48,15 @@ body {
   font-family: var(--font-sans);
 }
 
+/*
+ * A single tight letter spacing for all Geist Mono text across the site.
+ * Left outside @layer on purpose so it overrides any tracking-* utility.
+ */
+:is(.font-geist-mono, .font-mono),
+:is(.font-geist-mono, .font-mono) [class*="tracking-"] {
+  letter-spacing: -0.05em;
+}
+
 /* Orbit Rotations */
 @keyframes orbit-spin-cw {
   from {
@@ -480,4 +489,25 @@ body {
   .animate-sig-moving-flow {
     display: none;
   }
+}
+
+/* About hero collage: looping motion for each cut-out piece */
+@keyframes collage-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes collage-hop {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  45% { transform: translate(8%, -16%) rotate(5deg); }
+}
+
+@keyframes collage-wave {
+  0%, 100% { transform: translateX(0) scaleY(1); }
+  50% { transform: translateX(-10px) scaleY(1.07); }
+}
+
+@keyframes collage-blink {
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  50% { opacity: 0.55; transform: translateY(6px); }
 }

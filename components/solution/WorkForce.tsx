@@ -7,7 +7,7 @@ import BlurText from "@/components/ui/BlurText";
 import {
   SignalVisualStage,
   type SignalVisualKind,
-} from "@/components/home/workforce-signals";
+} from "@/components/solution/workforce-signals";
 
 export interface FeatureCardItem {
   id: SignalVisualKind;

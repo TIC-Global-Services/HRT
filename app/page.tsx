@@ -1,4 +1,4 @@
-import SolutionHubContent from "@/components/solution";
+import HomeContent from "@/components/home";
 
 export const metadata = {
   title: "Claripa AI | The Future of People Decisions",
@@ -7,5 +7,5 @@ export const metadata = {
 };
 
 export default function Home() {
-  return <SolutionHubContent />
+  return <HomeContent />
 }

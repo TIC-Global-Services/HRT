@@ -1,8 +1,7 @@
 "use client";
 import { ReactNode, useRef, useEffect } from "react";
 import Lenis from "lenis";
-import { ScrollTrigger } from "gsap/dist/ScrollTrigger";
-import gsap from "gsap";
+import "lenis/dist/lenis.css";
 import { usePathname } from "next/navigation";
 
 interface LenisProviderProps {
@@ -14,74 +13,31 @@ const SmoothScroller = ({ children }: LenisProviderProps) => {
   const pathname = usePathname();
 
   useEffect(() => {
-    if (typeof document !== "undefined") {
-      const isHome = pathname === "/";
-      const targetBg = isHome ? "#ffffff" : "#F7F6F3";
-      document.body.style.backgroundColor = targetBg;
-      document.documentElement.style.backgroundColor = targetBg;
-    }
-
-    if (lenisRef.current) {
-      // Lenis owns the scroll position — reset it to the top on every
-      // route change so pages (e.g. a blog article) don't open mid-scroll.
-      lenisRef.current.scrollTo(0, { immediate: true });
-      window.scrollTo(0, 0);
-      setTimeout(() => {
-        lenisRef.current?.resize();
-        ScrollTrigger.refresh();
-      }, 100);
-    }
-  }, [pathname]);
-
-  useEffect(() => {
-    gsap.registerPlugin(ScrollTrigger);
-
-    /* ---------------------------------------------------
-       1. Allow browser native scroll restoration
-    --------------------------------------------------- */
-    if ("scrollRestoration" in history) {
-      history.scrollRestoration = "auto";
-    }
-
-    /* ---------------------------------------------------
-       2. Initialize Lenis AFTER the browser restores scroll
-    --------------------------------------------------- */
-    requestAnimationFrame(() => {
-      const lenis = new Lenis({
-        duration: 1.2,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        wheelMultiplier: 1,
-        syncTouch: false,
-        autoRaf: false,
-      });
-
-      lenisRef.current = lenis;
-      if (typeof window !== "undefined") {
-        (window as unknown as { __lenis?: unknown }).__lenis = lenis;
-      }
-
-      lenis.on("scroll", ScrollTrigger.update);
-
-      /* ---------------------------------------------------
-         3. Sync Lenis with GSAP Ticker for smooth iOS pinning
-      --------------------------------------------------- */
-      gsap.ticker.add((time) => {
-        lenis.raf(time * 1000);
-      });
-      gsap.ticker.lagSmoothing(500, 33);
-
-      ScrollTrigger.addEventListener("refresh", () => lenis.resize());
-      ScrollTrigger.refresh();
+    const lenis = new Lenis({
+      lerp: 0.12,
+      wheelMultiplier: 1,
+      syncTouch: false,
+      autoRaf: true,
+      // Let modals, dropdowns and other inner scroll areas scroll natively.
+      allowNestedScroll: true,
     });
+    lenisRef.current = lenis;
 
     return () => {
-      if (typeof window !== "undefined") {
-        (window as unknown as { __lenis?: unknown }).__lenis = null;
-      }
-      lenisRef.current?.destroy();
-      ScrollTrigger.killAll();
+      lenis.destroy();
+      lenisRef.current = null;
     };
   }, []);
+
+  useEffect(() => {
+    const targetBg = pathname === "/" ? "#ffffff" : "#F7F6F3";
+    document.body.style.backgroundColor = targetBg;
+    document.documentElement.style.backgroundColor = targetBg;
+
+    // Reset to the top on every route change so pages (e.g. a blog article)
+    // don't open mid-scroll.
+    lenisRef.current?.scrollTo(0, { immediate: true, force: true });
+  }, [pathname]);
 
   return <>{children}</>;
 };

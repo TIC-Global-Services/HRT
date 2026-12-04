@@ -242,7 +242,7 @@ export default function MissionVision({
             {/* Mission Card */}
             <article className="rounded-[24px] sm:rounded-[26px] bg-[#1D4756] p-8 sm:p-10 lg:p-12 text-white shadow-xs flex flex-col justify-center min-h-[290px] sm:min-h-[320px] lg:min-h-[340px]">
               <div className="max-w-[430px]">
-                <span className="font-geist-mono text-[11px] sm:text-xs font-medium text-[#8CA2AC] tracking-[0.1em] uppercase mb-3.5 block">
+                <span className="font-geist-mono text-lg font-medium text-[#8CA2AC] tracking-[0.1em] uppercase mb-3.5 block">
                   {missionKicker}
                 </span>
                 <BlurText
@@ -257,7 +257,7 @@ export default function MissionVision({
             {/* Vision Card */}
             <article className="rounded-[24px] sm:rounded-[26px] bg-[#FDFCFB] border border-[#EAE8E3] p-8 sm:p-10 lg:p-12 relative overflow-hidden shadow-xs flex flex-col justify-center min-h-[290px] sm:min-h-[320px] lg:min-h-[340px]">
               <div className="relative z-10 max-w-[430px]">
-                <span className="font-geist-mono text-[11px] sm:text-xs font-medium text-[#526973] tracking-[0.1em] uppercase mb-3.5 block">
+                <span className="font-geist-mono text-lg font-medium text-[#526973] tracking-[0.1em] uppercase mb-3.5 block">
                   {visionKicker}
                 </span>
                 <BlurText

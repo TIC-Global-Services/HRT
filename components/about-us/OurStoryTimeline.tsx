@@ -2,7 +2,7 @@
 
 import React, { useEffect, useId, useRef, useState } from "react";
 import Image from "next/image";
-import FlutedGlassBackground from "@/components/home/HeroBackground";
+import FlutedGlassBackground from "@/components/shared/FlutedGlassBackground";
 import BlurText from "@/components/ui/BlurText";
 import ScrollTimeline, { type ScrollTimelineItem } from "@/components/ui/ScrollTimeline";
 

@@ -13,7 +13,7 @@ import {
   Play,
   Pause,
 } from "lucide-react";
-import FlutedGlassBackground from "@/components/home/HeroBackground";
+import FlutedGlassBackground from "@/components/shared/FlutedGlassBackground";
 import BlurText from "@/components/ui/BlurText";
 
 export interface CyclePillItem {
