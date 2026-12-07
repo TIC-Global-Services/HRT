@@ -54,7 +54,13 @@ body {
  */
 :is(.font-geist-mono, .font-mono),
 :is(.font-geist-mono, .font-mono) [class*="tracking-"] {
-  letter-spacing: -0.05em;
+  letter-spacing: -0.03em;
+}
+
+/* About Us page uses a slightly tighter Geist Mono tracking */
+.about-page :is(.font-geist-mono, .font-mono),
+.about-page :is(.font-geist-mono, .font-mono) [class*="tracking-"] {
+  letter-spacing: -0.03em;
 }
 
 /* Orbit Rotations */
@@ -76,6 +82,21 @@ body {
   to {
     transform: rotate(-360deg);
   }
+}
+
+/* Outcomes autoplay progress bar */
+@keyframes outcome-progress {
+  from {
+    transform: scaleX(0);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.animate-outcome-progress {
+  animation: outcome-progress 3s linear forwards;
 }
 
 /* Logo Marquee */

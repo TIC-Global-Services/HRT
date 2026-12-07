@@ -5,6 +5,7 @@ import DottedWorldMap from "@/components/about-us/DottedWorldMap";
 import HRCapabilities from "@/components/about-us/HRCapabilities";
 import MeetTheTeam from "@/components/about-us/MeetTheTeam";
 import MissionVision from "@/components/about-us/MissionVision";
+import PartnersMarquee from "@/components/about-us/PartnersMarquee";
 import OurStoryTimeline from "@/components/about-us/OurStoryTimeline";
 import WhereWeAre from "@/components/about-us/WhereWeAre";
 
@@ -15,7 +16,7 @@ export const metadata = {
 
 export default function AboutUsPage() {
   return (
-    <div className="w-full bg-[#F7F6F3] text-[#142938] font-sora min-h-screen">
+    <div className="about-page w-full bg-[#F7F6F3] text-[#142938] font-sora min-h-screen">
       {/* 1. Hero with Photography & Meet the Team action (Image 1) */}
       <AboutHero />
 
@@ -33,6 +34,9 @@ export default function AboutUsPage() {
 
       {/* 5. Our People and Culture Team Grid (Image 5) */}
       <HRCapabilities />
+
+      {/* Partner logos */}
+      <PartnersMarquee />
 
       {/* Team cards */}
       <MeetTheTeam />

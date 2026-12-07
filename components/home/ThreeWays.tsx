@@ -37,8 +37,8 @@ export const defaultEngagementModels: EngagementModelItem[] = [
     title: "Claripa Transform",
     subtitle: "Consulting-Led",
     bestFor:
-      "For organizations that have their process in place and need a platform to implement it.",
-    includes: ["TECHNOLOGY", "GUIDANCE"],
+      "For organizations looking to establish or transform their Performance Management system.",
+    includes: ["CONSULTING", "BLUEPRINT", "TECHNOLOGY"],
     imageSrc: "/real-world-impact-2.jpg",
     imageAlt: "Consultants and business leaders discussing performance strategy",
   },
@@ -47,8 +47,8 @@ export const defaultEngagementModels: EngagementModelItem[] = [
     title: "Claripa Partner",
     subtitle: "Managed Performance",
     bestFor:
-      "For organizations that have their process in place and need a platform to implement it.",
-    includes: ["TECHNOLOGY", "GUIDANCE"],
+      "For organizations that want an ongoing partner to drive and improve performance management.",
+    includes: ["TECHNOLOGY", "ONGOING ADVISORY"],
     imageSrc: "/about/what-drives-us.jpg",
     imageAlt: "Advisory leaders partnering on ongoing performance management",
   },
@@ -86,7 +86,7 @@ function EngagementModelCard({ model }: { model: EngagementModelItem }) {
         <p className="font-geist-mono text-sm font-medium tracking-tight text-brand-orange uppercase mb-1.5">
           BEST FOR :
         </p>
-        <p className="font-sans text-sm sm:text-base leading-[1.2] text-[#62737A]">
+        <p className="font-sans text-sm sm:text-base leading-[1.2] tracking-tight text-[#62737A]">
           {model.bestFor}
         </p>
       </div>

@@ -163,7 +163,7 @@ export default function MeetTheTeam({
               className={`group cursor-pointer rounded-[24px] sm:rounded-[28px] bg-white border border-[#E9ECEF] hover:border-[#E56A1E]/45 active:scale-[0.98] active:border-[#E56A1E] p-3 sm:p-3.5 shadow-xs transition-all duration-200 hover:-translate-y-1 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E56A1E] flex flex-col justify-between ${centeringClass}`}
             >
               {/* Photo Box */}
-              <div className="relative aspect-[6/7] w-fullrounded-[18px] sm:rounded-[22px] overflow-hidden bg-slate-100 mb-3.5">
+              <div className="relative aspect-square w-fullrounded-[18px] sm:rounded-[22px] overflow-hidden bg-slate-100 mb-3.5">
                 <Image
                   src={member.imageSrc}
                   alt={member.name}

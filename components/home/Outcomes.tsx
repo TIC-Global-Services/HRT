@@ -2,6 +2,7 @@
 
 import React, { useRef, useState } from "react";
 import { Check } from "lucide-react";
+import { AnimatePresence, motion } from "motion/react";
 import BlurText from "@/components/ui/BlurText";
 
 export interface OutcomeListItem {
@@ -90,11 +91,17 @@ export default function Outcomes({
   cards = defaultOutcomeCards,
 }: OutcomesProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
   const touchStartX = useRef<number | null>(null);
 
   const safeIndex = Math.min(Math.max(activeIndex, 0), Math.max(cards.length - 1, 0));
   const totalLabel = String(cards.length).padStart(2, "0");
   const currentLabel = String(safeIndex + 1).padStart(2, "0");
+
+  // Advance when the active bar finishes filling (3s, see --animate-outcome-progress in globals.css), looping back to the first card
+  const handleFillEnd = () => {
+    setActiveIndex((safeIndex + 1) % cards.length);
+  };
 
   const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
     touchStartX.current = e.touches[0].clientX;
@@ -140,21 +147,31 @@ export default function Outcomes({
         </div>
 
         {/* Right Column: Whole-Card Slider + Indicator Bars */}
-        <div className="lg:col-span-7 w-full">
+        <div
+          className="lg:col-span-7 w-full"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocus={() => setPaused(true)}
+          onBlur={() => setPaused(false)}
+        >
           <div
             className="overflow-hidden -mx-2 px-1 py-1"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
-            <div
-              className="flex transition-transform duration-500 ease-out"
-              style={{ transform: `translateX(-${safeIndex * 100}%)` }}
-            >
-              {cards.map((card) => (
-                <div key={card.id} className="w-full shrink-0 px-2">
-                  <article className="h-full rounded-[24px] sm:rounded-[30px] bg-white border border-[#EAE8E3] p-6 sm:p-9 lg:p-11 shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
+            <AnimatePresence mode="wait" initial={false}>
+              {cards[safeIndex] && (
+                <motion.div
+                  key={cards[safeIndex].id}
+                  initial={{ opacity: 0, filter: "blur(12px)" }}
+                  animate={{ opacity: 1, filter: "blur(0px)" }}
+                  exit={{ opacity: 0, filter: "blur(12px)" }}
+                  transition={{ duration: 0.4, ease: "easeOut" }}
+                  className="w-full px-2"
+                >
+                  <article className="rounded-[24px] sm:rounded-[30px] bg-white border border-[#EAE8E3] p-6 sm:p-9 lg:p-11 shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
                     <ul className="space-y-6 sm:space-y-7">
-                      {card.items.map((item) => (
+                      {cards[safeIndex].items.map((item) => (
                         <li key={item.id} className="flex items-start gap-3.5 sm:gap-4">
                           <span
                             aria-hidden="true"
@@ -175,9 +192,9 @@ export default function Outcomes({
                       ))}
                     </ul>
                   </article>
-                </div>
-              ))}
-            </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
 
           {/* Bottom Pagination Bars & Slide Counter (01 / 02) */}
@@ -200,12 +217,20 @@ export default function Outcomes({
                       aria-selected={isActive}
                       aria-label={`Show outcomes slide ${idx + 1} of ${cards.length}`}
                       onClick={() => setActiveIndex(idx)}
-                      className={`h-1 rounded-full transition-all duration-300 cursor-pointer ${
-                        isActive
-                          ? "w-12 sm:w-14 bg-brand-orange"
-                          : "w-12 sm:w-14 bg-[#B8C0C4] hover:bg-[#94A0A6]"
+                      className={`relative h-1 w-12 sm:w-14 overflow-hidden rounded-full cursor-pointer transition-colors duration-300 ${
+                        isActive ? "bg-[#B8C0C4]" : "bg-[#B8C0C4] hover:bg-[#94A0A6]"
                       }`}
-                    />
+                    >
+                      {isActive && (
+                        <span
+                          key={safeIndex}
+                          aria-hidden="true"
+                          onAnimationEnd={handleFillEnd}
+                          style={{ animationPlayState: paused ? "paused" : "running" }}
+                          className="absolute inset-0 origin-left rounded-full bg-brand-orange animate-outcome-progress"
+                        />
+                      )}
+                    </button>
                   );
                 })}
               </div>

@@ -78,7 +78,7 @@ export default function AboutStory() {
     <section className="px-[5%] pt-8 pb-14 sm:pt-12 sm:pb-20 lg:pt-16 lg:pb-28">
       <div
         ref={ref}
-        className="space-y-7 sm:space-y-10 lg:space-y-14 font-sora text-xl sm:text-3xl lg:text-4xl xl:text-[44px] font-normal tracking-[-0.02em] leading-[1.35]"
+        className="space-y-7 sm:space-y-10 lg:space-y-14 font-sora text-xl sm:text-3xl lg:text-4xl font-normal tracking-[-0.02em] leading-[1.35]"
       >
         {content.map((tokens, paragraph) => (
           <p key={paragraph}>

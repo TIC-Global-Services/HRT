@@ -95,7 +95,7 @@ export default function HomeHero() {
                 </Title>
                 <motion.p
                   variants={descVariants}
-                  className="mt-3 max-w-3xl text-balance text-[#62737A] text-sm sm:text-base font-normal font-sora leading-[1.35]"
+                  className="mt-3 max-w-4xl text-balance text-[#62737A] text-sm sm:text-base font-normal font-sora leading-[1.35]"
                 >
                   {slide.desc}
                 </motion.p>

@@ -69,7 +69,7 @@ const defaultSolutions: SolutionItem[] = [
     kicker: "DISCOVER",
     title: "Understand the organization",
     description:
-      "Explore business context, organizational structure, culture and existing performance",
+      "Business context, structure, culture and existing performance practices.",
     tags: "Business Context, Structure, Culture",
     iconKey: "discover",
     modal: {
@@ -96,7 +96,7 @@ const defaultSolutions: SolutionItem[] = [
     kicker: "DESIGN",
     title: "Build the performance blueprint",
     description:
-      "Explore business context, organizational structure, culture and existing performance",
+      "Define the framework, goals, roles, measures, review cycles and expectations.",
     tags: "Performance Blueprint, Strategy, Alignment",
     iconKey: "design",
     modal: {
@@ -122,9 +122,9 @@ const defaultSolutions: SolutionItem[] = [
   },
   {
     kicker: "CONFIGURE",
-    title: "Bring the blueprint into Claripa",
+    title: "Translate the blueprint into Claripa",
     description:
-      "Explore business context, organizational structure, culture and existing performance",
+      "Set up organization, roles, goals, workflows, review mechanisms and access.",
     tags: "Configuration, Workflows, Claripa",
     iconKey: "configure",
     modal: {
@@ -152,7 +152,7 @@ const defaultSolutions: SolutionItem[] = [
     kicker: "ENABLE",
     title: "Prepare people for the change",
     description:
-      "Explore business context, organizational structure, culture and existing performance",
+      "Leadership alignment, manager orientation, employee communication and onboarding.",
     tags: "Change Readiness, Enablement, Coaching",
     iconKey: "enable",
     modal: {
@@ -175,9 +175,9 @@ const defaultSolutions: SolutionItem[] = [
   },
   {
     kicker: "ACTIVATE",
-    title: "Put performance into practice",
+    title: "Launch and embed the process",
     description:
-      "Explore business context, organizational structure, culture and existing performance",
+      "Rollout, goal setting, check-ins, contributions, feedback and reviews.",
     tags: "Execution, Check-ins, Daily Habits",
     iconKey: "activate",
     modal: {
@@ -202,9 +202,9 @@ const defaultSolutions: SolutionItem[] = [
   },
   {
     kicker: "EVOLVE",
-    title: "Make performance continuous",
+    title: "Make performance management continuous",
     description:
-      "Explore business context, organizational structure, culture and existing performance",
+      "Insights, interventions, feedback, adoption and improvement.",
     tags: "Continuous Feedback, Insights, Growth",
     iconKey: "evolve",
     modal: {
