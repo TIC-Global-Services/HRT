@@ -145,11 +145,13 @@ const Footer: React.FC = () => {
                   <span className="text-slate-600 font-semibold tracking-wider uppercase text-[10px] sm:text-[11px]">
                     Headquarters
                   </span>
-                  <span className="text-white lowercase text-sm">
-                    HRT Consulting Private Limited
-                    WeWork Lightbridge, 6th Floor,
-                    Hiranandani Business Park, Powai
-                    Mumbai, MAHARASHTRA-400072
+                  <span className="flex flex-col text-white text-sm">
+                    <span>HRT Consulting Private Limited</span>
+                    <span className="lowercase">
+                      WeWork Lightbridge, 6th Floor,
+                      Hiranandani Business Park, Powai
+                      Mumbai, MAHARASHTRA-400072
+                    </span>
                   </span>
                 </div>
                 <div className="flex flex-col items-start gap-1">
