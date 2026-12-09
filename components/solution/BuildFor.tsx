@@ -2,6 +2,7 @@
 
 import BlurText from "@/components/ui/BlurText";
 import { cn } from "@/lib/utils";
+import Image from "next/image";
 
 export interface BuildForCardItem {
   id: string;
@@ -9,6 +10,7 @@ export interface BuildForCardItem {
   description?: string;
   eyebrow?: string;
   variant?: "default" | "highlight";
+  image?: string;
 }
 
 export const buildForContent: {
@@ -25,42 +27,49 @@ export const buildForContent: {
     {
       id: "connected",
       title: "Connected",
+      image: "/solutions-hub/connected.png",
       description:
         "Connect Claripa with your existing ecosystem to create seamless flow of people, data and work.",
     },
     {
       id: "limitless",
       title: "Limitless",
+      image: "/solutions-hub/limitless.png",
       description:
         "Access goals, performance and work seamlessly wherever your work takes you.",
     },
     {
       id: "agile",
       title: "Agile",
+      image: "/solutions-hub/agile.png",
       description:
         "Adapt workflows, frameworks, and configurations to fit the way your organization works.",
     },
     {
       id: "reliable",
       title: "Reliable",
+      image: "/solutions-hub/reliable.png",
       description:
         "Your people and performance data deserve protection, privacy and dependable access.",
     },
     {
       id: "intuitive",
       title: "Intuitive",
+      image: "/solutions-hub/intuitive.png",
       description:
         "Intuitive Experiences that make it easier for employees and managers to get things done.",
     },
     {
       id: "partner-led",
       title: "Partner – led",
+      image: "/solutions-hub/partner-led.png",
       description:
         "We guide you from strategy to execution with dedicated consulting support.",
     },
     {
       id: "advantage-driven",
       title: "Advantage-driven",
+      image: "/solutions-hub/advantage-driven.png",
       description:
         "More impact, less cost. Claripa drives measurable value that grows with your business.",
     },
@@ -75,16 +84,35 @@ export const buildForContent: {
 
 function BuildForCard({ card }: { card: BuildForCardItem }) {
   const isHighlight = card.variant === "highlight";
+  const hasImage = Boolean(card.image) && !isHighlight;
 
   return (
     <article
       className={cn(
-        "flex flex-col rounded-[22px] sm:rounded-[24px] border p-6 sm:p-7 min-h-[230px] sm:min-h-[250px] lg:min-h-[264px] transition-colors duration-300",
+        "group relative isolate flex flex-col overflow-hidden rounded-[22px] sm:rounded-[24px] min-h-[260px] sm:min-h-[280px] lg:min-h-[300px] transition-transform duration-500 ease-out hover:-translate-y-1 focus-within:-translate-y-1",
         isHighlight
-          ? "justify-between bg-[#F5F3EE] border-[#ECE9E3] hover:border-brand-orange/60"
-          : "justify-end bg-white border-[#ECEAE4] hover:border-brand-orange"
+          ? "justify-between border border-[#ECE9E3] bg-[#F5F3EE] p-6 sm:p-7"
+        : "justify-end bg-white"
       )}
     >
+      {hasImage && (
+        <Image
+          src={card.image!}
+          alt=""
+          fill
+          sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+          className="object-cover transition-[opacity,transform] duration-700 ease-out group-hover:scale-[1.04] group-hover:opacity-0 group-focus-within:scale-[1.04] group-focus-within:opacity-0"
+        />
+      )}
+
+      {hasImage && (
+        <>
+          <div className="pointer-events-none absolute inset-0 bg-white opacity-0 transition-opacity duration-500 group-hover:opacity-100 group-focus-within:opacity-100" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#102f3a]/85 via-[#102f3a]/15 to-transparent transition-opacity duration-500 group-hover:opacity-0 group-focus-within:opacity-0" />
+          <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/5 via-transparent to-black/10" />
+        </>
+      )}
+
       {card.eyebrow && (
         <div className="inline-flex items-center gap-2 font-geist-mono text-[11px] sm:text-xs font-semibold tracking-tight text-brand-orange uppercase">
           <span
@@ -95,24 +123,36 @@ function BuildForCard({ card }: { card: BuildForCardItem }) {
         </div>
       )}
 
-      <div className="flex flex-col mt-auto pt-12">
-        <h3
-          className={cn(
-            "font-sora font-medium tracking-[-0.025em] leading-[1.2] text-[#254F5F]",
-            isHighlight
-              ? "text-[20px] sm:text-[22px] whitespace-pre-line"
-              : "text-[19px] sm:text-[21px]"
+      {hasImage ? (
+        <div className="absolute inset-x-6 bottom-6 z-10 flex flex-col justify-end sm:inset-x-7 sm:bottom-7">
+          <h3 className="font-sora text-[19px] sm:text-[21px] font-medium tracking-[-0.025em] leading-[1.2] text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.3)] transition-[color,text-shadow] duration-500 ease-out group-hover:text-[#254F5F] group-hover:drop-shadow-none group-focus-within:text-[#254F5F] group-focus-within:drop-shadow-none">
+            {card.title}
+          </h3>
+          {card.description && (
+            <p className="mt-2 max-h-0 translate-y-2 overflow-hidden font-sans text-[13px] sm:text-sm leading-[1.45] text-[#62737A] opacity-0 transition-[max-height,opacity,transform] duration-500 ease-out group-hover:max-h-24 group-hover:translate-y-0 group-hover:opacity-100 group-focus-within:max-h-24 group-focus-within:translate-y-0 group-focus-within:opacity-100">
+              {card.description}
+            </p>
           )}
-        >
-          {card.title}
-        </h3>
-
-        {card.description && (
-          <p className="font-sans text-[13px] sm:text-sm text-[#62737A] leading-[1.45] mt-2">
-            {card.description}
-          </p>
-        )}
-      </div>
+        </div>
+      ) : (
+        <div className="relative z-10 flex flex-col mt-auto pt-12">
+          <h3
+            className={cn(
+              "font-sora font-medium tracking-[-0.025em] leading-[1.2] text-[#254F5F]",
+              isHighlight
+                ? "text-[20px] sm:text-[22px] whitespace-pre-line"
+                : "text-[19px] sm:text-[21px]"
+            )}
+          >
+            {card.title}
+          </h3>
+          {card.description && (
+            <p className="font-sans text-[13px] sm:text-sm text-[#62737A] leading-[1.45] mt-2">
+              {card.description}
+            </p>
+          )}
+        </div>
+      )}
     </article>
   );
 }
@@ -124,7 +164,7 @@ export default function BuildFor() {
     <section
       id="built-for"
       aria-label="Built for how your organisation works"
-      className="relative w-full bg-white py-20 sm:py-24 lg:py-28 overflow-hidden"
+      className="relative w-full  py-20 sm:py-24 lg:py-28 overflow-hidden"
     >
       <div className="px-[5%]">
         {/* Section Header */}

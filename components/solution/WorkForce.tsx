@@ -132,7 +132,7 @@ export default function Workforce() {
     <section
       id="solutions"
       aria-label="Claripa Workforce Signals"
-      className="relative w-full bg-white py-20 sm:py-24 lg:py-28 overflow-hidden"
+      className="relative w-full  py-20 sm:py-24 lg:py-28 overflow-hidden"
     >
       <div className="px-[5%]">
         {/* Section Header */}

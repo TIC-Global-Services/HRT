@@ -35,7 +35,7 @@ export default function IntegrationsTrust() {
     <section
       id="integrations"
       aria-label="Integrations and Security"
-      className="relative w-full bg-white py-8 sm:py-10 lg:py-12 overflow-hidden"
+      className="relative w-full  py-8 sm:py-10 lg:py-12 overflow-hidden"
     >
       {/* Self-contained CSS for smooth continuous orbital rotation */}
       <style>{`

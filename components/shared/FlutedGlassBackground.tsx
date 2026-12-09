@@ -340,7 +340,7 @@ function hexToRgb(hex: string): [number, number, number] {
 export default function FlutedGlassBackground({
     colorA = "#FBD9C2",
     colorB = "#F8720C",
-    background = "#FFFFFF",
+    background = "#f7f6f3",
     desktopSlits = 1440 / 76.55,
     mobileSlitWidth = 76.5,
     desktopBreakpoint = 1024,

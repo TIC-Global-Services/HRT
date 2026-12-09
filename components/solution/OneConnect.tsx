@@ -132,7 +132,7 @@ export default function OneConnect({
       id="one-connected-platform"
       aria-label="One Connected Platform"
       className={cn(
-        "relative w-full bg-white py-20 sm:py-24 lg:py-28 overflow-hidden",
+        "relative w-full  py-20 sm:py-24 lg:py-28 overflow-hidden",
         className
       )}
     >

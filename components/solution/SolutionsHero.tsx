@@ -31,7 +31,7 @@ const SolutionsHero: React.FC = () => {
   }, []);
 
   return (
-    <section className="relative w-full pt-12 pb-24 md:pt-16 md:pb-32 overflow-hidden bg-white">
+    <section className="relative w-full pt-12 pb-24 md:pt-16 md:pb-32 overflow-hidden ">
       {/* Background Hero Blinds Layer (Interactive WebGL2 Shader preserving exact design shape) */}
       <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden flex justify-center">
         <div className="relative w-full max-w-[1400px] h-[550px] sm:h-[700px] md:h-[860px] lg:h-[980px] -top-6 sm:-top-10 md:-top-14">

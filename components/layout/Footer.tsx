@@ -191,7 +191,7 @@ const Footer: React.FC = () => {
             </div>
 
             {/* Right Navigation Columns */}
-            <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 gap-6 sm:gap-8">
+            <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_minmax(0,1fr)_auto] gap-6 sm:gap-8">
               {/* SOLUTIONS */}
               <div>
                 <h3 className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-[#B2C6D0] font-geist-mono mb-3.5">
@@ -411,6 +411,25 @@ const Footer: React.FC = () => {
                     </Link>
                   </li>
                 </ul>
+              </div>
+
+              <div className="col-span-2 sm:col-span-1 flex flex-row sm:flex-col items-center sm:items-end justify-center sm:justify-start gap-4 sm:gap-3 pt-2 sm:pt-0 lg:translate-x-6 lg:translate-y-3">
+                <Image
+                  src="/iso-footer.png"
+                  alt="ISO 27001 certified"
+                  width={1160}
+                  height={1160}
+                  sizes="(max-width: 639px) 76px, (max-width: 1023px) 110px, 150px"
+                  className="w-[76px] h-[76px] sm:w-[110px] sm:h-[110px] lg:w-[150px] lg:h-[150px] object-contain shrink-0"
+                />
+                <Image
+                  src="/dpdp.png"
+                  alt="Digital Personal Data Protection compliant"
+                  width={2048}
+                  height={2048}
+                  sizes="(max-width: 639px) 76px, (max-width: 1023px) 100px, 132px"
+                  className="w-[84px] h-[84px] sm:w-[112px] sm:h-[112px] lg:w-[152px] lg:h-[152px] object-contain shrink-0"
+                />
               </div>
             </div>
           </div>

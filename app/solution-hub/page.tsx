@@ -13,7 +13,7 @@ export const metadata = {
 
 export default function SolutionsPage() {
   return (
-    <div className="flex-1 w-full flex flex-col bg-white">
+    <div className="flex-1 w-full flex flex-col bg-surface-warm">
       <SolutionsHero />
       <Workforce />
       <OneConnect />
