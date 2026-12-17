@@ -1,9 +1,8 @@
-// Blog types, shared utilities, and re-exports of Nexohra and Claripa datasets
+// Blog types, shared utilities, and re-exports of the Claripa dataset
 import { allCaseStudies } from "./caseStudies";
-import { allBlogsNexohra } from "./blogsNexohra";
 import { allBlogsClaripa } from "./blogsClaripa";
 
-export { allCaseStudies, allBlogsNexohra, allBlogsClaripa };
+export { allCaseStudies, allBlogsClaripa };
 
 export interface BlogContentBlock {
   type: "paragraph" | "heading" | "subheading" | "bullet-list" | "comparison-table" | "quote" | "stat";
@@ -56,28 +55,18 @@ export interface BlogPost {
   sections: BlogSection[];
 }
 
-// Default active dataset across the site (Claripa)
+// Active dataset across the site (Claripa)
 export const allBlogs: BlogPost[] = allBlogsClaripa;
 
 export const allInsights: BlogPost[] = [...allBlogs, ...allCaseStudies];
-export const allInsightsNexohra: BlogPost[] = [...allBlogsNexohra, ...allCaseStudies];
-export const allInsightsClaripa: BlogPost[] = [...allBlogsClaripa, ...allCaseStudies];
 
-// Lookup helpers supporting both variants
-export function getBlogBySlug(
-  slug: string,
-  variant: "claripa" | "nexohra" = "nexohra"
-): BlogPost | undefined {
-  console.log("variantvariant",variant)
-  const insights = variant === "nexohra" ? allInsightsNexohra : allInsightsClaripa;
-  return insights.find((b) => b.slug === slug || b.id === slug);
+// Lookup helpers
+export function getBlogBySlug(slug: string): BlogPost | undefined {
+  return allInsights.find((b) => b.slug === slug || b.id === slug);
 }
 
-export function getRelatedBlogs(
-  currentSlug: string,
-  count: number = 3,
-  variant: "claripa" | "nexohra" = "nexohra"
-): BlogPost[] {
-  const insights = variant === "nexohra" ? allInsightsNexohra : allInsightsClaripa;
-  return insights.filter((b) => b.slug !== currentSlug && b.id !== currentSlug).slice(0, count);
+export function getRelatedBlogs(currentSlug: string, count: number = 3): BlogPost[] {
+  return allInsights
+    .filter((b) => b.slug !== currentSlug && b.id !== currentSlug)
+    .slice(0, count);
 }

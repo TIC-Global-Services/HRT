@@ -14,7 +14,7 @@ const SmoothScroller = ({ children }: LenisProviderProps) => {
 
   useEffect(() => {
     const lenis = new Lenis({
-      lerp: 0.12,
+      lerp: 0.1,
       wheelMultiplier: 1,
       syncTouch: false,
       autoRaf: true,

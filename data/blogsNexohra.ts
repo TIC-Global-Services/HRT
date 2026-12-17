@@ -1,7 +1,7 @@
-// Blog dataset with 100% original text using Nexohra (from Blog1.docx - Blog6.docx)
+// Blog dataset with 100% original text using Claripa (from Blog1.docx - Blog6.docx)
 import type { BlogPost } from "./blogs";
 
-export const allBlogsNexohra: BlogPost[] = [
+export const allBlogsClaripa: BlogPost[] = [
   {
     "id": "blog-1",
     "slug": "hidden-cost-employee-disengagement",
@@ -24,7 +24,7 @@ export const allBlogsNexohra: BlogPost[] = [
       "Employee disengagement is a multi-trillion-dollar problem impacting productivity, culture and retention",
       "Disengagement is rarely sudden. It starts with small, almost invisible signs-skipped meetings, reduced participation, or declining collaboration",
       "Traditional engagement methods are reactive, too slow and fragmented; Annual surveys and periodic check-ins provide \"static snapshots\" of the past",
-      "Solving the $8.9T problem requires moving from periodic snapshots to Continuous Workforce Intelligence- an AI-powered approach Nexohra brings to life by detecting early signals of disengagement and guiding timely, data-driven targeted interventions"
+      "Solving the $8.9T problem requires moving from periodic snapshots to Continuous Workforce Intelligence- an AI-powered approach Claripa brings to life by detecting early signals of disengagement and guiding timely, data-driven targeted interventions"
     ],
     "statsHighlight": {
       "value": "$8.9T",
@@ -162,11 +162,11 @@ export const allBlogsNexohra: BlogPost[] = [
       },
       {
         "id": "built-for-this-problem",
-        "title": "Nexohra - Built for This Problem",
+        "title": "Claripa - Built for This Problem",
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Nexohra is specifically built to operationalize this intelligence layer by continuously translating workforce signals into actionable engagement insights."
+            "text": "Claripa is specifically built to operationalize this intelligence layer by continuously translating workforce signals into actionable engagement insights."
           },
           {
             "type": "paragraph",
@@ -226,7 +226,7 @@ export const allBlogsNexohra: BlogPost[] = [
       "AI has raised the performance baseline, making annual review models less relevant",
       "Modern performance management should be continuous, evidence-based and focused on growth rather than just ratings",
       "Managers are more effective when they are supported by timely intelligence rather than just review-cycle data",
-      "This is the kind of shift Nexohra is built to support, moving organizations from static reviews toward continuous performance intelligence"
+      "This is the kind of shift Claripa is built to support, moving organizations from static reviews toward continuous performance intelligence"
     ],
     "statsHighlight": {
       "value": "365 Days",
@@ -402,11 +402,11 @@ export const allBlogsNexohra: BlogPost[] = [
       },
       {
         "id": "redefining-performance-intelligence",
-        "title": "Nexohra: Redefining Performance Intelligence",
+        "title": "Claripa: Redefining Performance Intelligence",
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Nexohra operationalizes this logic to move from static reviews to continuous performance intelligence aligned with organization goals."
+            "text": "Claripa operationalizes this logic to move from static reviews to continuous performance intelligence aligned with organization goals."
           },
           {
             "type": "paragraph",
@@ -414,7 +414,7 @@ export const allBlogsNexohra: BlogPost[] = [
           },
           {
             "type": "paragraph",
-            "text": "Instead of treating performance as an annual exercise, Nexohra helps organizations understand it as an ongoing system of signals, conversations and actions, all aligned to real work as it happens. This ensures performance is not just assessed, but actively shaped through better awareness, better conversations and better decisions."
+            "text": "Instead of treating performance as an annual exercise, Claripa helps organizations understand it as an ongoing system of signals, conversations and actions, all aligned to real work as it happens. This ensures performance is not just assessed, but actively shaped through better awareness, better conversations and better decisions."
           },
           {
             "type": "paragraph",
@@ -430,7 +430,7 @@ export const allBlogsNexohra: BlogPost[] = [
           },
           {
             "type": "paragraph",
-            "text": "Book a Demo | Explore Nexohra"
+            "text": "Book a Demo | Explore Claripa"
           }
         ]
       }
@@ -458,7 +458,7 @@ export const allBlogsNexohra: BlogPost[] = [
       "The first 90 days are the most critical phase of the employee lifecycle, shaping long-term engagement, productivity and retention",
       "Traditional onboarding focuses on checklist-based task completion, but completion does not guarantee meaningful assimilation",
       "Predictive assimilation shifts onboarding from static execution to continuous understanding of early employee integration",
-      "Nexohra operationalizes this shift through AI-driven onboarding intelligence, helping organizations compress onboarding cycles and strengthen early-stage employee success"
+      "Claripa operationalizes this shift through AI-driven onboarding intelligence, helping organizations compress onboarding cycles and strengthen early-stage employee success"
     ],
     "statsHighlight": {
       "value": "20%",
@@ -576,7 +576,7 @@ export const allBlogsNexohra: BlogPost[] = [
           },
           {
             "type": "paragraph",
-            "text": "This is where AI-driven intelligent onboarding mechanism create measurable impact. Instead of relying on delayed signals, Nexohra surfaces early integration patterns across:"
+            "text": "This is where AI-driven intelligent onboarding mechanism create measurable impact. Instead of relying on delayed signals, Claripa surfaces early integration patterns across:"
           },
           {
             "type": "bullet-list",
@@ -604,7 +604,7 @@ export const allBlogsNexohra: BlogPost[] = [
           },
           {
             "type": "paragraph",
-            "text": "Nexohra gives organizations the intelligence to onboard smarter by compressing the ramp-up cycle, surfacing potential risks sooner and ensuring new hires receive the right support to contribute, connect and stay."
+            "text": "Claripa gives organizations the intelligence to onboard smarter by compressing the ramp-up cycle, surfacing potential risks sooner and ensuring new hires receive the right support to contribute, connect and stay."
           },
           {
             "type": "paragraph",
@@ -616,7 +616,7 @@ export const allBlogsNexohra: BlogPost[] = [
           },
           {
             "type": "paragraph",
-            "text": "Book a Demo | Explore Nexohra"
+            "text": "Book a Demo | Explore Claripa"
           }
         ]
       }
@@ -696,7 +696,7 @@ export const allBlogsNexohra: BlogPost[] = [
           },
           {
             "type": "paragraph",
-            "text": "Employees who experience at least one internal move show 41% lower attrition intent compared to those who do not. Those with multiple internal moves show up to 59% lower attrition intent, independent of compensation or manager relationship.2Organizations that are more effective at enabling internal mobility also see materially lower voluntary attrition overall."
+            "text": "Employees who experience at least one internal move show 41% lower attrition intent compared to those who do not. Those with multiple internal moves show up to 59% lower attrition intent, independent of compensation or manager relationship. Organizations that are more effective at enabling internal mobility also see materially lower voluntary attrition overall."
           },
           {
             "type": "paragraph",
@@ -792,15 +792,15 @@ export const allBlogsNexohra: BlogPost[] = [
       },
       {
         "id": "making-the-invisible-visible",
-        "title": "Nexohra - Making the Invisible Visible",
+        "title": "Claripa - Making the Invisible Visible",
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Nexohra's talent intelligence module continuously maps workforce capabilities by tracking development progress, adjacency opportunities and connecting individual potential to internal roles, projects and future strategic needs."
+            "text": "Claripa's talent intelligence module continuously maps workforce capabilities by tracking development progress, adjacency opportunities and connecting individual potential to internal roles, projects and future strategic needs."
           },
           {
             "type": "paragraph",
-            "text": "When a capability gap emerges, Nexohra surfaces the internal candidates closest to filling it along with the intelligence required to guide development and deployment decisions with confidence."
+            "text": "When a capability gap emerges, Claripa surfaces the internal candidates closest to filling it along with the intelligence required to guide development and deployment decisions with confidence."
           },
           {
             "type": "paragraph",
@@ -812,7 +812,7 @@ export const allBlogsNexohra: BlogPost[] = [
           },
           {
             "type": "paragraph",
-            "text": "Book a Demo | Explore Nexohra"
+            "text": "Book a Demo | Explore Claripa"
           }
         ]
       },
@@ -982,12 +982,12 @@ export const allBlogsNexohra: BlogPost[] = [
         ]
       },
       {
-        "id": "about-nexohra",
-        "title": "About Nexohra",
+        "id": "about-Claripa",
+        "title": "About Claripa",
         "blocks": [
           {
             "type": "paragraph",
-            "text": "Nexohra helps organizations move from reactive HR reporting to continuous workforce intelligence by connecting signals across engagement, performance, manager effectiveness and retention risk to surface actionable insights before problems escalate."
+            "text": "Claripa helps organizations move from reactive HR reporting to continuous workforce intelligence by connecting signals across engagement, performance, manager effectiveness and retention risk to surface actionable insights before problems escalate."
           },
           {
             "type": "paragraph",
@@ -1175,7 +1175,7 @@ export const allBlogsNexohra: BlogPost[] = [
           },
           {
             "type": "paragraph",
-            "text": "Nexohra is built to give managers the structure and intelligence to lead their teams effectively, systematizing what was previously manual and fragmented, so the people closest to your workforce can focus on what actually matters."
+            "text": "Claripa is built to give managers the structure and intelligence to lead their teams effectively, systematizing what was previously manual and fragmented, so the people closest to your workforce can focus on what actually matters."
           }
         ]
       }
@@ -1183,4 +1183,4 @@ export const allBlogsNexohra: BlogPost[] = [
   }
 ];
 
-export default allBlogsNexohra;
+export default allBlogsClaripa;

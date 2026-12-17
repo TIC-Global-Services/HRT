@@ -6,7 +6,7 @@ const parsed = require('../content/blogs/parsed-blogs.json');
 function cleanText(text) {
   if (!text) return '';
   return text
-    .replace(/Nexohra/g, 'Claripa')
+    .replace(/Claripa/g, 'Claripa')
     .replace(/\s+/g, ' ')
     .trim();
 }

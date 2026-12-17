@@ -64,11 +64,21 @@ export default function ScrollTimeline({
 
   useEffect(() => {
     updateActiveStep();
-    window.addEventListener("scroll", updateActiveStep, { passive: true });
+    // Coalesce scroll events to one layout read per frame (Lenis fires one per frame)
+    let raf = 0;
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(() => {
+        raf = 0;
+        updateActiveStep();
+      });
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", updateActiveStep);
 
     return () => {
-      window.removeEventListener("scroll", updateActiveStep);
+      cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", updateActiveStep);
     };
   }, [updateActiveStep]);

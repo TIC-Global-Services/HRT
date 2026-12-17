@@ -52,30 +52,30 @@ const navItems: NavItem[] = [
     //   },
     // ],
   },
-  {
-    label: "Platform",
-    href: "/platform",
-    children: [
-      // {
-      //   title: "Platform Overview",
-      //   description: "Connect workforce data with real-time decision intelligence",
-      //   href: "/platform",
-      //   icon: <Cpu className="w-4 h-4 text-[#1C4E5B]" />,
-      // },
-      // {
-      //   title: "AI Signal Engine",
-      //   description: "Machine learning models designed specifically for HR analytics",
-      //   href: "/platform",
-      //   icon: <Sparkles className="w-4 h-4 text-[#F06A25]" />,
-      // },
-      // {
-      //   title: "Enterprise Security",
-      //   description: "SOC 2 Type II certified, GDPR compliant, enterprise grade",
-      //   href: "/platform",
-      //   icon: <Shield className="w-4 h-4 text-[#1C4E5B]" />,
-      // },
-    ],
-  },
+  // {
+  //   label: "Platform",
+  //   href: "/platform",
+  //   children: [
+  //     // {
+  //     //   title: "Platform Overview",
+  //     //   description: "Connect workforce data with real-time decision intelligence",
+  //     //   href: "/platform",
+  //     //   icon: <Cpu className="w-4 h-4 text-[#1C4E5B]" />,
+  //     // },
+  //     // {
+  //     //   title: "AI Signal Engine",
+  //     //   description: "Machine learning models designed specifically for HR analytics",
+  //     //   href: "/platform",
+  //     //   icon: <Sparkles className="w-4 h-4 text-[#F06A25]" />,
+  //     // },
+  //     // {
+  //     //   title: "Enterprise Security",
+  //     //   description: "SOC 2 Type II certified, GDPR compliant, enterprise grade",
+  //     //   href: "/platform",
+  //     //   icon: <Shield className="w-4 h-4 text-[#1C4E5B]" />,
+  //     // },
+  //   ],
+  // },
   {
     label: "Insights",
     href: "/insight",
@@ -145,11 +145,11 @@ const Navabar: React.FC = () => {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-50 w-full transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-50 w-full transition-[background-color,border-color,box-shadow] duration-300 ${
           isHome
             ? scrolled || mobileMenuOpen
-              ? "bg-[#F7F6F3] backdrop-blur-md border-b border-[#EAE6DF] shadow-[0_4px_20px_rgba(0,0,0,0.03)]"
-              : "bg-[#F7F6F3] backdrop-blur-md border-b border-transparent"
+              ? "bg-[#F7F6F3] border-b border-[#EAE6DF] shadow-[0_4px_20px_rgba(0,0,0,0.03)]"
+              : "bg-[#F7F6F3] border-b border-transparent"
             : scrolled || mobileMenuOpen
               ? "bg-[#F7F6F3]/95 backdrop-blur-md border-b border-[#EAE6DF] shadow-[0_4px_20px_rgba(0,0,0,0.03)]"
               : "bg-[#F7F6F3]/80 backdrop-blur-md border-b border-transparent"

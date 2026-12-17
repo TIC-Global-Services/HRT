@@ -436,402 +436,402 @@ export const allBlogsClaripa: BlogPost[] = [
       }
     ]
   },
-  {
-    "id": "blog-3",
-    "slug": "onboarding-reimagined-predictive-assimilation",
-    "blogNumber": 3,
-    "title": "Onboarding Reimagined: The Strategic ROI of Predictive Assimilation",
-    "subtitle": "Most organizations treat onboarding as a process to complete. The most effective ones treat it as an intelligence opportunity to act on.",
-    "category": "BLOGS",
-    "topic": "ONBOARDING",
-    "isFeatured": true,
-    "date": "JUN 10, 2025",
-    "readTime": "5 min read",
-    "author": {
-      "name": "Workforce Research & Strategy",
-      "role": "Workforce Intelligence",
-      "avatar": "/team.jpg"
-    },
-    "image": "/blog-3.png",
-    "coverImageAlt": "Onboarding Reimagined: The Strategic ROI of Predictive Assimilation",
-    "keyTakeaways": [
-      "The first 90 days are the most critical phase of the employee lifecycle, shaping long-term engagement, productivity and retention",
-      "Traditional onboarding focuses on checklist-based task completion, but completion does not guarantee meaningful assimilation",
-      "Predictive assimilation shifts onboarding from static execution to continuous understanding of early employee integration",
-      "Claripa operationalizes this shift through AI-driven onboarding intelligence, helping organizations compress onboarding cycles and strengthen early-stage employee success"
-    ],
-    "statsHighlight": {
-      "value": "20%",
-      "label": "Of employee turnover occurs within the first 45 days of joining"
-    },
-    "sections": [
-      {
-        "id": "overview",
-        "title": "Overview",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "Most organizations treat onboarding as a process to complete. The most effective ones treat it as an intelligence opportunity to act on."
-          },
-          {
-            "type": "paragraph",
-            "text": "The difference between the two is significant. It shows up in how quickly new hires contribute, how long they stay and how much of the recruitment investment the organization ultimately protects."
-          }
-        ]
-      },
-      {
-        "id": "the-stakes-are-higher-than-most-organizations-realize",
-        "title": "The Stakes Are Higher Than Most Organizations Realize",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "The first 90 days of employment are the most consequential period in a new hire's journey. Research consistently shows that the experiences, relationships and signals a new employee encounters in this window shape their long-term performance, engagement and retention."
-          },
-          {
-            "type": "paragraph",
-            "text": "Get it right and you accelerate contribution, build cultural alignment and protect the investment made in attracting and hiring talent."
-          },
-          {
-            "type": "paragraph",
-            "text": "Get it wrong or simply leave it to chance and the consequences compound quickly."
-          },
-          {
-            "type": "paragraph",
-            "text": "The cost of early attrition in recruitment, lost productivity and team disruption typically far exceeds what a structured onboarding approach would require."
-          },
-          {
-            "type": "paragraph",
-            "text": "Yet despite these stakes, onboarding in most organizations remains an administrative exercise:"
-          },
-          {
-            "type": "bullet-list",
-            "items": [
-              "Paperwork",
-              "System access",
-              "Introductory meetings",
-              "A checklist that gets ticked and archived"
-            ]
-          },
-          {
-            "type": "paragraph",
-            "text": "What is often missing is the intelligence around how a new hire is integrating into the role, the team and the organization."
-          }
-        ]
-      },
-      {
-        "id": "the-problem-with-traditional-onboarding",
-        "title": "The Problem with Traditional Onboarding",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "Traditional onboarding operates on assumption."
-          },
-          {
-            "type": "paragraph",
-            "text": "If a new hire attends inductions, completes learning modules and meets key stakeholders, the process is considered successful."
-          },
-          {
-            "type": "paragraph",
-            "text": "But completion is not assimilation. A new hire can complete every onboarding activity and still be struggling with role clarity, cultural alignment or their manager relationship."
-          },
-          {
-            "type": "paragraph",
-            "text": "They may feel overwhelmed, underutilized or disconnected without those signals surfacing in a process built around task completion rather than experiences. By the time these issues become visible, often during a 3-month review or a resignation within 6 months, the opportunity for early intervention has already passed."
-          },
-          {
-            "type": "paragraph",
-            "text": "The first 90 days are not simply a transition phase. They represent the highest-leverage window in the employee lifecycle. Yet most organizations navigate it with limited visibility."
-          }
-        ]
-      },
-      {
-        "id": "what-predictive-assimilation-changes",
-        "title": "What Predictive Assimilation Changes",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "Predictive assimilation reframes onboarding to a system of continuous workforce intelligence. Instead of focusing only on task completion, organizations begin to understand how new hires are progressing in their ability to contribute, connect and adapt. This creates a more responsive onboarding experience, where managers are better equipped to guide early conversations, HR has clearer visibility into integration challenges and employees receive more relevant support during their early journey."
-          },
-          {
-            "type": "paragraph",
-            "text": "Onboarding becomes less about tracking steps and more about enabling successful transition."
-          }
-        ]
-      },
-      {
-        "id": "the-roi-case-is-compelling",
-        "title": "The ROI Case Is Compelling",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "The business case for predictive assimilation becomes clear when the numbers are examined. Replacing an employee who leaves within their first year typically costs 1.5 to 2 times their annual salary, once recruitment effort, onboarding investment, lost productivity and team disruption are considered."
-          },
-          {
-            "type": "paragraph",
-            "text": "Reducing early attrition even slightly across a workforce can generate meaningful financial savings. But retention is only one part of the equation here."
-          },
-          {
-            "type": "paragraph",
-            "text": "Time-to-productivity is one of the most powerful, yet underleveraged performance levers available to organizations. Every week a new hire spends ramping up before reaching full contribution represents a week of unrealized output. Compressing that window through intelligent, adaptive onboarding accelerates the return on every hiring investment."
-          },
-          {
-            "type": "paragraph",
-            "text": "This is where AI-driven intelligent onboarding mechanism create measurable impact. Instead of relying on delayed signals, Claripa surfaces early integration patterns across:"
-          },
-          {
-            "type": "bullet-list",
-            "items": [
-              "how employees are adapting to their roles",
-              "how effectively they are integrating into teams",
-              "where additional support may be required"
-            ]
-          },
-          {
-            "type": "paragraph",
-            "text": "By bringing structure and clarity to this early phase, organizations can enable faster alignment, stronger engagement and more consistent early contribution."
-          },
-          {
-            "type": "paragraph",
-            "text": "The outcome is a more effective transition from hiring to meaningful participation in a shorter time frame."
-          },
-          {
-            "type": "paragraph",
-            "text": "Organizations that treat onboarding as a strategic capability, rather than an administrative obligation, are the ones that see its impact most clearly in their retention data, their time-to-productivity metrics and the quality of their new hire experience."
-          },
-          {
-            "type": "paragraph",
-            "text": "Predictive assimilation is not simply a technology upgrade to an existing process. It is a fundamental redefinition of what onboarding should accomplish and what becomes possible when organizations finally have the intelligence to guide it effectively."
-          },
-          {
-            "type": "paragraph",
-            "text": "Claripa gives organizations the intelligence to onboard smarter by compressing the ramp-up cycle, surfacing potential risks sooner and ensuring new hires receive the right support to contribute, connect and stay."
-          },
-          {
-            "type": "paragraph",
-            "text": "Because the recruitment investment deserves more than a checklist."
-          },
-          {
-            "type": "paragraph",
-            "text": "Ready to see what intelligent onboarding looks like in practice?"
-          },
-          {
-            "type": "paragraph",
-            "text": "Book a Demo | Explore Claripa"
-          }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "blog-4",
-    "slug": "unlocking-workforce-potential-skill-adjacency",
-    "blogNumber": 4,
-    "title": "Unlocking Workforce Potential through Skill Adjacency",
-    "subtitle": "Most organizations default to external hiring when a capability gap emerges. Whether a new technology surfaces, a strategic initiative takes shape or a critical role opens up, the response is instinctive: open a requisition, engage recruiters, begin the search.",
-    "category": "BLOGS",
-    "topic": "SKILLS",
-    "isFeatured": true,
-    "date": "JUN 24, 2025",
-    "readTime": "6 min read",
-    "author": {
-      "name": "Workforce Research & Strategy",
-      "role": "Workforce Intelligence",
-      "avatar": "/team.jpg"
-    },
-    "image": "/blog-4.png",
-    "coverImageAlt": "Unlocking Workforce Potential through Skill Adjacency",
-    "keyTakeaways": [
-      "Most capability gaps exist not because talent is missing, but because existing skills are not visible or fully understood",
-      "External hiring is often a slower and more expensive path",
-      "Adjacency is the key to scale- Shifting focus from \"who has the skill\" to \"who is close enough to learn it quickly\" enable faster, more efficient role fulfilment",
-      "Internal mobility emerges as one of the strongest levers for retention, engagement and workforce resilience",
-      "Static skill inventories are outdated; dynamic capability mapping, powered by AI-driven talent intelligence, makes workforce capability visible, actionable and deployable at scale"
-    ],
-    "statsHighlight": {
-      "value": "41%",
-      "label": "Lower attrition intent for employees with at least one internal move"
-    },
-    "sections": [
-      {
-        "id": "overview",
-        "title": "Overview",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "Most organizations default to external hiring when a capability gap emerges. Whether a new technology surfaces, a strategic initiative takes shape or a critical role opens up, the response is instinctive: open a requisition, engage recruiters, begin the search."
-          },
-          {
-            "type": "paragraph",
-            "text": "It is a familiar playbook. It is also, more often than not, the slowest. Many organizations report taking months, sometimes over a year, to fill niche roles. Meanwhile, the capability they need frequently already exists within their workforce- undiscovered, underdeveloped or simply not visible."
-          },
-          {
-            "type": "paragraph",
-            "text": "For example, a data analyst may already be building ML expertise. A project manager may have developed strategic depth through cross-functional exposure. An engineer may have acquired systems-level thinking through integration work."
-          },
-          {
-            "type": "paragraph",
-            "text": "This hidden depth exists in almost every workforce. Yet it goes largely untapped not because organizations do not value internal talent, but because they lack real-time mechanisms to map it and connect to opportunities."
-          },
-          {
-            "type": "paragraph",
-            "text": "The most expensive talent gap is often not the one you cannot fill externally, but the one you could have filled internally, if you had known it was there."
-          },
-          {
-            "type": "paragraph",
-            "text": "Industry research reflects: only 39% of organizations say they are highly effective at providing visibility into employee skills and development needs.1"
-          },
-          {
-            "type": "paragraph",
-            "text": "The issue is not the absence of potential, but the visibility into where that potential exists."
-          }
-        ]
-      },
-      {
-        "id": "the-case-for-internal-mobility",
-        "title": "The Case for Internal Mobility",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "The case for internal mobility is well established, but poorly operationalized."
-          },
-          {
-            "type": "paragraph",
-            "text": "Employees who experience at least one internal move show 41% lower attrition intent compared to those who do not. Those with multiple internal moves show up to 59% lower attrition intent, independent of compensation or manager relationship.2Organizations that are more effective at enabling internal mobility also see materially lower voluntary attrition overall."
-          },
-          {
-            "type": "paragraph",
-            "text": "The implication is clear: when employees can see a path forward within the organization, they are far less likely to look outside."
-          },
-          {
-            "type": "paragraph",
-            "text": "Internal mobility is therefore not just a career development lever. It is one of the strongest retention mechanisms available."
-          },
-          {
-            "type": "paragraph",
-            "text": "And yet, most organizations still rely on static data like Job titles, historical performance ratings and skills captured at hiring. This data ages quickly and rarely reflects what people have actually learned or become capable of over time. Workforce decisions end up being made on an incomplete picture."
-          }
-        ]
-      },
-      {
-        "id": "the-power-of-skill-adjacency",
-        "title": "The Power of Skill Adjacency",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "The principle that unlocks internal mobility at scale is simple: capabilities cluster. Skills that are conceptually or technically related tend to co-develop. Someone strong in one area is often much closer to proficiency in an adjacent area than their role or title suggests."
-          },
-          {
-            "type": "paragraph",
-            "text": "A customer success manager with deep product knowledge is adjacent to product management or a compliance specialist with multi-jurisdiction expertise is adjacent to a risk leadership position."
-          },
-          {
-            "type": "paragraph",
-            "text": "These transitions are not obvious in static systems. But they become clear when capability is viewed dynamically."
-          },
-          {
-            "type": "paragraph",
-            "text": "Adjacency is not about finding perfect internal matches. It is about identifying proximity and closing the gap deliberately."
-          },
-          {
-            "type": "paragraph",
-            "text": "The pace at which roles are evolving has made skill adjacency an operational necessity. As AI reshapes roles and new capabilities emerge faster than hiring cycles can keep up, organizations need to build from within."
-          },
-          {
-            "type": "paragraph",
-            "text": "Internal capability development, when guided by intelligence, is significantly faster and builds institutional depth that external hiring cannot replicate."
-          }
-        ]
-      },
-      {
-        "id": "from-static-skills-inventory-to-dynamic-capability-maps",
-        "title": "From Static Skills Inventory to Dynamic Capability Maps",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "Traditional talent systems answer a limited question: What skills does this person have?"
-          },
-          {
-            "type": "paragraph",
-            "text": "What organizations actually need to know is: What is this person becoming capable of?  How quickly are they developing? Where can they move next?"
-          },
-          {
-            "type": "paragraph",
-            "text": "Dynamic capability mapping answers these questions. Instead of relying on snapshots, it continuously tracks real-time workforce datapoints. The result is a living, evolving view of workforce capability. This creates genuine visibility into adjacency - the ability to see not just who has a skill today, but who is close to having it, who could develop it with targeted support and who represents the strongest internal match for an emerging role or opportunity."
-          },
-          {
-            "type": "paragraph",
-            "text": "The difference between a talent marketplace and a talent intelligence system is not the directory of people. It is the intelligence about what each person is capable of becoming."
-          }
-        ]
-      },
-      {
-        "id": "what-becomes-possible",
-        "title": "What Becomes Possible",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "When organizations have genuine visibility into capability adjacency, several things shift simultaneously."
-          },
-          {
-            "type": "paragraph",
-            "text": "Internal mobility accelerates: Roles filled faster, with less disruption, by people who already understand the organization's culture and context"
-          },
-          {
-            "type": "paragraph",
-            "text": "Development becomes targeted:  Investment directed at specific adjacencies that close the most critical gaps"
-          },
-          {
-            "type": "paragraph",
-            "text": "Retention improves: More than 50% of organizations investing in talent mobility report significant improvements in retention and business outcomes"
-          },
-          {
-            "type": "paragraph",
-            "text": "Succession planning becomes dynamic: Readiness is continuously visible, not manually tracked"
-          }
-        ]
-      },
-      {
-        "id": "making-the-invisible-visible",
-        "title": "Claripa - Making the Invisible Visible",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "Claripa's talent intelligence module continuously maps workforce capabilities by tracking development progress, adjacency opportunities and connecting individual potential to internal roles, projects and future strategic needs."
-          },
-          {
-            "type": "paragraph",
-            "text": "When a capability gap emerges, Claripa surfaces the internal candidates closest to filling it along with the intelligence required to guide development and deployment decisions with confidence."
-          },
-          {
-            "type": "paragraph",
-            "text": "Because the talent you need is often already in your organization. The question is whether you can see it clearly enough to act on it."
-          },
-          {
-            "type": "paragraph",
-            "text": "Ready to unlock the potential already sitting inside your workforce?"
-          },
-          {
-            "type": "paragraph",
-            "text": "Book a Demo | Explore Claripa"
-          }
-        ]
-      },
-      {
-        "id": "sources",
-        "title": "Sources",
-        "blocks": [
-          {
-            "type": "paragraph",
-            "text": "¹ HR Research Institute - Talent Mobility Programs Report, June 2025"
-          },
-          {
-            "type": "paragraph",
-            "text": "2 LinkedIn Workforce Confidence Report"
-          }
-        ]
-      }
-    ]
-  },
+  // {
+  //   "id": "blog-3",
+  //   "slug": "onboarding-reimagined-predictive-assimilation",
+  //   "blogNumber": 3,
+  //   "title": "Onboarding Reimagined: The Strategic ROI of Predictive Assimilation",
+  //   "subtitle": "Most organizations treat onboarding as a process to complete. The most effective ones treat it as an intelligence opportunity to act on.",
+  //   "category": "BLOGS",
+  //   "topic": "ONBOARDING",
+  //   "isFeatured": true,
+  //   "date": "JUN 10, 2025",
+  //   "readTime": "5 min read",
+  //   "author": {
+  //     "name": "Workforce Research & Strategy",
+  //     "role": "Workforce Intelligence",
+  //     "avatar": "/team.jpg"
+  //   },
+  //   "image": "/blog-3.png",
+  //   "coverImageAlt": "Onboarding Reimagined: The Strategic ROI of Predictive Assimilation",
+  //   "keyTakeaways": [
+  //     "The first 90 days are the most critical phase of the employee lifecycle, shaping long-term engagement, productivity and retention",
+  //     "Traditional onboarding focuses on checklist-based task completion, but completion does not guarantee meaningful assimilation",
+  //     "Predictive assimilation shifts onboarding from static execution to continuous understanding of early employee integration",
+  //     "Claripa operationalizes this shift through AI-driven onboarding intelligence, helping organizations compress onboarding cycles and strengthen early-stage employee success"
+  //   ],
+  //   "statsHighlight": {
+  //     "value": "20%",
+  //     "label": "Of employee turnover occurs within the first 45 days of joining"
+  //   },
+  //   "sections": [
+  //     {
+  //       "id": "overview",
+  //       "title": "Overview",
+  //       "blocks": [
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Most organizations treat onboarding as a process to complete. The most effective ones treat it as an intelligence opportunity to act on."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "The difference between the two is significant. It shows up in how quickly new hires contribute, how long they stay and how much of the recruitment investment the organization ultimately protects."
+  //         }
+  //       ]
+  //     },
+  //     {
+  //       "id": "the-stakes-are-higher-than-most-organizations-realize",
+  //       "title": "The Stakes Are Higher Than Most Organizations Realize",
+  //       "blocks": [
+  //         {
+  //           "type": "paragraph",
+  //           "text": "The first 90 days of employment are the most consequential period in a new hire's journey. Research consistently shows that the experiences, relationships and signals a new employee encounters in this window shape their long-term performance, engagement and retention."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Get it right and you accelerate contribution, build cultural alignment and protect the investment made in attracting and hiring talent."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Get it wrong or simply leave it to chance and the consequences compound quickly."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "The cost of early attrition in recruitment, lost productivity and team disruption typically far exceeds what a structured onboarding approach would require."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Yet despite these stakes, onboarding in most organizations remains an administrative exercise:"
+  //         },
+  //         {
+  //           "type": "bullet-list",
+  //           "items": [
+  //             "Paperwork",
+  //             "System access",
+  //             "Introductory meetings",
+  //             "A checklist that gets ticked and archived"
+  //           ]
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "What is often missing is the intelligence around how a new hire is integrating into the role, the team and the organization."
+  //         }
+  //       ]
+  //     },
+  //     {
+  //       "id": "the-problem-with-traditional-onboarding",
+  //       "title": "The Problem with Traditional Onboarding",
+  //       "blocks": [
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Traditional onboarding operates on assumption."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "If a new hire attends inductions, completes learning modules and meets key stakeholders, the process is considered successful."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "But completion is not assimilation. A new hire can complete every onboarding activity and still be struggling with role clarity, cultural alignment or their manager relationship."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "They may feel overwhelmed, underutilized or disconnected without those signals surfacing in a process built around task completion rather than experiences. By the time these issues become visible, often during a 3-month review or a resignation within 6 months, the opportunity for early intervention has already passed."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "The first 90 days are not simply a transition phase. They represent the highest-leverage window in the employee lifecycle. Yet most organizations navigate it with limited visibility."
+  //         }
+  //       ]
+  //     },
+  //     {
+  //       "id": "what-predictive-assimilation-changes",
+  //       "title": "What Predictive Assimilation Changes",
+  //       "blocks": [
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Predictive assimilation reframes onboarding to a system of continuous workforce intelligence. Instead of focusing only on task completion, organizations begin to understand how new hires are progressing in their ability to contribute, connect and adapt. This creates a more responsive onboarding experience, where managers are better equipped to guide early conversations, HR has clearer visibility into integration challenges and employees receive more relevant support during their early journey."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Onboarding becomes less about tracking steps and more about enabling successful transition."
+  //         }
+  //       ]
+  //     },
+  //     {
+  //       "id": "the-roi-case-is-compelling",
+  //       "title": "The ROI Case Is Compelling",
+  //       "blocks": [
+  //         {
+  //           "type": "paragraph",
+  //           "text": "The business case for predictive assimilation becomes clear when the numbers are examined. Replacing an employee who leaves within their first year typically costs 1.5 to 2 times their annual salary, once recruitment effort, onboarding investment, lost productivity and team disruption are considered."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Reducing early attrition even slightly across a workforce can generate meaningful financial savings. But retention is only one part of the equation here."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Time-to-productivity is one of the most powerful, yet underleveraged performance levers available to organizations. Every week a new hire spends ramping up before reaching full contribution represents a week of unrealized output. Compressing that window through intelligent, adaptive onboarding accelerates the return on every hiring investment."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "This is where AI-driven intelligent onboarding mechanism create measurable impact. Instead of relying on delayed signals, Claripa surfaces early integration patterns across:"
+  //         },
+  //         {
+  //           "type": "bullet-list",
+  //           "items": [
+  //             "how employees are adapting to their roles",
+  //             "how effectively they are integrating into teams",
+  //             "where additional support may be required"
+  //           ]
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "By bringing structure and clarity to this early phase, organizations can enable faster alignment, stronger engagement and more consistent early contribution."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "The outcome is a more effective transition from hiring to meaningful participation in a shorter time frame."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Organizations that treat onboarding as a strategic capability, rather than an administrative obligation, are the ones that see its impact most clearly in their retention data, their time-to-productivity metrics and the quality of their new hire experience."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Predictive assimilation is not simply a technology upgrade to an existing process. It is a fundamental redefinition of what onboarding should accomplish and what becomes possible when organizations finally have the intelligence to guide it effectively."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Claripa gives organizations the intelligence to onboard smarter by compressing the ramp-up cycle, surfacing potential risks sooner and ensuring new hires receive the right support to contribute, connect and stay."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Because the recruitment investment deserves more than a checklist."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Ready to see what intelligent onboarding looks like in practice?"
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Book a Demo | Explore Claripa"
+  //         }
+  //       ]
+  //     }
+  //   ]
+  // },
+  // {
+  //   "id": "blog-4",
+  //   "slug": "unlocking-workforce-potential-skill-adjacency",
+  //   "blogNumber": 4,
+  //   "title": "Unlocking Workforce Potential through Skill Adjacency",
+  //   "subtitle": "Most organizations default to external hiring when a capability gap emerges. Whether a new technology surfaces, a strategic initiative takes shape or a critical role opens up, the response is instinctive: open a requisition, engage recruiters, begin the search.",
+  //   "category": "BLOGS",
+  //   "topic": "SKILLS",
+  //   "isFeatured": true,
+  //   "date": "JUN 24, 2025",
+  //   "readTime": "6 min read",
+  //   "author": {
+  //     "name": "Workforce Research & Strategy",
+  //     "role": "Workforce Intelligence",
+  //     "avatar": "/team.jpg"
+  //   },
+  //   "image": "/blog-4.png",
+  //   "coverImageAlt": "Unlocking Workforce Potential through Skill Adjacency",
+  //   "keyTakeaways": [
+  //     "Most capability gaps exist not because talent is missing, but because existing skills are not visible or fully understood",
+  //     "External hiring is often a slower and more expensive path",
+  //     "Adjacency is the key to scale- Shifting focus from \"who has the skill\" to \"who is close enough to learn it quickly\" enable faster, more efficient role fulfilment",
+  //     "Internal mobility emerges as one of the strongest levers for retention, engagement and workforce resilience",
+  //     "Static skill inventories are outdated; dynamic capability mapping, powered by AI-driven talent intelligence, makes workforce capability visible, actionable and deployable at scale"
+  //   ],
+  //   "statsHighlight": {
+  //     "value": "41%",
+  //     "label": "Lower attrition intent for employees with at least one internal move"
+  //   },
+  //   "sections": [
+  //     {
+  //       "id": "overview",
+  //       "title": "Overview",
+  //       "blocks": [
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Most organizations default to external hiring when a capability gap emerges. Whether a new technology surfaces, a strategic initiative takes shape or a critical role opens up, the response is instinctive: open a requisition, engage recruiters, begin the search."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "It is a familiar playbook. It is also, more often than not, the slowest. Many organizations report taking months, sometimes over a year, to fill niche roles. Meanwhile, the capability they need frequently already exists within their workforce- undiscovered, underdeveloped or simply not visible."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "For example, a data analyst may already be building ML expertise. A project manager may have developed strategic depth through cross-functional exposure. An engineer may have acquired systems-level thinking through integration work."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "This hidden depth exists in almost every workforce. Yet it goes largely untapped not because organizations do not value internal talent, but because they lack real-time mechanisms to map it and connect to opportunities."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "The most expensive talent gap is often not the one you cannot fill externally, but the one you could have filled internally, if you had known it was there."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Industry research reflects: only 39% of organizations say they are highly effective at providing visibility into employee skills and development needs.1"
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "The issue is not the absence of potential, but the visibility into where that potential exists."
+  //         }
+  //       ]
+  //     },
+  //     {
+  //       "id": "the-case-for-internal-mobility",
+  //       "title": "The Case for Internal Mobility",
+  //       "blocks": [
+  //         {
+  //           "type": "paragraph",
+  //           "text": "The case for internal mobility is well established, but poorly operationalized."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Employees who experience at least one internal move show 41% lower attrition intent compared to those who do not. Those with multiple internal moves show up to 59% lower attrition intent, independent of compensation or manager relationship.2Organizations that are more effective at enabling internal mobility also see materially lower voluntary attrition overall."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "The implication is clear: when employees can see a path forward within the organization, they are far less likely to look outside."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Internal mobility is therefore not just a career development lever. It is one of the strongest retention mechanisms available."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "And yet, most organizations still rely on static data like Job titles, historical performance ratings and skills captured at hiring. This data ages quickly and rarely reflects what people have actually learned or become capable of over time. Workforce decisions end up being made on an incomplete picture."
+  //         }
+  //       ]
+  //     },
+  //     {
+  //       "id": "the-power-of-skill-adjacency",
+  //       "title": "The Power of Skill Adjacency",
+  //       "blocks": [
+  //         {
+  //           "type": "paragraph",
+  //           "text": "The principle that unlocks internal mobility at scale is simple: capabilities cluster. Skills that are conceptually or technically related tend to co-develop. Someone strong in one area is often much closer to proficiency in an adjacent area than their role or title suggests."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "A customer success manager with deep product knowledge is adjacent to product management or a compliance specialist with multi-jurisdiction expertise is adjacent to a risk leadership position."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "These transitions are not obvious in static systems. But they become clear when capability is viewed dynamically."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Adjacency is not about finding perfect internal matches. It is about identifying proximity and closing the gap deliberately."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "The pace at which roles are evolving has made skill adjacency an operational necessity. As AI reshapes roles and new capabilities emerge faster than hiring cycles can keep up, organizations need to build from within."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Internal capability development, when guided by intelligence, is significantly faster and builds institutional depth that external hiring cannot replicate."
+  //         }
+  //       ]
+  //     },
+  //     {
+  //       "id": "from-static-skills-inventory-to-dynamic-capability-maps",
+  //       "title": "From Static Skills Inventory to Dynamic Capability Maps",
+  //       "blocks": [
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Traditional talent systems answer a limited question: What skills does this person have?"
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "What organizations actually need to know is: What is this person becoming capable of?  How quickly are they developing? Where can they move next?"
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Dynamic capability mapping answers these questions. Instead of relying on snapshots, it continuously tracks real-time workforce datapoints. The result is a living, evolving view of workforce capability. This creates genuine visibility into adjacency - the ability to see not just who has a skill today, but who is close to having it, who could develop it with targeted support and who represents the strongest internal match for an emerging role or opportunity."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "The difference between a talent marketplace and a talent intelligence system is not the directory of people. It is the intelligence about what each person is capable of becoming."
+  //         }
+  //       ]
+  //     },
+  //     {
+  //       "id": "what-becomes-possible",
+  //       "title": "What Becomes Possible",
+  //       "blocks": [
+  //         {
+  //           "type": "paragraph",
+  //           "text": "When organizations have genuine visibility into capability adjacency, several things shift simultaneously."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Internal mobility accelerates: Roles filled faster, with less disruption, by people who already understand the organization's culture and context"
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Development becomes targeted:  Investment directed at specific adjacencies that close the most critical gaps"
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Retention improves: More than 50% of organizations investing in talent mobility report significant improvements in retention and business outcomes"
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Succession planning becomes dynamic: Readiness is continuously visible, not manually tracked"
+  //         }
+  //       ]
+  //     },
+  //     {
+  //       "id": "making-the-invisible-visible",
+  //       "title": "Claripa - Making the Invisible Visible",
+  //       "blocks": [
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Claripa's talent intelligence module continuously maps workforce capabilities by tracking development progress, adjacency opportunities and connecting individual potential to internal roles, projects and future strategic needs."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "When a capability gap emerges, Claripa surfaces the internal candidates closest to filling it along with the intelligence required to guide development and deployment decisions with confidence."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Because the talent you need is often already in your organization. The question is whether you can see it clearly enough to act on it."
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Ready to unlock the potential already sitting inside your workforce?"
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "Book a Demo | Explore Claripa"
+  //         }
+  //       ]
+  //     },
+  //     {
+  //       "id": "sources",
+  //       "title": "Sources",
+  //       "blocks": [
+  //         {
+  //           "type": "paragraph",
+  //           "text": "¹ HR Research Institute - Talent Mobility Programs Report, June 2025"
+  //         },
+  //         {
+  //           "type": "paragraph",
+  //           "text": "2 LinkedIn Workforce Confidence Report"
+  //         }
+  //       ]
+  //     }
+  //   ]
+  // },
   {
     "id": "blog-5",
     "slug": "attrition-algorithm-predicting-flight-risk",
@@ -982,7 +982,7 @@ export const allBlogsClaripa: BlogPost[] = [
         ]
       },
       {
-        "id": "about-nexohra",
+        "id": "about-Claripa",
         "title": "About Claripa",
         "blocks": [
           {

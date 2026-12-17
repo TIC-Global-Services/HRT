@@ -75,12 +75,12 @@ export const allCaseStudies: BlogPost[] = [
         ],
       },
       {
-        id: "the-nexohra-engagement",
-        title: "The Nexohra Engagement",
+        id: "the-Claripa-engagement",
+        title: "The Claripa Engagement",
         blocks: [
           {
             type: "paragraph",
-            text: "Nexohra's intelligence modules were deployed with a focused lens on the 3–5 year engineer cohort  (the population driving the attrition pattern). Within 60 days, the platform identified 20+ engineers showing early signs of risk, despite being seen as stable contributors.",
+            text: "Claripa's intelligence modules were deployed with a focused lens on the 3–5 year engineer cohort  (the population driving the attrition pattern). Within 60 days, the platform identified 20+ engineers showing early signs of risk, despite being seen as stable contributors.",
           },
           {
             type: "paragraph",
@@ -138,8 +138,8 @@ export const allCaseStudies: BlogPost[] = [
         ],
       },
       {
-        id: "ready-to-see-what-nexohra-surfaces-in-your-organization",
-        title: "Ready to see what Nexohra surfaces in your organization?",
+        id: "ready-to-see-what-Claripa-surfaces-in-your-organization",
+        title: "Ready to see what Claripa surfaces in your organization?",
         blocks: [
           {
             type: "paragraph",
@@ -149,135 +149,135 @@ export const allCaseStudies: BlogPost[] = [
       },
     ],
   },
-  {
-    id: "case-study-2",
-    slug: "semiconductor-design-center-engineering-ramp-up",
-    blogNumber: 2,
-    title: "How a Semiconductor Design Center Accelerated Engineering Ramp-Up",
-    subtitle:
-      "A semiconductor design center was scaling rapidly, hiring 60+ specialized engineers over an 18-month period across design, verification and embedded systems roles.",
-    category: "CASE STUDY",
-    topic: "Semiconductor Engineering Center",
-    isFeatured: true,
-    date: "MARCH 04, 2026",
-    readTime: "5 min read",
-    author: {
-      name: "Claripa Customer Intelligence",
-      role: "Enterprise Delivery & Workforce Strategy",
-      avatar: "/team.jpg",
-    },
-    image: "/case-study-2.png",
-    coverImageAlt:
-      "Engineer holding a semiconductor processor above an engineering test board",
-    ctaCard: {
-      eyebrow: "WORKFORCE INTELLIGENCE",
-      title: "See where your workforce stands today",
-      description:
-        "Discover how Claripa unifies performance signals and predicts flight risk before it impacts your bottom line.",
-      buttonText: "BOOK A DISCOVERY CALL",
-      buttonHref: "/contact-us",
-    },
-    sections: [
-      {
-        id: "overview",
-        title: "Overview",
-        blocks: [
-          {
-            type: "paragraph",
-            text: "A semiconductor design center was scaling rapidly, hiring 60+ specialized engineers over an 18-month period across design, verification and embedded systems roles.",
-          },
-          {
-            type: "paragraph",
-            text: "While hiring velocity increased, leadership noticed that new hires were taking longer than expected to contribute meaningfully to the engineering programs. The ramp-up cycle often extended, with significant variation across teams. Also, early attrition within the first year was higher than expected, exceeding industry benchmarks for similar talent profiles.",
-          },
-          {
-            type: "paragraph",
-            text: "Post-exit feedback consistently pointed to the same root causes- poor onboarding structure and unclear early role expectations.",
-          },
-        ],
-      },
-      {
-        id: "the-challenge",
-        title: "The Challenge",
-        blocks: [
-          {
-            type: "paragraph",
-            text: "Onboarding for engineering hires was largely informal, driven by checklist, peer support and individual manager practices.",
-          },
-          {
-            type: "paragraph",
-            text: "This led to:",
-          },
-          {
-            type: "bullet-list",
-            items: [
-              "Inconsistent onboarding experiences across teams",
-              "Limited visibility into early-stage progress and engagement",
-              "Delayed identification of integration gaps and disengagement signals",
-            ],
-          },
-          {
-            type: "paragraph",
-            text: "By the time issues surfaced, both productivity delays and attrition risks had already materialized.",
-          },
-        ],
-      },
-      {
-        id: "nexohra-engagement",
-        title: "Nexohra Engagement",
-        blocks: [
-          {
-            type: "paragraph",
-            text: "Working closely with HR and engineering leadership, Nexohra established a structured visibility layer across the onboarding journey, giving the organization a consistent, real-time view of how new hires were progressing across teams.",
-          },
-          {
-            type: "paragraph",
-            text: "Early integration signals were surfaced well before they would have appeared through traditional channels. Within the first two to three weeks of each new hire's start date, the platform was already identifying who was integrating on track and who was showing early friction based on behavioral signals, not purely on surveys.",
-          },
-          {
-            type: "paragraph",
-            text: "The right conversations happened earlier. Role clarity gaps were addressed before they became disengagement. Managers had specific, timely context rather than generic reminders. HR had a cohort-level view of assimilation health for the first time.",
-          },
-        ],
-      },
-      {
-        id: "what-changed",
-        title: "What Changed",
-        blocks: [
-          {
-            type: "bullet-list",
-            items: [
-              "New hire attrition in the first 6 months fell by 28%",
-              "Time-to-meaningful-contribution dropped by 40% (from ~5–6 months to under 3.5)",
-              "3× increase in structured early check-in frequency",
-            ],
-          },
-          {
-            type: "paragraph",
-            text: "For the first time, the quality of a new hire's onboarding experience was consistent across teams regardless of which manager a new hire reported to.",
-          },
-          {
-            type: "paragraph",
-            text: "In a market where specialized engineering talent is scarce and costly to replace, that consistency became a measurable business advantage.",
-          },
-        ],
-      },
-      {
-        id: "explore-onboarding-intelligence-with-nexohra",
-        title: "Explore Onboarding Intelligence with Nexohra",
-        blocks: [
-          {
-            type: "paragraph",
-            text: "If your organization is scaling hiring but struggling with ramp-up consistency or early attrition, we'd be glad to show you what this could look like in your context.",
-          },
-          {
-            type: "paragraph",
-            text: "Speak With Our Team",
-          },
-        ],
-      },
-    ],
-  },
+  // {
+  //   id: "case-study-2",
+  //   slug: "semiconductor-design-center-engineering-ramp-up",
+  //   blogNumber: 2,
+  //   title: "How a Semiconductor Design Center Accelerated Engineering Ramp-Up",
+  //   subtitle:
+  //     "A semiconductor design center was scaling rapidly, hiring 60+ specialized engineers over an 18-month period across design, verification and embedded systems roles.",
+  //   category: "CASE STUDY",
+  //   topic: "Semiconductor Engineering Center",
+  //   isFeatured: true,
+  //   date: "MARCH 04, 2026",
+  //   readTime: "5 min read",
+  //   author: {
+  //     name: "Claripa Customer Intelligence",
+  //     role: "Enterprise Delivery & Workforce Strategy",
+  //     avatar: "/team.jpg",
+  //   },
+  //   image: "/case-study-2.png",
+  //   coverImageAlt:
+  //     "Engineer holding a semiconductor processor above an engineering test board",
+  //   ctaCard: {
+  //     eyebrow: "WORKFORCE INTELLIGENCE",
+  //     title: "See where your workforce stands today",
+  //     description:
+  //       "Discover how Claripa unifies performance signals and predicts flight risk before it impacts your bottom line.",
+  //     buttonText: "BOOK A DISCOVERY CALL",
+  //     buttonHref: "/contact-us",
+  //   },
+  //   sections: [
+  //     {
+  //       id: "overview",
+  //       title: "Overview",
+  //       blocks: [
+  //         {
+  //           type: "paragraph",
+  //           text: "A semiconductor design center was scaling rapidly, hiring 60+ specialized engineers over an 18-month period across design, verification and embedded systems roles.",
+  //         },
+  //         {
+  //           type: "paragraph",
+  //           text: "While hiring velocity increased, leadership noticed that new hires were taking longer than expected to contribute meaningfully to the engineering programs. The ramp-up cycle often extended, with significant variation across teams. Also, early attrition within the first year was higher than expected, exceeding industry benchmarks for similar talent profiles.",
+  //         },
+  //         {
+  //           type: "paragraph",
+  //           text: "Post-exit feedback consistently pointed to the same root causes- poor onboarding structure and unclear early role expectations.",
+  //         },
+  //       ],
+  //     },
+  //     {
+  //       id: "the-challenge",
+  //       title: "The Challenge",
+  //       blocks: [
+  //         {
+  //           type: "paragraph",
+  //           text: "Onboarding for engineering hires was largely informal, driven by checklist, peer support and individual manager practices.",
+  //         },
+  //         {
+  //           type: "paragraph",
+  //           text: "This led to:",
+  //         },
+  //         {
+  //           type: "bullet-list",
+  //           items: [
+  //             "Inconsistent onboarding experiences across teams",
+  //             "Limited visibility into early-stage progress and engagement",
+  //             "Delayed identification of integration gaps and disengagement signals",
+  //           ],
+  //         },
+  //         {
+  //           type: "paragraph",
+  //           text: "By the time issues surfaced, both productivity delays and attrition risks had already materialized.",
+  //         },
+  //       ],
+  //     },
+  //     {
+  //       id: "Claripa-engagement",
+  //       title: "Claripa Engagement",
+  //       blocks: [
+  //         {
+  //           type: "paragraph",
+  //           text: "Working closely with HR and engineering leadership, Claripa established a structured visibility layer across the onboarding journey, giving the organization a consistent, real-time view of how new hires were progressing across teams.",
+  //         },
+  //         {
+  //           type: "paragraph",
+  //           text: "Early integration signals were surfaced well before they would have appeared through traditional channels. Within the first two to three weeks of each new hire's start date, the platform was already identifying who was integrating on track and who was showing early friction based on behavioral signals, not purely on surveys.",
+  //         },
+  //         {
+  //           type: "paragraph",
+  //           text: "The right conversations happened earlier. Role clarity gaps were addressed before they became disengagement. Managers had specific, timely context rather than generic reminders. HR had a cohort-level view of assimilation health for the first time.",
+  //         },
+  //       ],
+  //     },
+  //     {
+  //       id: "what-changed",
+  //       title: "What Changed",
+  //       blocks: [
+  //         {
+  //           type: "bullet-list",
+  //           items: [
+  //             "New hire attrition in the first 6 months fell by 28%",
+  //             "Time-to-meaningful-contribution dropped by 40% (from ~5–6 months to under 3.5)",
+  //             "3× increase in structured early check-in frequency",
+  //           ],
+  //         },
+  //         {
+  //           type: "paragraph",
+  //           text: "For the first time, the quality of a new hire's onboarding experience was consistent across teams regardless of which manager a new hire reported to.",
+  //         },
+  //         {
+  //           type: "paragraph",
+  //           text: "In a market where specialized engineering talent is scarce and costly to replace, that consistency became a measurable business advantage.",
+  //         },
+  //       ],
+  //     },
+  //     {
+  //       id: "explore-onboarding-intelligence-with-Claripa",
+  //       title: "Explore Onboarding Intelligence with Claripa",
+  //       blocks: [
+  //         {
+  //           type: "paragraph",
+  //           text: "If your organization is scaling hiring but struggling with ramp-up consistency or early attrition, we'd be glad to show you what this could look like in your context.",
+  //         },
+  //         {
+  //           type: "paragraph",
+  //           text: "Speak With Our Team",
+  //         },
+  //       ],
+  //     },
+  //   ],
+  // },
   {
     id: "case-study-3",
     slug: "automotive-gcc-india-performance-visibility",
@@ -350,12 +350,12 @@ export const allCaseStudies: BlogPost[] = [
         ],
       },
       {
-        id: "the-nexohra-engagement",
-        title: "The Nexohra Engagement",
+        id: "the-Claripa-engagement",
+        title: "The Claripa Engagement",
         blocks: [
           {
             type: "paragraph",
-            text: "Nexohra first aligned the performance management foundation by bringing clarity to goal setting, OKRs and tracking mechanisms.",
+            text: "Claripa first aligned the performance management foundation by bringing clarity to goal setting, OKRs and tracking mechanisms.",
           },
           {
             type: "paragraph",
@@ -400,8 +400,8 @@ export const allCaseStudies: BlogPost[] = [
         ],
       },
       {
-        id: "explore-performance-intelligence-with-nexohra",
-        title: "Explore Performance Intelligence with Nexohra",
+        id: "explore-performance-intelligence-with-Claripa",
+        title: "Explore Performance Intelligence with Claripa",
         blocks: [
           {
             type: "paragraph",
