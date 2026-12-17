@@ -153,6 +153,8 @@ function BuildForCard({ card }: { card: BuildForCardItem }) {
           )}
         </div>
       )}
+
+
     </article>
   );
 }
