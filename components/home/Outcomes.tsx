@@ -1,124 +1,68 @@
 "use client";
 
-import React, { useRef, useState } from "react";
-import { Check } from "lucide-react";
-import { AnimatePresence, motion } from "motion/react";
+import React, { useEffect, useState } from "react";
 import BlurText from "@/components/ui/BlurText";
 
-export interface OutcomeListItem {
+export interface OutcomeItem {
   id: string;
   title: string;
   description: string;
-}
-
-export interface OutcomeCardSlide {
-  id: string;
-  items: OutcomeListItem[];
 }
 
 export interface OutcomesProps {
   eyebrow?: string;
   title?: string;
   description?: string;
-  cards?: OutcomeCardSlide[];
+  items?: OutcomeItem[];
 }
 
-export const defaultOutcomeCards: OutcomeCardSlide[] = [
+export const defaultOutcomes: OutcomeItem[] = [
   {
-    id: "outcome-card-1",
-    items: [
-      {
-        id: "alignment",
-        title: "Clear Alignment Between Business Goals & Individual Contribution",
-        description:
-          "Employees understand how their goals connect to organizational priorities, creating clarity on what matters and why.",
-      },
-      {
-        id: "focus",
-        title: "Better Focus on Priorities",
-        description:
-          "Teams spend more time on meaningful priorities, with greater visibility into goals, commitments and progress.",
-      },
-      {
-        id: "managers",
-        title: "More Effective Managers",
-        description:
-          "Managers move beyond reviewing performance at the end of the year to actively guiding, coaching and addressing performance throughout the year.",
-      },
-      {
-        id: "ownership",
-        title: "Greater Employee Ownership & Accountability",
-        description:
-          "Employees take ownership of their goals, progress, contributions and development instead of treating performance management as an HR exercise.",
-      },
-    ],
+    id: "alignment",
+    title: "Every employee sees how their work matters.",
+    description:
+      "Goals cascade from leadership to teams to individuals, so people know what to focus on and why.",
   },
   {
-    id: "outcome-card-2",
-    items: [
-      {
-        id: "visibility-gaps",
-        title: "Visibility Into Performance & Emerging Gaps",
-        description:
-          "Leaders gain a clearer view of progress, areas requiring attention, performance gaps and potential roadblocks before they become bigger problems.",
-      },
-      {
-        id: "continuous-feedback",
-        title: "Continuous Feedback Instead of Year-End Surprises",
-        description:
-          "Meaningful conversations, timely feedback and regular check-ins create opportunities to course-correct and improve performance throughout the year.",
-      },
-      {
-        id: "talent-decisions",
-        title: "More Informed Talent & Development Decisions",
-        description:
-          "Performance insights help identify strengths, development needs, potential and areas where focused support can make a difference.",
-      },
-      {
-        id: "progress-culture",
-        title: "A Culture Focused on Progress & Results",
-        description:
-          "Performance becomes an ongoing conversation about contribution, improvement and outcomes — creating a culture where people and business priorities move forward together.",
-      },
-    ],
+    id: "visibility",
+    title: "You know where things stand, any week of the year.",
+    description:
+      "Goals, commitments and progress are visible to leaders and managers in one place.",
+  },
+  {
+    id: "coaching",
+    title: "Your managers coach, not just rate.",
+    description:
+      "Regular check-ins and prompts help them address performance early, while there is still time to act.",
+  },
+  {
+    id: "ownership",
+    title: "Your people own their growth.",
+    description:
+      "Employees track their own progress and development, instead of waiting for an annual review.",
   },
 ];
 
+const AUTO_ADVANCE_MS = 10000;
+
 export default function Outcomes({
-  eyebrow = "THE OUTCOMES",
-  title = "Better Performance.\nStronger Organizations.",
+  eyebrow = "WHAT CHANGES FOR YOU",
+  title = "What your organization stands to gain",
   description = "See how a structured approach to performance management creates alignment, accountability and continuous growth across your organization",
-  cards = defaultOutcomeCards,
+  items = defaultOutcomes,
 }: OutcomesProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [paused, setPaused] = useState(false);
-  const touchStartX = useRef<number | null>(null);
 
-  const safeIndex = Math.min(Math.max(activeIndex, 0), Math.max(cards.length - 1, 0));
-  const totalLabel = String(cards.length).padStart(2, "0");
-  const currentLabel = String(safeIndex + 1).padStart(2, "0");
-
-  // Advance when the active bar finishes filling (3s, see --animate-outcome-progress in globals.css), looping back to the first card
-  const handleFillEnd = () => {
-    setActiveIndex((safeIndex + 1) % cards.length);
-  };
-
-  const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
-    touchStartX.current = e.touches[0].clientX;
-  };
-
-  const handleTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
-    if (touchStartX.current === null) return;
-    const diff = touchStartX.current - e.changedTouches[0].clientX;
-    touchStartX.current = null;
-
-    if (Math.abs(diff) < 40) return;
-    if (diff > 0 && safeIndex < cards.length - 1) {
-      setActiveIndex(safeIndex + 1);
-    } else if (diff < 0 && safeIndex > 0) {
-      setActiveIndex(safeIndex - 1);
-    }
-  };
+  // Move to the next item every 10s. A click changes activeIndex, which restarts the timer.
+  useEffect(() => {
+    if (paused || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setTimeout(
+      () => setActiveIndex((activeIndex + 1) % items.length),
+      AUTO_ADVANCE_MS,
+    );
+    return () => clearTimeout(timer);
+  }, [activeIndex, paused, items.length]);
 
   return (
     <section
@@ -126,122 +70,82 @@ export default function Outcomes({
       aria-label="Better Performance. Stronger Organizations."
       className="w-full bg-[#F7F6F3] py-16 sm:py-20 lg:py-24 px-[5%] overflow-hidden"
     >
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
-        {/* Left Column: Eyebrow, Title & Description */}
-        <div className="lg:col-span-5 flex flex-col items-start text-left">
-          <p className="inline-flex items-center gap-2 text-brand-orange font-geist-mono text-xs sm:text-base font-medium  tracking-wider uppercase">
-            <span className="w-1.5 h-1.5 rounded-full bg-brand-orange shadow-[0_0_8px_rgba(248,114,12,0.55)] shrink-0" />
-            <span>{eyebrow}</span>
-          </p>
+      <div className="max-w-2xl">
+        <p className="inline-flex items-center gap-2 text-brand-orange font-geist-mono text-xs sm:text-base font-medium tracking-wider uppercase">
+          <span className="w-1.5 h-1.5 rounded-full bg-brand-orange shadow-[0_0_8px_rgba(248,114,12,0.55)] shrink-0" />
+          <span>{eyebrow}</span>
+        </p>
 
-          <BlurText
-            as="h2"
-            text={title}
-            delay={20}
-            className="mt-3 text-[#254F5F] text-[30px] sm:text-4xl lg:text-[46px] font-normal tracking-[-0.035em] leading-[1.12] font-sora"
-          />
+        <BlurText
+          as="h2"
+          text={title}
+          delay={20}
+          className="mt-3 text-[#254F5F] text-[30px] sm:text-4xl lg:text-[46px] font-normal tracking-[-0.035em] leading-[1.12] font-sora"
+        />
 
-          <p className="mt-4 sm:mt-5 font-sans text-sm sm:text-base lg:text-lg text-[#62737A] leading-[1.45] max-w-md">
-            {description}
-          </p>
-        </div>
+        <p className="mt-4 sm:mt-5 font-sans text-sm sm:text-base lg:text-lg text-[#62737A] leading-[1.45] max-w-xl">
+          {description}
+        </p>
+      </div>
 
-        {/* Right Column: Whole-Card Slider + Indicator Bars */}
-        <div
-          className="lg:col-span-7 w-full"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
-          onFocus={() => setPaused(true)}
-          onBlur={() => setPaused(false)}
-        >
-          <div
-            className="overflow-hidden -mx-2 px-1 py-1"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              {cards[safeIndex] && (
-                <motion.div
-                  key={cards[safeIndex].id}
-                  initial={{ opacity: 0, filter: "blur(12px)" }}
-                  animate={{ opacity: 1, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, filter: "blur(12px)" }}
-                  transition={{ duration: 0.4, ease: "easeOut" }}
-                  className="w-full px-2"
-                >
-                  <article className="rounded-[24px] sm:rounded-[30px] bg-white border border-[#EAE8E3] p-6 sm:p-9 lg:p-11 shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
-                    <ul className="space-y-6 sm:space-y-7">
-                      {cards[safeIndex].items.map((item) => (
-                        <li key={item.id} className="flex items-start gap-3.5 sm:gap-4">
-                          <span
-                            aria-hidden="true"
-                            className="mt-0.5 w-6 h-6 rounded-full bg-[#FFF0E5] text-brand-orange flex items-center justify-center shrink-0"
-                          >
-                            <Check className="w-3.5 h-3.5" strokeWidth={2.5} />
-                          </span>
-
-                          <div className="min-w-0">
-                            <h3 className="font-sora text-sm sm:text-base font-medium tracking-[-0.015em] leading-snug text-[#142938]">
-                              {item.title}
-                            </h3>
-                            <p className="mt-1 font-sans text-sm sm:text-base leading-[1.45] text-[#62737A]">
-                              {item.description}
-                            </p>
-                          </div>
-                        </li>
-                      ))}
-                    </ul>
-                  </article>
-                </motion.div>
-              )}
-            </AnimatePresence>
-          </div>
-
-          {/* Bottom Pagination Bars & Slide Counter (01 / 02) */}
-          {cards.length > 1 && (
-            <div className="mt-5 grid grid-cols-[1fr_auto_1fr] items-center gap-4 px-1">
-              <div aria-hidden="true" />
+      {/* Numbered accordion: stacked on small screens, side by side on large */}
+      <ol
+        // Pause while someone is reading with a mouse or moving through with the keyboard
+        onPointerEnter={(e) => e.pointerType === "mouse" && setPaused(true)}
+        onPointerLeave={() => setPaused(false)}
+        onFocus={(e) => e.target.matches(":focus-visible") && setPaused(true)}
+        onBlur={() => setPaused(false)}
+        className="mt-10 sm:mt-14 flex flex-col gap-6 lg:flex-row lg:gap-6 xl:gap-8">
+        {items.map((item, idx) => {
+          const isActive = idx === activeIndex;
+          return (
+            <li
+              key={item.id}
+              onClick={() => setActiveIndex(idx)}
+              className={`group flex min-w-0 items-start border-t pt-5 sm:pt-6 transition-[flex-grow,border-color] duration-500 ease-out motion-reduce:transition-none ${
+                isActive
+                  ? "border-[#254F5F]/50 lg:grow-0"
+                  : "border-[#DEDAD3] cursor-pointer hover:border-brand-orange lg:grow"
+              }`}
+            >
+              <button
+                type="button"
+                aria-expanded={isActive}
+                aria-label={`${idx + 1}. ${item.title}`}
+                className={`shrink-0 w-14 sm:w-20 lg:w-auto lg:min-w-[0.7em] text-left font-sora font-medium leading-[0.8] tabular-nums text-[64px] sm:text-[88px] lg:text-[clamp(96px,11vw,176px)] transition-colors duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-orange ${
+                  isActive ? "text-[#142938]" : "text-[#D2CEC7] group-hover:text-brand-orange"
+                }`}
+              >
+                {idx + 1}
+              </button>
 
               <div
-                className="flex items-center justify-center gap-2.5"
-                role="tablist"
-                aria-label="Outcomes card slides"
+                className={`min-w-0 flex-1 lg:flex-none lg:overflow-hidden transition-[width,opacity] duration-500 ease-out motion-reduce:transition-none ${
+                  isActive ? "lg:w-[20rem] xl:w-[25rem] 2xl:w-[28rem] lg:opacity-100" : "lg:w-0 lg:opacity-0"
+                }`}
               >
-                {cards.map((card, idx) => {
-                  const isActive = idx === safeIndex;
-                  return (
-                    <button
-                      key={card.id}
-                      type="button"
-                      role="tab"
-                      aria-selected={isActive}
-                      aria-label={`Show outcomes slide ${idx + 1} of ${cards.length}`}
-                      onClick={() => setActiveIndex(idx)}
-                      className={`relative h-1 w-12 sm:w-14 overflow-hidden rounded-full cursor-pointer transition-colors duration-300 ${
-                        isActive ? "bg-[#B8C0C4]" : "bg-[#B8C0C4] hover:bg-[#94A0A6]"
-                      }`}
-                    >
-                      {isActive && (
-                        <span
-                          key={safeIndex}
-                          aria-hidden="true"
-                          onAnimationEnd={handleFillEnd}
-                          style={{ animationPlayState: paused ? "paused" : "running" }}
-                          className="absolute inset-0 origin-left rounded-full bg-brand-orange animate-outcome-progress"
-                        />
-                      )}
-                    </button>
-                  );
-                })}
+                {/* Fixed width on large screens so text does not re-wrap while the column opens */}
+                <div className="pl-3 sm:pl-5 lg:pl-6 lg:w-[20rem] xl:w-[25rem] 2xl:w-[28rem]">
+                  <h3 className="font-sora text-lg sm:text-xl xl:text-2xl font-normal tracking-[-0.02em] leading-snug text-[#142938]">
+                    {item.title}
+                  </h3>
+                  <div
+                    className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out motion-reduce:transition-none lg:grid-rows-[1fr] lg:opacity-100 ${
+                      isActive ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pt-3 sm:pt-4 font-sans text-sm sm:text-base leading-[1.5] text-[#62737A]">
+                        {item.description}
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
-
-              <p className="justify-self-end font-geist-mono text-xs text-[#62737A] tracking-wider tabular-nums">
-                {currentLabel} / {totalLabel}
-              </p>
-            </div>
-          )}
-        </div>
-      </div>
+            </li>
+          );
+        })}
+      </ol>
     </section>
   );
 }

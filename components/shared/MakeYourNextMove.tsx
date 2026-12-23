@@ -1,7 +1,7 @@
 "use client";
 
+import DemoButton from "@/components/shared/DemoButton";
 import React from "react";
-import Link from "next/link";
 import BlurText from "@/components/ui/BlurText";
 
 export interface MakeYourNextMoveProps {
@@ -16,8 +16,8 @@ export interface MakeYourNextMoveProps {
 
 export const MakeYourNextMove: React.FC<MakeYourNextMoveProps> = ({
   eyebrow = "SEE CLARIPA IN ACTION",
-  title = "Make Your Next Move.",
-  subtitle = "See how Claripa helps your organisation align goals, track performance, and turn workforce information into actionable insights.",
+  title = "See what your next review\n cycle could look like",
+  subtitle = "We’ll show you Claripa set up around goals like yours, and suggest where to start.",
   buttonText = "BOOK A DEMO",
   buttonHref = "/contact-us",
   className = "",
@@ -70,12 +70,9 @@ export const MakeYourNextMove: React.FC<MakeYourNextMoveProps> = ({
 
         {/* Action Button */}
         <div>
-          <Link
-            href={buttonHref}
-            className="inline-flex items-center justify-center px-8 py-3.5 rounded-full bg-brand-teal hover:bg-brand-teal-hover text-white text-xs sm:text-sm font-medium font-geist-mono tracking-tight uppercase transition-all duration-200 shadow-md hover:shadow-xl hover:scale-[1.02] active:scale-[0.98]"
-          >
+          <DemoButton href={buttonHref} className="px-8 py-3.5 text-xs sm:text-sm">
             {buttonText}
-          </Link>
+          </DemoButton>
         </div>
       </div>
     </section>

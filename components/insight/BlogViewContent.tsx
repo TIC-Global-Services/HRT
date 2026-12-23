@@ -1,5 +1,6 @@
 "use client";
 
+import DemoButton from "@/components/shared/DemoButton";
 import { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -360,12 +361,9 @@ export default function BlogViewContent({ blog }: BlogViewContentProps) {
               </div>
 
               <div className="relative z-10 flex items-center gap-3 shrink-0 w-full sm:w-auto">
-                <Link
-                  href="/contact-us"
-                  className="w-full sm:w-auto text-center px-6 py-3 rounded-full bg-[#F06A25] text-white font-mono text-xs font-semibold uppercase tracking-wider hover:bg-orange-600 transition-colors shadow-md active:scale-95"
-                >
+                <DemoButton className="w-full sm:w-auto px-6 py-3 text-xs">
                   REQUEST A DEMO
-                </Link>
+                </DemoButton>
                 {/* <Link
                   href="/platform"
                   className="w-full sm:w-auto text-center px-6 py-3 rounded-full border border-white/20 text-white font-mono text-xs font-semibold uppercase tracking-wider hover:bg-white/10 transition-colors"

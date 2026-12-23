@@ -48,9 +48,9 @@ export default function PerformanceJorney({
           />
         </div>
 
-        <p className="font-sans text-sm sm:text-lg text-[#62737A] leading-[1.2] whitespace-pre-line lg:max-w-lg shrink-0">
+        {/* <p className="font-sans text-sm sm:text-lg text-[#62737A] leading-[1.2] whitespace-pre-line lg:max-w-lg shrink-0">
           {subtitle}
-        </p>
+        </p> */}
       </div>
 
       {/* Comparison Matrix Table */}

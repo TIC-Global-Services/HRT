@@ -10,6 +10,7 @@ export interface EngagementModelItem {
   title: string;
   subtitle: string;
   bestFor: string;
+  whatYouGet: string;
   includes: string[];
   imageSrc: string;
   imageAlt: string;
@@ -27,9 +28,10 @@ export const defaultEngagementModels: EngagementModelItem[] = [
     title: "Claripa Guided",
     subtitle: "Guided Implementation",
     bestFor:
-      "For organizations that have their process in place and need a platform to implement it.",
+      "Already have a performance process and need a platform to run it",
     includes: ["TECHNOLOGY", "GUIDANCE"],
-    imageSrc: "/along-with-team-claripa.png",
+    whatYouGet: "Platform set up to your process, plus training for managers and employees",
+    imageSrc: "/home/three-ways/along-with-team-claripa.png",
     imageAlt: "Team collaborating around a table during guided implementation",
   },
   {
@@ -37,9 +39,10 @@ export const defaultEngagementModels: EngagementModelItem[] = [
     title: "Claripa Transform",
     subtitle: "Consulting-Led",
     bestFor:
-      "For organizations looking to establish or transform their Performance Management system.",
+      "Need to build or redesign your performance system",
     includes: ["CONSULTING", "BLUEPRINT", "TECHNOLOGY"],
-    imageSrc: "/real-world-impact-2.jpg",
+    whatYouGet: "Your performance framework designed with you, platform set up, training, and performance health checks",
+    imageSrc: "/home/three-ways/real-world-impact-2.png",
     imageAlt: "Consultants and business leaders discussing performance strategy",
   },
   {
@@ -47,9 +50,10 @@ export const defaultEngagementModels: EngagementModelItem[] = [
     title: "Claripa Partner",
     subtitle: "Managed Performance",
     bestFor:
-      "For organizations that want an ongoing partner to drive and improve performance management.",
+      "Want a long-term partner to keep improving performance",
     includes: ["TECHNOLOGY", "ONGOING ADVISORY"],
-    imageSrc: "/about/what-drives-us.jpg",
+    whatYouGet: "Everything in Transform, plus ongoing advisory for your leadership team",
+    imageSrc: "/home/three-ways/what-drives-us.png",
     imageAlt: "Advisory leaders partnering on ongoing performance management",
   },
 ];
@@ -82,9 +86,9 @@ function EngagementModelCard({ model }: { model: EngagementModelItem }) {
       </div>
 
       {/* BEST FOR Block */}
-      <div className="mb-3">
-        <p className="font-geist-mono text-sm font-medium tracking-tight text-brand-orange uppercase mb-1.5">
-          BEST FOR :
+      <div className="mb-1">
+        <p className="font-geist-mono text-sm font-medium tracking-tight text-brand-orange  mb-1.5">
+          If you:
         </p>
         <p className="font-sans text-sm sm:text-base leading-[1.2] tracking-tight text-[#62737A]">
           {model.bestFor}
@@ -92,9 +96,9 @@ function EngagementModelCard({ model }: { model: EngagementModelItem }) {
       </div>
 
       {/* INCLUDES Pills */}
-      <div className="mt-auto">
-        <p className="font-geist-mono text-sm font-semibold tracking-wider text-brand-orange uppercase mb-2.5">
-          INCLUDES:
+      {/* <div className="mt-auto">
+        <p className="font-geist-mono text-sm font-semibold tracking-wider text-brand-orange mb-2.5">
+          What you get:
         </p>
         <div className="flex flex-wrap items-center gap-2">
           {model.includes.map((pill, idx) => (
@@ -113,14 +117,23 @@ function EngagementModelCard({ model }: { model: EngagementModelItem }) {
             </React.Fragment>
           ))}
         </div>
+      </div> */}
+
+      <div className=" mt-auto">
+         <p className="font-geist-mono text-sm font-semibold tracking-wider text-brand-orange mb-2.5">
+          What you get:
+        </p>
+        <p className="font-sans text-sm sm:text-base leading-[1.2] tracking-tight text-[#62737A]">
+          {model.whatYouGet}
+        </p>
       </div>
     </article>
   );
 }
 
 export default function ThreeWays({
-  eyebrow = "ENGAGEMENT MODELS",
-  title = "Three ways to work with Claripa",
+  eyebrow = "CHOOSE YOUR STARTING POINT",
+  title = "Wherever you're today, there is a way to start",
   models = defaultEngagementModels,
 }: ThreeWaysProps) {
   const { sliderRef, activeSlide, updateScrollState, scrollToSlide } =
@@ -169,11 +182,10 @@ export default function ThreeWays({
             type="button"
             onClick={() => scrollToSlide(idx)}
             aria-label={`Go to slide ${idx + 1}`}
-            className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-              activeSlide === idx
+            className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${activeSlide === idx
                 ? "w-8 bg-brand-orange"
                 : "w-6 bg-[#CBD3D7] hover:bg-zinc-400"
-            }`}
+              }`}
           />
         ))}
       </div>

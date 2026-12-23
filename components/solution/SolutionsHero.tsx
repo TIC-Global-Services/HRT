@@ -1,5 +1,6 @@
 "use client";
 
+import DemoButton from "@/components/shared/DemoButton";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -95,12 +96,7 @@ const SolutionsHero: React.FC = () => {
 
           {/* 4. Action Buttons matching Image 2 */}
           <div className="mt-6 sm:mt-6 flex flex-col flex-col-reverse md:flex-wrap items-center justify-center gap-3 sm:gap-4">
-            <Link
-              href="/contact-us"
-              className="inline-flex items-center justify-center bg-[#254F5F] hover:bg-[#143B45] text-[#FBF7F3] text-xs sm:text-sm font-medium font-geist-mono tracking-tight uppercase px-7 sm:px-8 py-3.5 rounded-full shadow-md shadow-teal-950/15 transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
-            >
-              BOOK A DEMO
-            </Link>
+            <DemoButton />
             {/* <Link
               href="/platform"
               className="inline-flex items-center justify-center gap-1.5 bg-white/90 hover:bg-white border border-slate-300/80 hover:border-slate-400 text-slate-800 text-xs sm:text-sm font-semibold tracking-tight font-geist uppercase px-7 sm:px-8 py-3.5 rounded-full shadow-xs transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"

@@ -1,7 +1,7 @@
 "use client";
 
+import DemoButton from "@/components/shared/DemoButton";
 import { useRef, useState, useEffect } from "react";
-import Link from "next/link";
 import { Play, Sparkles } from "lucide-react";
 import BlurText from "@/components/ui/BlurText";
 import type { SolutionDashboardData } from "@/data/solutions";
@@ -116,12 +116,7 @@ export default function SolutionDetailHero({
 
           {/* Centered Action Buttons */}
           <div className="flex flex-wrap items-center justify-center gap-3.5">
-            <Link
-              href={talkHref}
-              className="inline-flex items-center justify-center px-7 py-3.5 rounded-full bg-[#254F5F] text-white font-geist-mono text-xs sm:text-sm font-medium uppercase tracking-tight hover:bg-[#174453] transition-all hover:-translate-y-0.5 shadow-sm"
-            >
-              {talkText}
-            </Link>
+            <DemoButton href={talkHref}>{talkText}</DemoButton>
 
             <a
               href={overviewHref}

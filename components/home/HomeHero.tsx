@@ -4,7 +4,7 @@ import { Fragment, useState, useEffect } from "react";
 import Image from "next/image";
 import { motion, MotionConfig, type Variants } from "motion/react";
 
-const SLIDE_DURATION = 5000;
+const SLIDE_DURATION = 10000;
 
 const heroContent = [
   {
@@ -12,8 +12,12 @@ const heroContent = [
     desc: "Claripa is born from years of consulting experience and real-world insights into how organizations operate. Performance Management is one of the most critical yet complex aspects of an organization. We built Claripa to bring structure, clarity and simplicity to this complexity—making performance management more seamless, meaningful and aligned with organizational goals.",
   },
   {
-    title: "Have a Strategy. Have Goals.\nBut Do You Have a Performance Management Blueprint?",
-    desc: "Build a structured approach to align business priorities, employee goals, accountability and performance. We help you design the blueprint that brings it all together.",
+    title: "Your strategy is clear.\n Is everyday work moving it forward?",
+    desc: "Claripa helps your managers connect goals to daily work, spot performance gaps early, and coach all year, not only at review time.",
+  },
+  {
+    title: "Goals get set in April.\n By mid – year do you know where they stand?",
+    desc: "Most organisations have a strategy and an appraisal cycle. What goes missing is the link in between. Goals drift, managers find out about problems at year-end, and employees see performance management as an HR form to fill in. Claripa closes that gap with a clear performance blueprint and a simple platform your managers will actually use.",
   },
 ];
 
@@ -63,7 +67,7 @@ export default function HomeHero() {
     <MotionConfig reducedMotion="user">
       <section className=" py-10 sm:py-14">
         <Image
-          src="/home-hero-people.webp"
+          src="/home-hero-people-new.webp"
           alt="Business professionals standing, walking and talking in small groups"
           width={2000}
           height={685}

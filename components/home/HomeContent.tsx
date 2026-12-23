@@ -1,4 +1,4 @@
-import HomeHero from "./HomeHero";
+import ChessHero from "./ChessHero";
 import SolutionFinder from "./SolutionFinder";
 import SolutionOutcomes from "./SolutionOutcomes";
 import BetterPeople from "./BetterPeople";
@@ -9,7 +9,7 @@ import Outcomes from "./Outcomes";
 export default function HomeContent() {
   return (
     <div className="w-full bg-[#F7F6F3] text-[#003247]">
-      <HomeHero />
+      <ChessHero />
       <SolutionFinder />
       <ThreeWays/>
       <PerformanceJorney/>

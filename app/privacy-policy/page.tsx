@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
             className="text-3xl sm:text-4xl md:text-5xl font-medium tracking-tight text-[#002E40] mb-4"
           />
           <p className="text-sm text-zinc-500 font-geist-mono">
-            Last updated: March 2026
+            Last updated: December 2026
           </p>
         </div>
 
@@ -40,14 +40,18 @@ export default function PrivacyPolicyPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-[#002E40]">2. How We Use Cookies</h2>
             <p>
-              We use cookies and similar technologies to enhance your browsing experience, analyze site traffic, understand user engagement, and support the security of our platform.
+              We use cookies and similar technologies to run our website, remember your choices, and support the security of our platform. With your consent, we also use Google Analytics 4 and Microsoft Clarity, which set cookies. See our{" "}
+              <Link href="/cookie-policy" className="text-[#F06A25] font-semibold underline underline-offset-4 hover:text-orange-600 transition-colors">
+                Cookie Policy
+              </Link>
+              .
             </p>
             <ul className="list-disc pl-5 space-y-2 text-[#4A5D66]">
               <li>
                 <strong className="text-[#002E40]">Essential Cookies:</strong> Required for the fundamental functionality and navigation of our website.
               </li>
               <li>
-                <strong className="text-[#002E40]">Analytics Cookies:</strong> Help us measure anonymous usage trends, page interaction patterns, and performance to improve our digital experience.
+                <strong className="text-[#002E40]">Analytics Cookies:</strong> Only if you accept, Google Analytics 4 measures visits and usage, and Microsoft Clarity records interactions as heatmaps and session replays.
               </li>
               <li>
                 <strong className="text-[#002E40]">Preference Cookies:</strong> Remember your settings, consent choices, and interface preferences.

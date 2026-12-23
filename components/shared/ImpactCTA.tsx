@@ -1,4 +1,4 @@
-import ActionLink from "./ActionLink";
+import DemoButton from "@/components/shared/DemoButton";
 import SectionEyebrow from "./SectionEyebrow";
 import BlurText from "@/components/ui/BlurText";
 
@@ -34,7 +34,7 @@ export default function ImpactCTA({
           className="m-0 text-text-muted font-sora text-sm"
         />
       </div>
-      <ActionLink href={buttonHref}>{buttonText}</ActionLink>
+      <DemoButton href={buttonHref}>{buttonText}</DemoButton>
     </section>
   );
 }

@@ -2,16 +2,12 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { disableAnalytics, loadAnalytics } from "@/lib/analytics";
 
 const COOKIE_CONSENT_KEY = "claripa_cookie_consent";
 
 export default function CookieConsentBanner() {
   const [isVisible, setIsVisible] = useState(false);
-
-  // loadAnalytics() function left empty as requested
-  const loadAnalytics = () => {
-    // add GA here later
-  };
 
   useEffect(() => {
     let timer: ReturnType<typeof setTimeout> | undefined;
@@ -59,6 +55,7 @@ export default function CookieConsentBanner() {
       // Ignore storage errors
     }
     setIsVisible(false);
+    if (disableAnalytics()) window.location.reload();
   };
 
   if (!isVisible) return null;
@@ -78,6 +75,13 @@ export default function CookieConsentBanner() {
             className="text-white underline underline-offset-4 decoration-white/60 hover:text-[#F06A25] hover:decoration-[#F06A25] transition-colors font-medium whitespace-nowrap"
           >
             Privacy Policy
+          </Link>
+          {" · "}
+          <Link
+            href="/cookie-policy"
+            className="text-white underline underline-offset-4 decoration-white/60 hover:text-[#F06A25] hover:decoration-[#F06A25] transition-colors font-medium whitespace-nowrap"
+          >
+            Cookie Policy
           </Link>
         </p>
 

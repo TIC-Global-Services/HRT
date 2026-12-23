@@ -142,18 +142,18 @@ const Footer: React.FC = () => {
               {/* Contact Info Meta */}
               <div className="space-y-2.5 text-[11px] sm:text-base font-geist-mono text-white">
                 <div className="flex flex-col items-start gap-2">
-                  <span className="text-slate-600 font-semibold tracking-wider uppercase text-[10px] sm:text-[11px]">
+                  <span className="text-slate-100 font-semibold tracking-wider uppercase text-[10px] sm:text-[11px]">
                     Headquarters
                   </span>
                   <span className="flex flex-col text-white text-sm">
                     <span>HRT Consulting Private Limited</span>
-                    <span className="text-white/80">WeWork Lightbridge, 6th Floor</span>
-                    <span className="text-white/80">Hiranandani Business Park, Powai</span>
-                    <span className="text-white/80">Mumbai, Maharashtra 400072</span>
+                    <span className="text-white">WeWork Lightbridge, 6th Floor</span>
+                    <span className="text-white">Hiranandani Business Park, Powai</span>
+                    <span className="text-white">Mumbai, Maharashtra 400072</span>
                   </span>
                 </div>
                 <div className="flex flex-col items-start gap-1">
-                  <span className="text-slate-600 font-semibold tracking-wider uppercase text-[10px] sm:text-[11px]">
+                  <span className="text-slate-100 font-semibold tracking-wider uppercase text-[10px] sm:text-[11px]">
                     EMAIL
                   </span>
                   <a
@@ -180,10 +180,10 @@ const Footer: React.FC = () => {
               <div className="pt-1">
                 <Link
                   href="/contact-us"
-                  className="inline-flex items-center gap-1.5 px-5 py-2 sm:py-2.5 rounded-full bg-white hover:bg-slate-100 text-[#1D313C] font-semibold text-[11px] sm:text-xs tracking-wider uppercase transition-all duration-200 shadow-sm hover:shadow hover:scale-[1.02] active:scale-[0.98]"
+                  className="demo-cta demo-cta-footer group inline-flex items-center gap-1.5 px-5 py-2 sm:py-2.5 rounded-full text-white font-semibold text-[11px] sm:text-xs tracking-wider uppercase transition-[translate,scale,filter] duration-200 hover:-translate-y-0.5 hover:brightness-110 active:scale-95"
                 >
                   <span>GET IN TOUCH</span>
-                  <ArrowUpRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                  <ArrowUpRight aria-hidden="true" className="w-3.5 h-3.5 stroke-[2.5] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
               </div>
             </div>
@@ -191,7 +191,7 @@ const Footer: React.FC = () => {
             {/* Right Navigation Columns */}
             <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-6 sm:gap-8">
               {/* SOLUTIONS */}
-              <div>
+              {/* <div>
                 <h3 className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-[#B2C6D0] font-geist-mono mb-3.5">
                   SOLUTIONS
                 </h3>
@@ -246,7 +246,7 @@ const Footer: React.FC = () => {
                     </Link>
                   </li>
                 </ul>
-              </div>
+              </div> */}
 
               {/* PLATFORM */}
               {/* <div>
@@ -313,59 +313,10 @@ const Footer: React.FC = () => {
                 </ul>
               </div> */}
 
-              {/* INSIGHTS */}
+                {/* EXPLORE */}
               <div>
-                <h3 className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-[#B2C6D0] font-geist-mono mb-3.5">
-                  INSIGHTS
-                </h3>
-                <ul className="space-y-2 text-xs sm:text-sm">
-                  <li>
-                    <Link
-                      href="/insight"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Blog
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/insight"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Case Studies
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/insight"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Reports & Guides
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/insight"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Webinars
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/insight"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      News
-                    </Link>
-                  </li>
-                </ul>
-              </div>
-
-              {/* COMPANY */}
-              <div>
-                <h3 className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-[#B2C6D0] font-geist-mono mb-3.5">
-                  COMPANY
+                <h3 className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-[#fff] font-geist-mono mb-3.5">
+                  Explore
                 </h3>
                 <ul className="space-y-2 text-xs sm:text-sm">
                   <li>
@@ -411,6 +362,90 @@ const Footer: React.FC = () => {
                 </ul>
               </div>
 
+              {/* INSIGHTS */}
+              <div>
+                <h3 className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-[#fff] font-geist-mono mb-3.5">
+                  INSIGHTS
+                </h3>
+                <ul className="space-y-2 text-xs sm:text-sm">
+                  <li>
+                    <Link
+                      href="/insight"
+                      className="text-white/90 hover:text-white transition-colors"
+                    >
+                      Blog
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/insight"
+                      className="text-white/90 hover:text-white transition-colors"
+                    >
+                      Case Studies
+                    </Link>
+                  </li>
+                  {/* <li>
+                    <Link
+                      href="/insight"
+                      className="text-white/90 hover:text-white transition-colors"
+                    >
+                      Reports & Guides
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/insight"
+                      className="text-white/90 hover:text-white transition-colors"
+                    >
+                      Webinars
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/insight"
+                      className="text-white/90 hover:text-white transition-colors"
+                    >
+                      News
+                    </Link>
+                  </li> */}
+                </ul>
+              </div>
+
+            
+
+              {/* POLICIES */}
+              <div>
+                <h3 className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-white font-geist-mono mb-3.5">
+                  Policies
+                </h3>
+                <ul className="space-y-2 text-xs sm:text-sm">
+                  <li>
+                    <Link
+                      href="/terms-of-use"
+                      className="text-white/90 hover:text-white transition-colors"
+                    >
+                      Terms of Use
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/privacy-policy"
+                      className="text-white/90 hover:text-white transition-colors"
+                    >
+                      Privacy Policy
+                    </Link>
+                  </li>
+                  <li>
+                    <Link
+                      href="/cookie-policy"
+                      className="text-white/90 hover:text-white transition-colors"
+                    >
+                      Cookie Policy
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+
               {/* ISO + DPDP badges: stacked vertically in the 4th equal column on lg */}
               <div className="col-span-2 sm:col-span-4 lg:col-span-1 flex flex-row lg:flex-col items-start justify-center lg:justify-start gap-8 lg:gap-4 pt-2 lg:pt-0">
                 <div className="flex items-start justify-start">
@@ -442,29 +477,19 @@ const Footer: React.FC = () => {
             <p>© 2026 Claripa by HRT. All rights reserved.</p>
 
             <div className="flex items-center gap-4 md:gap-6">
-              <Link
-                href="/privacy-policy"
-                className="hover:text-white transition-colors underline underline-offset-4"
-              >
-                Privacy Policy
-              </Link>
-              <Link
-                href="/contact-us"
-                className="hover:text-white transition-colors underline underline-offset-4"
-              >
-                Terms of Use
-              </Link>
               <button
                 type="button"
-                onClick={() => {
-                  if (typeof window !== "undefined") {
-                    window.dispatchEvent(new Event("open-cookie-banner"));
-                  }
-                }}
-                className="hover:text-white transition-colors underline underline-offset-4 bg-transparent border-none p-0 text-inherit font-inherit cursor-pointer"
+                onClick={() => window.dispatchEvent(new Event("open-cookie-banner"))}
+                className="hover:text-white transition-colors underline underline-offset-4 cursor-pointer"
               >
                 Cookie Settings
               </button>
+              <a
+                href="/sitemap.xml"
+                className="hover:text-white transition-colors underline underline-offset-4"
+              >
+                Sitemap
+              </a>
             </div>
 
             <p className="text-white/80">

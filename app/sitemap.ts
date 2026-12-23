@@ -48,6 +48,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.7,
     },
+    ...["privacy-policy", "terms-of-use", "cookie-policy"].map((page) => ({
+      url: `${baseUrl}/${page}`,
+      lastModified: now,
+      changeFrequency: "yearly" as const,
+      priority: 0.3,
+    })),
     {
       url: `${baseUrl}/contact-us`,
       lastModified: now,

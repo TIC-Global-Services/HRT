@@ -1,5 +1,6 @@
 "use client";
 
+import DemoButton from "@/components/shared/DemoButton";
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -323,22 +324,12 @@ const Navabar: React.FC = () => {
             >
               LOGIN
             </Link> */}
-            <Link
-              href="/contact-us"
-              className="items-center font-geist-mono bg-[#254F5F] hover:bg-[#143B45] text-white text-xs md:text-sm font-medium uppercase px-6 py-2.5 rounded-full transition-all duration-200 shadow-xs hover:shadow active:scale-95 tracking-tight"
-            >
-              BOOK A DEMO
-            </Link>
+            <DemoButton className="px-6 py-2.5 text-xs md:text-sm" />
           </div>
 
           {/* Mobile Menu Button */}
           <div className="flex items-center gap-3 lg:hidden">
-            <Link
-              href="/contact-us"
-              className="bg-[#254F5F] text-white text-[11px] font-geist-mono font-semibold tracking-wider uppercase px-4 py-2 rounded-full"
-            >
-              BOOK A DEMO
-            </Link>
+            <DemoButton className="px-4 py-2 text-[11px]" />
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -431,12 +422,7 @@ const Navabar: React.FC = () => {
               >
                 LOGIN
               </Link> */}
-              <Link
-                href="/contact-us"
-                className="w-full text-center py-3 bg-[#254F5F] text-white text-sm font-semibold uppercase tracking-wider rounded-full shadow-sm"
-              >
-                BOOK A DEMO
-              </Link>
+              <DemoButton className="w-full py-3 text-sm" />
             </div>
           </div>
         )}

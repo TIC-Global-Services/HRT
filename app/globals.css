@@ -84,21 +84,6 @@ body {
   }
 }
 
-/* Outcomes autoplay progress bar */
-@keyframes outcome-progress {
-  from {
-    transform: scaleX(0);
-  }
-
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.animate-outcome-progress {
-  animation: outcome-progress 3s linear forwards;
-}
-
 /* Logo Marquee */
 @keyframes marquee {
   0% {
@@ -531,4 +516,106 @@ body {
 @keyframes collage-blink {
   0%, 100% { opacity: 1; transform: translateY(0); }
   50% { opacity: 0.55; transform: translateY(6px); }
+}
+
+/* Navbar Book a Demo CTA: orange gradient, orbiting light border, shine sweep, pulse */
+@property --demo-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes demo-gradient {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+@keyframes demo-orbit {
+  to { --demo-angle: 360deg; }
+}
+
+@keyframes demo-shine {
+  0% { transform: translateX(-160%) skewX(-20deg); }
+  45%, 100% { transform: translateX(420%) skewX(-20deg); }
+}
+
+@keyframes demo-pulse {
+  0% { box-shadow: 0 4px 14px rgba(248, 114, 12, 0.35), 0 0 0 0 rgba(248, 114, 12, 0.45); }
+  70%, 100% { box-shadow: 0 4px 14px rgba(248, 114, 12, 0.35), 0 0 0 9px rgba(248, 114, 12, 0); }
+}
+
+.demo-cta {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background-image: linear-gradient(100deg, #d95300, #f8720c, #ff8f2b, #f8720c, #d95300);
+  background-size: 220% 100%;
+  animation:
+    demo-gradient 5s ease-in-out infinite,
+    demo-pulse 2.4s ease-out infinite;
+}
+
+/* Light travelling around the border */
+.demo-cta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: conic-gradient(
+    from var(--demo-angle),
+    rgba(255, 255, 255, 0.15) 0deg,
+    rgba(255, 255, 255, 0.15) 220deg,
+    #ffd9a8 300deg,
+    #ffffff 330deg,
+    rgba(255, 255, 255, 0.15) 360deg
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  animation: demo-orbit 2.8s linear infinite;
+  pointer-events: none;
+}
+
+/* Glint sweeping across the face */
+.demo-cta::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 28%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: translateX(-160%) skewX(-20deg);
+  animation: demo-shine 3.2s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.demo-cta:hover,
+.demo-cta:focus-visible {
+  animation-duration: 2s, 1.4s;
+}
+
+.demo-cta:focus-visible {
+  outline: 2px solid #254f5f;
+  outline-offset: 3px;
+}
+
+/* Footer variant: warm oranges from the footer's accent and glass background */
+.demo-cta-footer {
+  background-image: linear-gradient(100deg, #e4570f, #f07a2c, #f29350, #f07a2c, #e4570f);
+}
+
+.demo-cta-footer:focus-visible {
+  outline-color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .demo-cta,
+  .demo-cta::before {
+    animation: none;
+  }
+  .demo-cta::after {
+    display: none;
+  }
 }
