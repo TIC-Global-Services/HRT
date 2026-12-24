@@ -27,7 +27,6 @@ const defaultDirectLines: DirectLineItem[] = [
     description: "Plans, pricing and demos.",
     contacts: [
       { label: "sales@claripa.com", href: "mailto:sales@claripa.com" },
-      { label: "+91 00000 00000", href: "tel:+910000000000" },
     ],
     primaryHref: "mailto:sales@claripa.com",
   },

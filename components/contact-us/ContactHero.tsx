@@ -3,19 +3,6 @@ import Image from "next/image";
 import { MessageSquare, Tag, ThumbsUp } from "lucide-react";
 import BlurText from "@/components/ui/BlurText";
 
-const companyLogos = [
-  { src: "/company_logo/ani.png", name: "ani" },
-  { src: "/company_logo/charcoal.png", name: "charcoal" },
-  { src: "/company_logo/cozentus.png", name: "cozentus" },
-  { src: "/company_logo/firstrand.png", name: "firstrand" },
-  { src: "/company_logo/h-56.png", name: "h-56" },
-  { src: "/company_logo/htpc.png", name: "htpc" },
-  { src: "/company_logo/ivalue.png", name: "ivalue" },
-  { src: "/company_logo/mobiledrive.png", name: "mobiledrive" },
-  { src: "/company_logo/pria.png", name: "pria" },
-  { src: "/company_logo/tianu.png", name: "tianu" },
-  { src: "/company_logo/vaysd.png", name: "vaysd" },
-];
 
 export interface ContactHeroProps {
   eyebrow?: string;
@@ -42,9 +29,9 @@ export default function ContactHero({
     },
     {
       icon: ThumbsUp,
-      title: "Expert consultation",
+      title: "Time with an HR expert",
       description:
-        "Talk to a people-intelligence specialist about the challenge you’re facing.",
+        "Talk through your performance challenges with a consultant.",
     },
     {
       icon: Tag,
@@ -87,45 +74,6 @@ export default function ContactHero({
           )
         )}
       </ul>
-      <figure className="mt-8 sm:mt-12 lg:mt-16 p-6 sm:p-7 border border-[#ece9e3] rounded-[26px] bg-white text-center w-full max-w-xl mx-auto lg:max-w-none shadow-xs">
-        <blockquote className="m-0 text-[#62737a] font-sora text-base sm:text-xl lg:text-[24px] font-semibold tracking-[-0.025em] leading-snug">
-          “Short testimonial quote that builds trust at the point of conversion.”
-        </blockquote>
-        <figcaption className="mt-3.5 text-[#62737a] font-sora text-[14px]">
-          {promiseSubtitle}
-        </figcaption>
-      </figure>
-      <div
-        className="overflow-hidden min-w-0 w-full mt-6 max-w-xl mx-auto lg:max-w-none [mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,#000_8%,#000_92%,transparent)]"
-        role="group"
-          aria-label="Trusted by teams at"
-        >
-          <div className="flex items-center w-max animate-marquee">
-            {[false, true].map((isDuplicate) => (
-              <ul
-                aria-hidden={isDuplicate || undefined}
-                className="flex items-center flex-none gap-8 pr-8 m-0 p-0 list-none"
-                key={String(isDuplicate)}
-              >
-                {companyLogos.map(({ src, name }) => (
-                  <li
-                    className="flex h-12 sm:h-14 w-28 sm:w-32 items-center justify-center shrink-0"
-                    key={`${isDuplicate ? "dup-" : ""}${name}`}
-                  >
-                    <Image
-                      src={src}
-                      alt={isDuplicate ? "" : name}
-                      width={120}
-                      height={48}
-                      loading="eager"
-                      className="max-h-10 sm:max-h-12 w-auto max-w-full object-contain opacity-80 transition-opacity hover:opacity-100"
-                    />
-                  </li>
-                ))}
-              </ul>
-            ))}
-          </div>
-        </div>
       </div>
     );
   }
