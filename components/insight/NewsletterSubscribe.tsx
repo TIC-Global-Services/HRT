@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import BlurText from "@/components/ui/BlurText";
 
 export interface NewsletterSubscribeProps {
@@ -11,11 +11,11 @@ export interface NewsletterSubscribeProps {
 }
 
 export default function NewsletterSubscribe({
-  eyebrow = "NEWSLETTER",
-  title = "One useful people idea a month, in your inbox.",
+  eyebrow = "SIGN ME UP",
+  title = "Want daily updates ?",
   description = "Short, practical and written for busy leaders. No spam. Unsubscribe anytime.",
   placeholder = "Add work email",
-  buttonText = "Send me the monthly idea",
+  buttonText = "Subscribe",
   action = "mailto:sales@claripa.com",
 }: NewsletterSubscribeProps) {
   return (
@@ -43,28 +43,38 @@ export default function NewsletterSubscribe({
         </div>
         <form
           action={action}
-          className="flex flex-col sm:flex-row w-full lg:w-[min(460px,100%)] gap-2.5 sm:gap-2"
+          className="w-full lg:w-[480px] lg:shrink-0"
           encType="text/plain"
           method="post"
         >
           <label className="sr-only" htmlFor="insights-email">
             Email address
           </label>
-          <input
-            id="insights-email"
-            name="Email"
-            placeholder={placeholder}
-            required
-            type="email"
-            className="w-full min-h-[46px] px-4 sm:px-5 py-2.5 border border-[#dbe1e3] rounded-full bg-white text-[#002e40] text-[13px] sm:text-sm font-sora focus:border-[#254f5f] focus:outline-none placeholder-[#8B9DA6]"
-          />
-          <button
-            type="submit"
-            className="inline-flex min-h-[46px] items-center justify-center gap-2 px-6 rounded-full bg-[#002e40] text-white font-mono text-[11px] sm:text-xs font-semibold tracking-wider uppercase hover:bg-[#174453] transition-colors shrink-0 cursor-pointer w-full sm:w-auto shadow-xs"
-          >
-            <span>{buttonText}</span>
-            <ArrowUpRight aria-hidden="true" size={16} />
-          </button>
+          {/* One pill on wider screens; input and button stack on phones. */}
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-2 sm:rounded-full sm:border sm:border-[#dbe1e3] sm:bg-white sm:p-1 sm:transition sm:focus-within:border-[#254F5F]">
+            <div className="flex h-11.5 min-w-0 shrink-0 items-center sm:flex-1 sm:shrink gap-2.5 rounded-full border border-[#dbe1e3] bg-white px-4 focus-within:border-[#254F5F] sm:h-9 sm:border-0 sm:bg-transparent sm:pr-2">
+              <Mail aria-hidden="true" className="h-4 w-4 shrink-0 text-[#8B9DA6]" />
+              <input
+                id="insights-email"
+                name="Email"
+                placeholder={placeholder}
+                required
+                type="email"
+                autoComplete="email"
+                className="h-full w-full min-w-0 bg-transparent font-sora text-[13px] text-[#002E40] placeholder:text-[#8B9DA6] focus:outline-none"
+              />
+            </div>
+            <button
+              type="submit"
+              className="inline-flex h-11.5 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#002e40] px-5 font-mono text-[11px] font-semibold uppercase tracking-wider text-white shadow-xs transition-colors hover:bg-[#174453] sm:h-9 sm:text-[11px]"
+            >
+              <span>{buttonText}</span>
+              <ArrowUpRight
+                aria-hidden="true"
+                className="h-4 w-4 shrink-0"
+              />
+            </button>
+          </div>
         </form>
       </div>
     </section>

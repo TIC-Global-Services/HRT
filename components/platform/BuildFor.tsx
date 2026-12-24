@@ -14,7 +14,7 @@ export const buildForContent: {
   eyebrow: "Why claripa",
   headline: "Built around how\n you already work",
   description:
-    "Claripa connects people management, performance, and task workflows to help organisations align goals, track progress, understand performance, and make informed people decisions",
+    "Claripa adapts to your organization's existing workflows, processes and structure, helping you manage performance more effectively without changing the way your people work.",
   cards: [
     {
       id: "fits-process",
