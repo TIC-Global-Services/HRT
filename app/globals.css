@@ -498,6 +498,12 @@ body {
 }
 
 /* About hero collage: looping motion for each cut-out piece */
+/* HR capabilities: fills the current bar, then the next capability opens */
+@keyframes capability-timer {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 @keyframes collage-float {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-9px); }

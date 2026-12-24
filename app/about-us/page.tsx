@@ -21,7 +21,7 @@ export default function AboutUsPage() {
       <AboutHero />
 
       {/* Story paragraphs that colour in as you scroll */}
-      <AboutStory />
+      {/* <AboutStory /> */}
 
           {/* 2. From an idea to a platform Timeline (Image 2) */}
       {/* <OurStoryTimeline /> */}

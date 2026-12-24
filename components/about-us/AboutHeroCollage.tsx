@@ -64,8 +64,8 @@ export default function AboutHeroCollage() {
       <div
         role="img"
         aria-label="Collage of colleagues applauding, joining hands and reviewing work together"
-        // Capped by viewport height too, so the heading stays in view below it
-        className="relative mx-auto w-full max-w-[max(320px,min(1040px,calc((100svh-330px)*1.81)))]"
+        // Capped by viewport height too, so the heading and description stay in view below it
+        className="relative mx-auto w-full max-w-[max(320px,min(1040px,calc((100svh-500px)*1.81)))]"
         style={{ aspectRatio: `${CANVAS.width} / ${CANVAS.height}` }}
       >
         {layers.map((layer) => (

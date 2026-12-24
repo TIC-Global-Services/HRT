@@ -1,234 +1,258 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  Compass,
-  Cpu,
-  FileText,
-  GraduationCap,
-  TrendingUp,
-  UserCog,
-  Users,
-  Wallet,
-  type LucideIcon,
-} from "lucide-react";
-import { motion, MotionConfig, type Variants } from "motion/react";
+import { useRef, useState, type CSSProperties } from "react";
+import Image from "next/image";
+import { ChevronDown } from "lucide-react";
+import { motion, MotionConfig, useAnimate, useInView, useReducedMotion } from "motion/react";
+import { FlutedDrift } from "@/components/shared/FlutedHover";
+import SectionEyebrow from "@/components/shared/SectionEyebrow";
 import BlurText from "@/components/ui/BlurText";
 
 interface Capability {
   title: string;
+  /** File name in /public/about-us/hr */
+  image: string;
+  /** Horizontal point kept in view where the tall desktop slot crops the photo */
+  focus: string;
   description: string;
-  icon: LucideIcon;
 }
 
 const capabilities: Capability[] = [
   {
-    title: "HR Strategy &\nAdvisory",
-    icon: Compass,
+    title: "HR Strategy & Advisory",
+    image: "hr-strategy",
+    focus: "29%",
     description:
       "Translate business priorities into a clear, actionable HR roadmap that strengthens organizational capability and supports business growth. Build people strategies that evolve with your business and create long-term impact.",
   },
   {
-    title: "Workforce Planning & Talent\nAcquisition",
-    icon: Users,
+    title: "Workforce Planning & Talent Acquisition",
+    image: "workfoce-planning",
+    focus: "50%",
     description:
       "Plan the workforce, roles and capabilities required to meet current business needs and future growth. Identify and attract talent across Mid-Level, Senior Leadership and CXO positions through focused recruitment strategies.",
   },
   {
-    title: "Talent &\nLeadership Development",
-    icon: GraduationCap,
+    title: "Talent & Leadership Development",
+    image: "talent-leadership",
+    focus: "50%",
     description:
       "Build structured talent practices that strengthen attraction, development, retention, succession and leadership readiness. Create a talent pipeline that enables organizational continuity and prepares people for future roles.",
   },
   {
-    title: "Performance\nManagement",
-    icon: TrendingUp,
+    title: "Performance Management",
+    image: "perf-management",
+    focus: "41%",
     description:
       "Design performance management frameworks that connect organizational goals with individual contribution, accountability and outcomes. Strengthen leadership effectiveness, performance conversations and team execution.",
   },
   {
-    title: "Compensation &\nBenefits Design",
-    icon: Wallet,
+    title: "Compensation & Benefits Design",
+    image: "comp-benefits",
+    focus: "64%",
     description:
       "Develop equitable, competitive and business-aligned compensation structures that attract, motivate and retain talent. Evaluate benefits programs to balance employee needs, market competitiveness and organizational value.",
   },
   {
-    title: "HR Operations &\nEmployee Experience",
-    icon: UserCog,
+    title: "HR Operations & Employee Experience",
+    image: "hr-ops-emp-ex",
+    focus: "55%",
     description:
       "Manage and streamline end-to-end employee lifecycle processes, from onboarding and employee administration to separation. Build efficient, consistent and reliable HR operations that enhance employee experience and operational effectiveness.",
   },
   {
-    title: "HR Policies &\nProcess Excellence",
-    icon: FileText,
+    title: "HR Policies & Process Excellence",
+    image: "hr-policies",
+    focus: "64%",
     description:
       "Develop comprehensive HR Policy Manuals, process documentation and Standard Operating Procedures aligned with business requirements. Establish clarity, consistency and governance across people practices and employee processes.",
   },
   {
-    title: "HR Transformation &\nDigitalization",
-    icon: Cpu,
+    title: "HR Transformation & Digitalization",
+    image: "hr-transformation",
+    focus: "59%",
     description:
       "Transform HR operating models, processes, systems and capabilities to meet evolving business needs. Enable HR to move beyond administration towards a more strategic, agile and technology-enabled function.",
   },
 ];
 
-// Scale and fade only: moving cards down would make the sideways track scroll vertically too
-const cardVariants: Variants = {
-  hidden: { opacity: 0, scale: 0.94 },
-  shown: (index: number) => ({
-    opacity: 1,
-    scale: 1,
-    transition: { duration: 0.6, ease: "easeOut", delay: (index % 3) * 0.12 },
-  }),
-};
-
-/** Orange glow seen through vertical flutes, in the corner of the highlighted card */
-function CornerFlutes() {
-  return (
-    <span
-      aria-hidden="true"
-      className="pointer-events-none absolute bottom-0 right-0 h-[38%] w-[56%] opacity-0 transition-opacity duration-500 group-data-[active=true]:opacity-100"
-      style={{
-        background:
-          "repeating-linear-gradient(90deg, rgba(255,255,255,0.7) 0, rgba(255,255,255,0) 38px, rgba(255,255,255,0.7) 39px), radial-gradient(ellipse 100% 100% at 100% 82%, #ec5a28 0%, rgba(240,106,37,0.55) 32%, rgba(248,120,12,0) 72%)",
-        maskImage: "radial-gradient(ellipse 100% 100% at 100% 100%, black 35%, transparent 90%)",
-      }}
-    />
-  );
-}
+// The open square is this many times wider than a closed one
+const OPEN_GROW = 9.5;
+const UNITS = capabilities.length - 1 + OPEN_GROW;
+const SLIDE = { duration: 0.6, ease: [0.4, 0, 0.2, 1] } as const;
+const OPEN_WIDTH = `${(OPEN_GROW / UNITS) * 100}cqw`;
 
 export default function HRCapabilities() {
-  const trackRef = useRef<HTMLUListElement>(null);
-  const [page, setPage] = useState(0);
-  const [pageCount, setPageCount] = useState(3);
-  const [perPage, setPerPage] = useState(3);
-  const [hovered, setHovered] = useState<number | null>(null);
-  const [revealed, setRevealed] = useState(false);
+  const [open, setOpen] = useState(0); // -1 when all are closed, on small screens only
+  const [kingRef, animateKing] = useAnimate<HTMLDivElement>();
+  const reducedMotion = useReducedMotion();
+  const boardRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(boardRef, { amount: 0.3 });
+  const [hovered, setHovered] = useState(false); // holds the timer so people can finish reading
 
-  // The track is a native snap scroller, so swiping and keyboard scrolling work too
-  const measure = useCallback(() => {
-    const track = trackRef.current;
-    const card = track?.firstElementChild as HTMLElement | null;
-    if (!track || !card) return;
-
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    const visible = Math.max(1, Math.round((track.clientWidth + gap) / (card.offsetWidth + gap)));
-    const pages = Math.ceil(capabilities.length / visible);
-    const end = track.scrollWidth - track.clientWidth;
-    // The last page can be short, so reaching the end counts as being on it
-    const current =
-      track.scrollLeft >= end - 2 ? pages - 1 : Math.round(track.scrollLeft / (track.clientWidth + gap));
-
-    setPerPage(visible);
-    setPageCount(pages);
-    setPage(Math.min(current, pages - 1));
-  }, []);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-    const observer = new ResizeObserver(measure);
-    observer.observe(track);
-    return () => observer.disconnect();
-  }, [measure]);
-
-  const goTo = (target: number) => {
-    const track = trackRef.current;
-    if (!track) return;
-    const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-    track.scrollTo({ left: target * (track.clientWidth + gap), behavior: "smooth" });
+  const moveTo = (index: number) => {
+    if (!reducedMotion && kingRef.current) {
+      const from = Math.max(open, 0);
+      const step = index > from ? 1 : -1;
+      const distance = Math.abs(index - from);
+      animateKing(
+        "[data-king]",
+        { y: [0, -14 - distance * 3, 0], rotate: [0, step * 10, 0] },
+        { duration: 0.65, ease: "easeInOut" }
+      );
+    }
+    setOpen(index);
   };
 
-  const firstVisible = Math.min(page * perPage, capabilities.length - perPage);
-  const activeIndex = hovered ?? firstVisible;
+  const select = (index: number) => {
+    if (index !== open) moveTo(index);
+    // Stacked rows can close again; the desktop board always keeps one square open
+    else if (!window.matchMedia("(min-width: 1024px)").matches) setOpen(-1);
+  };
 
   return (
     <MotionConfig reducedMotion="user">
-      <section aria-label="HR capabilities" className="px-[5%] py-12 sm:py-16 lg:py-20">
-        <div className="mb-8 sm:mb-12 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-12">
+      <section aria-label="HR capabilities" className="px-[5%] pt-16 pb-12 sm:pb-16 lg:pt-[clamp(64px,8vw,130px)] lg:pb-20">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-15">
           <div>
-            <p className="inline-flex items-center gap-2 text-brand-orange font-geist-mono text-xs sm:text-sm font-semibold uppercase mb-3">
-              <span className="w-1.5 h-1.5 rounded-full bg-brand-orange shadow-[0_0_8px_rgba(248,114,12,0.55)]" />
-              Capabilities
-            </p>
+            <SectionEyebrow showDot className="mb-3">Capabilities</SectionEyebrow>
             <BlurText
               as="h2"
               delay={60}
               text="HR capabilities, end to end"
-              className="text-[#254F5F] font-sora text-[28px] sm:text-4xl lg:text-[46px] font-normal tracking-[-0.035em] leading-[1.12]"
+              className="text-[#002E40] font-sora text-[30px] sm:text-4xl lg:text-[clamp(38px,3.2vw,62px)] font-normal tracking-[-0.035em] leading-[1.12]"
             />
           </div>
-          <p className="max-w-xl font-sora text-sm sm:text-lg text-[#62737A] leading-[1.35] tracking-[-0.01em]">
+          <p className="max-w-[34em] font-sora text-base leading-normal text-[#556A74] lg:text-[clamp(16px,1.25vw,21px)]">
             We bring together strategic HR expertise and practical solutions to help organizations
             strengthen their people practices, improve performance and build future-ready workplaces.
           </p>
         </div>
 
-        {/* Revealed from the track, so cards still off to the side are ready before you reach them */}
-        <motion.ul
-          ref={trackRef}
-          initial="hidden"
-          animate={revealed ? "shown" : "hidden"}
-          onViewportEnter={() => setRevealed(true)}
-          viewport={{ once: true, amount: 0.2 }}
-          onScroll={measure}
-          className="flex snap-x snap-mandatory gap-4 sm:gap-6 overflow-x-auto overflow-y-hidden overscroll-x-contain py-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        {/* One rank of a chessboard: the king stands on the open square */}
+        <motion.div
+          ref={boardRef}
+          onPointerEnter={() => setHovered(true)}
+          onPointerLeave={() => setHovered(false)}
+          initial={{ opacity: 0, y: 36 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
+          className="@container relative mt-9 lg:mt-26"
         >
-          {capabilities.map(({ title, description, icon: Icon }, index) => (
-            <motion.li
-              key={title}
-              variants={cardVariants}
-              custom={index}
-              onPointerEnter={() => setHovered(index)}
-              onPointerLeave={() => setHovered(null)}
-              data-active={index === activeIndex}
-              className="group @container relative flex shrink-0 snap-start basis-full sm:basis-[calc((100%-24px)/2)] lg:basis-[calc((100%-48px)/3)]"
+          <div
+            ref={kingRef}
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-full z-10 hidden h-18 lg:block"
+          >
+            <motion.div
+              initial={false}
+              animate={{ x: `${(Math.max(open, 0) / UNITS) * 100}%` }}
+              transition={SLIDE}
+              className="absolute inset-0"
             >
-              <div className="relative flex w-full min-h-[400px] @md:min-h-[100cqw] flex-col justify-end overflow-hidden rounded-[28px] border border-transparent bg-white p-6 @md:p-9 transition-colors duration-300 group-data-[active=true]:border-brand-orange">
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -top-[0.22em] -right-[0.03em] font-geist-mono text-[40cqw] font-bold leading-none text-[#B1B8BC] transition-transform duration-500 ease-out group-data-[active=true]:translate-y-[0.04em]"
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <CornerFlutes />
-
-                <div className="relative pt-[28cqw]">
-                  <span className="mb-8 @md:mb-10 flex size-16 @md:size-[86px] items-center justify-center rounded-[20px] border border-[#F8780C]/20 bg-[#FEF4EC] text-[#F8780C] transition-transform duration-300 group-data-[active=true]:-rotate-6">
-                    <Icon className="size-6 @md:size-8" strokeWidth={1.8} />
-                  </span>
-                  <h3 className="mb-3 whitespace-pre-line font-sora text-xl @md:text-[27px] font-semibold leading-[1.15] tracking-[-0.025em] text-[#254F5F]">
-                    {title}
-                  </h3>
-                  <p className="font-sora text-sm @md:text-base leading-[1.4] tracking-[-0.02em] text-[#62737A]">
-                    {description}
-                  </p>
-                </div>
+              <div data-king className="absolute -bottom-[5px] left-[66px] h-full origin-bottom">
+                <Image src="/about/capabilities/king.webp" alt="" width={682} height={1024} sizes="48px" className="h-full w-auto max-w-none" />
               </div>
-            </motion.li>
-          ))}
-        </motion.ul>
-
-        {pageCount > 1 && (
-          <div className="mt-8 flex justify-center gap-2 sm:gap-3">
-            {Array.from({ length: pageCount }, (_, index) => (
-              <button
-                key={index}
-                type="button"
-                onClick={() => goTo(index)}
-                aria-label={`Show capabilities page ${index + 1}`}
-                aria-current={index === page}
-                className="cursor-pointer py-2"
-              >
-                <span
-                  className={`block h-1 rounded-full transition-colors duration-300 ${
-                    pageCount > 4 ? "w-6" : "w-16 sm:w-[90px]"
-                  } ${index === page ? "bg-brand-orange" : "bg-[#B1B8BC]"}`}
-                />
-              </button>
-            ))}
+            </motion.div>
           </div>
-        )}
+
+          <div className="flex flex-col overflow-hidden rounded-[28px] lg:h-[clamp(500px,36vw,680px)] lg:flex-row">
+            {capabilities.map(({ title, description, image, focus }, index) => {
+              const isOpen = index === open;
+              const number = String(index + 1).padStart(2, "0");
+
+              return (
+                <div
+                  key={title}
+                  data-open={isOpen}
+                  className="group relative overflow-hidden bg-white even:bg-[#E2E9EB] data-[open=true]:bg-white has-[button:focus-visible]:outline-2 has-[button:focus-visible]:-outline-offset-4 has-[button:focus-visible]:outline-brand-orange motion-safe:transition-[flex-grow,background-color] motion-safe:duration-600 ease-[cubic-bezier(.4,0,.2,1)] lg:min-w-0 lg:shrink lg:basis-0"
+                  style={{ flexGrow: isOpen ? OPEN_GROW : 1 }}
+                >
+                  {isOpen && inView && <FlutedDrift />}
+
+                  <h3 className="relative z-1 font-normal lg:absolute lg:inset-0 lg:transition-opacity lg:duration-300 lg:group-data-[open=true]:pointer-events-none lg:group-data-[open=true]:opacity-0">
+                    <button
+                      type="button"
+                      id={`capability-${number}`}
+                      aria-expanded={isOpen}
+                      aria-controls={`capability-panel-${number}`}
+                      onClick={() => select(index)}
+                      className="flex min-h-16 w-full cursor-pointer items-center gap-3.5 px-5 py-3.5 text-left font-sora text-[17px] tracking-[-0.02em] text-[#1F4858] outline-none lg:h-full lg:flex-col lg:justify-between lg:px-0 lg:py-[22px] lg:text-[clamp(15px,1.2vw,20px)]"
+                    >
+                      <span className="font-geist-mono text-sm font-semibold leading-none text-[#C04D00] group-data-[open=true]:text-[#002E40]">{number}</span>
+                      <span className="motion-safe:transition-transform motion-safe:duration-500 lg:rotate-180 lg:whitespace-nowrap lg:[writing-mode:vertical-rl] lg:group-hover:-translate-y-2">
+                        {title}
+                      </span>
+                      <ChevronDown
+                        aria-hidden="true"
+                        className="ml-auto size-5 flex-none text-[#C04D00] group-data-[open=true]:text-[#002E40] transition-transform duration-300 group-data-[open=true]:rotate-180 lg:hidden"
+                      />
+                    </button>
+                  </h3>
+
+                  {/* Fixed to its open width on desktop, so text does not reflow while the square widens */}
+                  <div
+                    id={`capability-panel-${number}`}
+                    role="region"
+                    aria-labelledby={`capability-${number}`}
+                    inert={!isOpen}
+                    className="relative grid grid-rows-[0fr] motion-safe:transition-[grid-template-rows,opacity] motion-safe:duration-500 group-data-[open=true]:grid-rows-[1fr] lg:absolute lg:inset-y-0 lg:left-0 lg:w-(--open-width) lg:grid-rows-[1fr] lg:opacity-0 lg:group-data-[open=true]:opacity-100 lg:group-data-[open=true]:delay-150"
+                    style={{ "--open-width": OPEN_WIDTH } as CSSProperties}
+                  >
+                    <div className="min-h-0 overflow-hidden">
+                      <div className="grid gap-4 px-5 pb-[22px] lg:h-full lg:grid-cols-[1fr_0.88fr] lg:gap-[clamp(20px,2.4vw,48px)] lg:py-[18px] lg:pr-[18px] lg:pl-[clamp(24px,2.6vw,48px)]">
+                        <div className="flex flex-col justify-end lg:pt-2.5 lg:pb-[clamp(8px,1.2vw,24px)]">
+                          <span
+                            aria-hidden="true"
+                            className="mb-auto hidden font-geist-mono text-[clamp(60px,6.4vw,124px)] font-semibold leading-none text-[#254F5F]/55 lg:block"
+                          >
+                            {number}
+                          </span>
+                          <p
+                            aria-hidden="true"
+                            className="mb-3.5 hidden font-sora text-[clamp(24px,2.3vw,44px)] leading-[1.14] tracking-[-0.03em] text-[#002E40] lg:block"
+                          >
+                            {title}
+                          </p>
+                          <p className="font-sora text-[15px] leading-[1.55] text-[#556A74] lg:text-[clamp(15px,1.08vw,20px)]">
+                            {description}
+                          </p>
+                        </div>
+                        <div className="relative -order-1 aspect-[1.5] overflow-hidden rounded-[18px] lg:order-none lg:aspect-auto">
+                          <Image
+                            src={`/about-us/hr/${image}.png`}
+                            alt=""
+                            fill
+                            sizes="(max-width: 1024px) 85vw, 52vw"
+                            className="object-cover motion-safe:transition-transform motion-safe:duration-1000 lg:scale-110 lg:group-data-[open=true]:scale-100"
+                            style={{ objectPosition: `${focus} 50%` }}
+                          />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </motion.div>
+
+        {/* Desktop only: on small screens an opening row would push the page around while reading.
+            The filling bar is also the timer, so hiding it (or reduced motion) stops the changes. */}
+        <div className="mt-6 hidden items-center justify-center gap-3 motion-safe:lg:flex">
+          {capabilities.map(({ title }, index) => (
+            <span key={title} aria-hidden="true" className="h-1 w-10 overflow-hidden rounded-full bg-[#CBD3D5]">
+              {index === open && (
+                <span
+                  onAnimationEnd={() => moveTo((open + 1) % capabilities.length)}
+                  className="block h-full origin-left rounded-full bg-brand-orange animate-[capability-timer_10s_linear_both]"
+                  style={{ animationPlayState: inView && !hovered ? "running" : "paused" }}
+                />
+              )}
+            </span>
+          ))}
+        </div>
       </section>
     </MotionConfig>
   );

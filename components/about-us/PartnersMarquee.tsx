@@ -27,6 +27,54 @@ const partners = [
   { name: "iValue", src: "/about/partners/ivalue.png", w: 510, h: 117 },
 ];
 
+const half = Math.ceil(partners.length / 2);
+const rows = [partners.slice(0, half), partners.slice(half)];
+
+// The loop slides by exactly half the track, so the second half must repeat the first.
+// Two sets per half keep even very wide screens filled.
+const COPIES = [0, 1, 2, 3];
+
+/** Gives wide and square logos a similar visual weight, at most 210 x 104 px */
+const logoWidth = (w: number, h: number) =>
+  Math.round(Math.min(Math.sqrt(17000 * (w / h)), 210, 104 * (w / h)));
+
+/** One endless line of logos */
+function LogoRow({ logos, reverse = false }: { logos: typeof partners; reverse?: boolean }) {
+  return (
+    <div
+      className="flex w-max items-center animate-marquee motion-reduce:[animation-play-state:paused]!"
+      style={{ animationDuration: "80s", animationDirection: reverse ? "reverse" : "normal" }}
+    >
+      {COPIES.map((copy) => (
+        <ul
+          key={copy}
+          aria-hidden={copy > 0 || undefined}
+          className="m-0 flex h-20 flex-none list-none items-center gap-10 p-0 pr-10 [--logo-scale:0.77] sm:h-26 sm:gap-16 sm:pr-16 sm:[--logo-scale:1]"
+        >
+          {logos.map(({ name, src, w, h }) => (
+            <li
+              key={name}
+              className="shrink-0"
+              style={{ width: `calc(${logoWidth(w, h)}px * var(--logo-scale))` }}
+            >
+              {/* Eager, as logos loading only on arrival would leave holes in the moving line */}
+              <Image
+                src={src}
+                alt={copy > 0 ? "" : name}
+                width={w}
+                height={h}
+                sizes="210px"
+                loading="eager"
+                className="h-auto w-full"
+              />
+            </li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  );
+}
+
 export default function PartnersMarquee({
   eyebrow = "TRUSTED BY INDUSTRY LEADERS",
   title = "Building Partnerships That\nDrive Impact",
@@ -50,34 +98,12 @@ export default function PartnersMarquee({
       </div>
 
       <div
-        className="mt-10 sm:mt-20 overflow-hidden w-full [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]"
+        className="mt-10 sm:mt-16 flex flex-col gap-8 sm:gap-12 overflow-hidden w-full [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)] [-webkit-mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]"
         role="group"
         aria-label="Our partners"
       >
-        <div className="flex items-center w-max animate-marquee">
-          {[false, true].map((isDuplicate) => (
-            <ul
-              key={String(isDuplicate)}
-              aria-hidden={isDuplicate || undefined}
-              className="flex items-center flex-none gap-12 sm:gap-20 pr-12 sm:pr-20 m-0 p-0 list-none"
-            >
-              {partners.map(({ name, src, w, h }) => (
-                <li
-                  key={name}
-                  className="flex h-16 sm:h-20 w-32 sm:w-40 items-center justify-center shrink-0"
-                >
-                  <Image
-                    src={src}
-                    alt={isDuplicate ? "" : name}
-                    width={w}
-                    height={h}
-                    className="max-h-full w-auto max-w-full object-contain"
-                  />
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
+        <LogoRow logos={rows[0]} />
+        <LogoRow logos={rows[1]} reverse />
       </div>
     </section>
   );
