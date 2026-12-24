@@ -24,7 +24,7 @@ const Footer: React.FC = () => {
 
   return (
     <footer
-      className={`relative w-full max-w-full overflow-hidden text-slate-100 mt-auto transition-colors duration-200 ${isHome ? "bg-white" : "bg-[#F7F6F3]"
+      className={`font-sora relative w-full max-w-full overflow-hidden text-slate-100 mt-auto transition-colors duration-200 ${isHome ? "bg-white" : "bg-[#F7F6F3]"
         }`}
     >
       {/* 1. "Make Your Next Move" CTA Section */}
@@ -100,9 +100,9 @@ const Footer: React.FC = () => {
               "0 30px 60px -15px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.4)",
           }}
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-start">
-            {/* Left Brand & Contact Column */}
-            <div className="lg:col-span-4 flex flex-col justify-start space-y-5">
+          <div className="grid grid-cols-2 items-start gap-x-6 gap-y-9 sm:grid-cols-6 sm:gap-x-8 xl:grid-cols-[1.5fr_1.4fr_0.7fr_0.7fr_0.7fr] xl:gap-x-10">
+            {/* Brand */}
+            <div className="col-span-2 flex flex-col justify-start space-y-6 sm:col-span-3 xl:col-span-1">
               <div className="space-y-3.5">
                 {/* Claripa Logo with White Letters & Vivid Orange Crown */}
                 <Link
@@ -130,43 +130,6 @@ const Footer: React.FC = () => {
                 />
               </div>
 
-              {/* Contact Info Meta */}
-              <div className="space-y-2.5 text-[11px] sm:text-base font-geist-mono text-white">
-                <div className="flex flex-col items-start gap-2">
-                  <span className="text-slate-100 font-semibold tracking-wider uppercase text-[10px] sm:text-[11px]">
-                    Headquarters
-                  </span>
-                  <span className="flex flex-col text-white text-sm">
-                    <span>HRT Consulting Private Limited</span>
-                    <span className="text-white">WeWork Lightbridge, 6th Floor</span>
-                    <span className="text-white">Hiranandani Business Park, Powai</span>
-                    <span className="text-white">Mumbai, Maharashtra 400072</span>
-                  </span>
-                </div>
-                <div className="flex flex-col items-start gap-1">
-                  <span className="text-slate-100 font-semibold tracking-wider uppercase text-[10px] sm:text-[11px]">
-                    EMAIL
-                  </span>
-                  <a
-                    href="mailto:info@claripa.com"
-                    className="text-white hover:text-white transition-colors text-sm"
-                  >
-                    info@claripa.com
-                  </a>
-                </div>
-                <div className="flex items-center gap-2">
-                  {/* <span className="text-slate-600 font-semibold tracking-wider uppercase text-[10px] sm:text-[11px]">
-                    PHONE
-                  </span> */}
-                  {/* <a
-                    href="tel:+919811208080"
-                    className="text-white hover:text-white transition-colors"
-                  >
-                    +91 9811208080
-                  </a> */}
-                </div>
-              </div>
-
               {/* Get In Touch Pill Button */}
               <div className="pt-1">
                 <Link
@@ -179,292 +142,288 @@ const Footer: React.FC = () => {
               </div>
             </div>
 
-            {/* Right Navigation Columns */}
-            <div className="lg:col-span-8 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-4 gap-6 sm:gap-8">
-              {/* SOLUTIONS */}
-              {/* <div>
-                <h3 className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-[#B2C6D0] font-geist-mono mb-3.5">
-                  SOLUTIONS
-                </h3>
-                <ul className="space-y-2 text-xs sm:text-sm font-geist">
-                  <li>
-                    <Link
-                      href="/platform"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Retain Key Talent
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/platform"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Onboard & Ramp Up
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/platform"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Continuous Performance
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/platform"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Empower Managers
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/platform"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Grow & Plan Succession
-                    </Link>
-                  </li>
-                  <li className="pt-0.5">
-                    <Link
-                      href="/platform"
-                      className="inline-flex items-center gap-1 text-[#F29350] hover:text-[#FFA76D] font-medium transition-colors"
-                    >
-                      <span>All Solutions</span>
-                      <span aria-hidden="true">→</span>
-                    </Link>
-                  </li>
-                </ul>
-              </div> */}
-
-              {/* PLATFORM */}
-              {/* <div>
-                <h3 className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-[#B2C6D0] font-geist-mono mb-3.5">
-                  PLATFORM
-                </h3>
-                <ul className="space-y-2 text-xs sm:text-sm font-geist">
-                  <li>
-                    <Link
-                      href="/platform"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Performance Management
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/platform"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Performance Intelligence
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/platform"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Manager Intelligence
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/platform"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Talent & Development
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/platform"
-                      className="text-[#F29350] hover:text-[#FFA76D] font-medium transition-colors"
-                    >
-                      Ask Claripa
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/platform"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Integrations
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/platform"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Security & Trust
-                    </Link>
-                  </li>
-                </ul>
-              </div> */}
-
-                {/* EXPLORE */}
+            {/* CONTACT */}
+            <div className="col-span-2 space-y-6 text-xs sm:col-span-3 sm:text-sm xl:col-span-1">
               <div>
-                <h3 className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-[#fff] font-geist-mono mb-3.5">
-                  Explore
+                <h3 className="mb-3.5 text-[11px] font-semibold uppercase tracking-wider text-white sm:text-sm">
+                  Headquarters
                 </h3>
-                <ul className="space-y-2 text-xs sm:text-sm">
-                  <li>
-                    <Link
-                      href="/about-us"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      About Us
-                    </Link>
-                  </li>
-                  {/* <li>
-                    <Link
-                      href="/platform"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Platform
-                    </Link>
-                  </li> */}
-                  <li>
-                    <Link
-                      href="/careers"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Careers
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/contact-us"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Contact Us
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/contact-us"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Book a Demo
-                    </Link>
-                  </li>
-                </ul>
+                <address className="flex flex-col gap-1 not-italic text-white/90">
+                  <span>HRT Consulting Private Limited</span>
+                  <span>WeWork Lightbridge, 6th Floor</span>
+                  <span>Hiranandani Business Park, Powai</span>
+                  <span>Mumbai, Maharashtra 400072</span>
+                </address>
               </div>
-
-              {/* INSIGHTS */}
               <div>
-                <h3 className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-[#fff] font-geist-mono mb-3.5">
-                  INSIGHTS
+                <h3 className="mb-2.5 text-[11px] font-semibold uppercase tracking-wider text-white sm:text-sm">
+                  Email
                 </h3>
-                <ul className="space-y-2 text-xs sm:text-sm">
-                  <li>
-                    <Link
-                      href="/insight"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Blog
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/insight"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Case Studies
-                    </Link>
-                  </li>
-                  {/* <li>
-                    <Link
-                      href="/insight"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Reports & Guides
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/insight"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Webinars
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/insight"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      News
-                    </Link>
-                  </li> */}
-                </ul>
+                <a href="mailto:info@claripa.com" className="text-white/90 transition-colors hover:text-white">
+                  info@claripa.com
+                </a>
               </div>
+            </div>
 
-            
+            {/* SOLUTIONS */}
+            {/* <div>
+              <h3 className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-[#B2C6D0] mb-3.5">
+                SOLUTIONS
+              </h3>
+              <ul className="space-y-2 text-xs sm:text-sm">
+                <li>
+                  <Link
+                    href="/platform"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Retain Key Talent
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/platform"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Onboard & Ramp Up
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/platform"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Continuous Performance
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/platform"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Empower Managers
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/platform"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Grow & Plan Succession
+                  </Link>
+                </li>
+                <li className="pt-0.5">
+                  <Link
+                    href="/platform"
+                    className="inline-flex items-center gap-1 text-[#F29350] hover:text-[#FFA76D] font-medium transition-colors"
+                  >
+                    <span>All Solutions</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </li>
+              </ul>
+            </div> */}
 
-              {/* POLICIES */}
-              <div>
-                <h3 className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-white font-geist-mono mb-3.5">
-                  Policies
-                </h3>
-                <ul className="space-y-2 text-xs sm:text-sm">
-                  <li>
-                    <Link
-                      href="/terms-of-use"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Terms of Use
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/privacy-policy"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Privacy Policy
-                    </Link>
-                  </li>
-                  <li>
-                    <Link
-                      href="/cookie-policy"
-                      className="text-white/90 hover:text-white transition-colors"
-                    >
-                      Cookie Policy
-                    </Link>
-                  </li>
-                </ul>
-              </div>
+            {/* PLATFORM */}
+            {/* <div>
+              <h3 className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-[#B2C6D0] mb-3.5">
+                PLATFORM
+              </h3>
+              <ul className="space-y-2 text-xs sm:text-sm">
+                <li>
+                  <Link
+                    href="/platform"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Performance Management
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/platform"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Performance Intelligence
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/platform"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Manager Intelligence
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/platform"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Talent & Development
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/platform"
+                    className="text-[#F29350] hover:text-[#FFA76D] font-medium transition-colors"
+                  >
+                    Ask Claripa
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/platform"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Integrations
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/platform"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Security & Trust
+                  </Link>
+                </li>
+              </ul>
+            </div> */}
 
-              {/* ISO + DPDP badges: stacked vertically in the 4th equal column on lg */}
-              <div className="col-span-2 sm:col-span-4 lg:col-span-1 flex flex-row lg:flex-col items-start justify-center lg:justify-start gap-8 lg:gap-4 pt-2 lg:pt-0">
-                <div className="flex items-start justify-start">
-                  <Image
-                    src="/iso-footer.png"
-                    alt="ISO 27001 certified"
-                    width={1160}
-                    height={1160}
-                    sizes="(max-width: 639px) 84px, (max-width: 1023px) 100px, 120px"
-                    className="w-[84px] h-[84px] sm:w-[100px] sm:h-[100px] lg:w-[120px] lg:h-[120px] lg:relative lg:-left-[7px] object-contain shrink-0"
-                  />
-                </div>
-                <div className="flex items-start justify-start">
-                  <Image
-                    src="/dpdp.png"
-                    alt="Digital Personal Data Protection compliant"
-                    width={2048}
-                    height={2048}
-                    sizes="(max-width: 639px) 84px, (max-width: 1023px) 100px, 120px"
-                    className="w-[84px] h-[84px] sm:w-[100px] sm:h-[100px] lg:w-[120px] lg:h-[120px] lg:relative lg:-left-[8px] lg:top-[2.5px] object-contain shrink-0"
-                  />
-                </div>
-              </div>
+            {/* EXPLORE */}
+            <div className="row-span-2 sm:col-span-2 sm:row-span-1 xl:col-span-1">
+              <h3 className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-[#fff] mb-3.5">
+                Explore
+              </h3>
+              <ul className="space-y-2 text-xs sm:text-sm">
+                <li>
+                  <Link
+                    href="/about-us"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    About Us
+                  </Link>
+                </li>
+                {/* <li>
+                  <Link
+                    href="/platform"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Platform
+                  </Link>
+                </li> */}
+                <li>
+                  <Link
+                    href="/careers"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Careers
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/contact-us"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Contact Us
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/contact-us"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Book a Demo
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* INSIGHTS */}
+            <div className="sm:col-span-2 xl:col-span-1">
+              <h3 className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-[#fff] mb-3.5">
+                INSIGHTS
+              </h3>
+              <ul className="space-y-2 text-xs sm:text-sm">
+                <li>
+                  <Link
+                    href="/insight"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Blogs
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/insight"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Case Studies
+                  </Link>
+                </li>
+                {/* <li>
+                  <Link
+                    href="/insight"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Reports & Guides
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/insight"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Webinars
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/insight"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    News
+                  </Link>
+                </li> */}
+              </ul>
+            </div>
+
+          
+
+            {/* POLICIES */}
+            <div className="sm:col-span-2 xl:col-span-1">
+              <h3 className="text-[11px] sm:text-sm font-semibold uppercase tracking-wider text-white mb-3.5">
+                Policies
+              </h3>
+              <ul className="space-y-2 text-xs sm:text-sm">
+                <li>
+                  <Link
+                    href="/terms-of-use"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Terms of Use
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/privacy-policy"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Privacy Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href="/cookie-policy"
+                    className="text-white/90 hover:text-white transition-colors"
+                  >
+                    Cookie Policy
+                  </Link>
+                </li>
+              </ul>
             </div>
           </div>
 
           {/* Bottom Bar inside the Card (No horizontal divider line, flowing with breathing room) */}
-          <div className="mt-12 lg:mt-16 flex flex-col lg:flex-row items-center justify-between gap-4 text-[10px] sm:text-sm font-geist-mono text-white/85">
+          <div className="mt-12 lg:mt-16 flex flex-col xl:flex-row items-center justify-between gap-4 text-[10px] sm:text-sm text-white/85">
             <p>© 2026 Claripa by HRT. All rights reserved.</p>
 
             <div className="flex items-center gap-4 md:gap-6">

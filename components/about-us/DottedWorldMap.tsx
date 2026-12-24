@@ -12,8 +12,8 @@ export interface OfficesAndTeamsProps {
 }
 
 export default function DottedWorldMap({
-  eyebrow = "OFFICES AND TEAMS",
-  title = "Let’s Transform\nPerformance Together",
+  eyebrow = "Where to find us",
+  title = "Come & meet us !",
   locationLabel = "MAP",
   address = "6th Floor, WeWork Lightbridge, Saki Vihar Rd, Tunga Village, Chandivali, Powai, Mumbai,\nMaharashtra 400072",
   mapHref = "https://maps.google.com/?q=WeWork+Lightbridge,+Saki+Vihar+Rd,+Tunga+Village,+Chandivali,+Powai,+Mumbai,+Maharashtra+400072",
