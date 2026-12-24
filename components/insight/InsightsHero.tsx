@@ -17,7 +17,7 @@ export interface InsightsHeroProps {
 export default function InsightsHero({
   eyebrow = "INSIGHTS",
   title = "Insights for better\npeople decisions.",
-  description = "Research, guides and real stories for HR and people leaders.",
+  description = "Case studies, guides and short reads from our work with HR and business leaders.",
   showFeatured = true,
   featuredArticles = defaultFeaturedArticles,
 }: InsightsHeroProps) {

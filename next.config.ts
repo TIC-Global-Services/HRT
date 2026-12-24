@@ -23,7 +23,12 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/solutions",
-        destination: "/solution-hub",
+        destination: "/platform",
+        permanent: true,
+      },
+      {
+        source: "/solution-hub",
+        destination: "/platform",
         permanent: true,
       },
       {

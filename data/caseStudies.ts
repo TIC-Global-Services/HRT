@@ -5,7 +5,7 @@ export const allCaseStudies: BlogPost[] = [
     id: "case-study-1",
     slug: "software-services-firm-attrition-transformation",
     blogNumber: 1,
-    title: "How a 350-Person Software Services Firm Transformed Its Attrition Story",
+    title: "How a 350-person software firm reduce attrition in 12 months",
     subtitle:
       "For this mid-sized software services firm, losing engineers with 3-5 years of tenure had become the organization's most persistent and most costly  people problem.",
     category: "CASE STUDY",
@@ -283,7 +283,7 @@ export const allCaseStudies: BlogPost[] = [
     slug: "automotive-gcc-india-performance-visibility",
     blogNumber: 3,
     title:
-      "How an Automotive GCC in India Strengthened Performance Visibility Across Engineering Programs",
+      "How an automotive GCC got clear sight of performance across engineering programs",
     subtitle:
       "An Indian Automotive GCC supported multiple global engineering programs across software, electronics and digital engineering teams.",
     category: "CASE STUDY",

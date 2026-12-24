@@ -4,7 +4,7 @@ import TheSolutionSteps from "./TheSolutionSteps";
 import SolutionLayers from "./SolutionLayers";
 import SolutionDetailFAQ from "./SolutionDetailFAQ";
 import { defaultSolution, type SolutionDetailData } from "@/data/solutions";
-import Insights from "../solution/Insights";
+import Insights from "../platform/Insights";
 
 export interface SolutionDetailContentProps {
   solution?: SolutionDetailData;

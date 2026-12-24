@@ -22,8 +22,8 @@ interface NavItem {
 
 const navItems: NavItem[] = [
   {
-    label: "Solutions",
-    href: "/solution-hub",
+    label: "Platform",
+    href: "/platform",
     // children: [
     //   {
     //     title: "align goals and improve performance",

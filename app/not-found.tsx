@@ -64,13 +64,6 @@ export default function NotFound() {
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4 text-xs font-medium text-slate-600">
             <Link
-              href="/solution-hub"
-              className="hover:text-slate-950 underline underline-offset-4"
-            >
-              Solution Hub
-            </Link>
-            <span className="text-slate-300">•</span>
-            <Link
               href="/insight"
               className="hover:text-slate-950 underline underline-offset-4"
             >

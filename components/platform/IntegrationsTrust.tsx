@@ -93,7 +93,7 @@ export default function IntegrationsTrust() {
               <BlurText
                 as="p"
                 delay={20}
-                text="Claripa brings people, performance, and task management together to help organisations connect workforce information and make more informed decisions."
+                text="Claripa connects with the HR systems you already use, so people data stays in one place."
                 className="font-sora text-sm sm:text-base text-[#62737A] leading-[1.2] tracking-tight text-center md:text-left"
               />
             </div>

@@ -15,7 +15,6 @@ export { MakeYourNextMove };
 const Footer: React.FC = () => {
   const pathname = usePathname();
   const isHome = pathname === "/";
-  const isPlatform = pathname === "/platform";
   const matchedSolution =
     pathname === "/solution-details"
       ? defaultSolution
@@ -30,15 +29,7 @@ const Footer: React.FC = () => {
     >
       {/* 1. "Make Your Next Move" CTA Section */}
       <div className="relative z-30">
-        {isPlatform ? (
-          <MakeYourNextMove
-            eyebrow="SEE CLARIPA IN ACTION"
-            title="Bring Greater Clarity to Performance Management."
-            subtitle="Discover how Claripa connects goals, tasks, performance reviews, and workforce insights to support better-aligned teams and more meaningful performance conversations."
-            buttonText="BOOK A DEMO"
-            buttonHref="/contact-us"
-          />
-        ) : matchedSolution ? (
+        {matchedSolution ? (
           <MakeYourNextMove
             eyebrow={matchedSolution.finalCta.eyebrow}
             title={matchedSolution.finalCta.title}
@@ -198,7 +189,7 @@ const Footer: React.FC = () => {
                 <ul className="space-y-2 text-xs sm:text-sm font-geist">
                   <li>
                     <Link
-                      href="/solution-hub"
+                      href="/platform"
                       className="text-white/90 hover:text-white transition-colors"
                     >
                       Retain Key Talent
@@ -206,7 +197,7 @@ const Footer: React.FC = () => {
                   </li>
                   <li>
                     <Link
-                      href="/solution-hub"
+                      href="/platform"
                       className="text-white/90 hover:text-white transition-colors"
                     >
                       Onboard & Ramp Up
@@ -214,7 +205,7 @@ const Footer: React.FC = () => {
                   </li>
                   <li>
                     <Link
-                      href="/solution-hub"
+                      href="/platform"
                       className="text-white/90 hover:text-white transition-colors"
                     >
                       Continuous Performance
@@ -222,7 +213,7 @@ const Footer: React.FC = () => {
                   </li>
                   <li>
                     <Link
-                      href="/solution-hub"
+                      href="/platform"
                       className="text-white/90 hover:text-white transition-colors"
                     >
                       Empower Managers
@@ -230,7 +221,7 @@ const Footer: React.FC = () => {
                   </li>
                   <li>
                     <Link
-                      href="/solution-hub"
+                      href="/platform"
                       className="text-white/90 hover:text-white transition-colors"
                     >
                       Grow & Plan Succession
@@ -238,7 +229,7 @@ const Footer: React.FC = () => {
                   </li>
                   <li className="pt-0.5">
                     <Link
-                      href="/solution-hub"
+                      href="/platform"
                       className="inline-flex items-center gap-1 text-[#F29350] hover:text-[#FFA76D] font-medium transition-colors"
                     >
                       <span>All Solutions</span>

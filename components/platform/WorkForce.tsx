@@ -7,7 +7,7 @@ import BlurText from "@/components/ui/BlurText";
 import {
   SignalVisualStage,
   type SignalVisualKind,
-} from "@/components/solution/workforce-signals";
+} from "@/components/platform/workforce-signals";
 
 export interface FeatureCardItem {
   id: SignalVisualKind;
@@ -32,8 +32,8 @@ export const workforceContent: {
   description:
     "Claripa connects performance, engagement, capability, and behaviour signals to help organisations identify meaningful patterns, make informed people decisions, and take timely action.",
   ctaButton: {
-    label: "EXPLORE OUR SOLUTIONS",
-    href: "/solution-hub",
+    label: "EXPLORE OUR PLATFORM",
+    href: "/platform",
   },
   cards: [
     {
@@ -41,28 +41,28 @@ export const workforceContent: {
       title: "Performance surprises at review time",
       description:
         "Gain year-round visibility into employee performance through continuous tracking, feedback and actionable insights.",
-      href: "/solution-hub#signals",
+      href: "/platform#signals",
     },
     {
       id: "goals",
       title: "Goals that lose direction",
       description:
         "Align organisational objectives with team and individual goals through structured OKR cascading and progress tracking.",
-      href: "/solution-hub#decisions",
+      href: "/platform#decisions",
     },
     {
       id: "potential",
       title: "Potential that goes unnoticed",
       description:
         "Identify employee strengths, competency gaps and development opportunities to support informed talent decisions.",
-      href: "/solution-hub#context",
+      href: "/platform#context",
     },
     {
       id: "late",
       title: "Problems spotted too late",
       description:
         "Identify performance gaps early through regular check-ins, progress monitoring and timely management interventions.",
-      href: "/solution-hub#action",
+      href: "/platform#action",
       highlighted: true,
     },
   ],

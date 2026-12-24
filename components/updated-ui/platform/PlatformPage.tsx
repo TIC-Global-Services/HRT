@@ -1,2 +1,2 @@
-export { default } from "@/components/platform";
-export * from "@/components/platform";
+export { default } from "@/components/platform-legacy";
+export * from "@/components/platform-legacy";

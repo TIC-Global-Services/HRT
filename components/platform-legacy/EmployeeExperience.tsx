@@ -99,7 +99,7 @@ export const defaultCards: EmployeeExperienceCardItem[] = [
     description:
       "Claripa helps employees understand their goals, track their responsibilities, and participate in meaningful performance conversations. By connecting individual contributions with organizational objectives, the platform supports greater clarity, accountability, and continuous development.",
     benefits: defaultBenefits,
-    ctaHref: "/solution-hub",
+    ctaHref: "/platform",
     ctaText: "Explore Claripa",
     className:
       "flex flex-col justify-center rounded-[24px] bg-[#FFF4EC] p-7 sm:p-10 lg:p-9 xl:p-10",
@@ -146,7 +146,7 @@ export default function EmployeeExperience({
           description ??
           "Claripa helps employees understand their goals, track their responsibilities, and participate in meaningful performance conversations. By connecting individual contributions with organizational objectives, the platform supports greater clarity, accountability, and continuous development.",
         benefits: benefits ?? defaultBenefits,
-        ctaHref: ctaHref ?? "/solution-hub",
+        ctaHref: ctaHref ?? "/platform",
         ctaText: ctaText ?? "Explore Claripa",
         className:
           "flex flex-col justify-center rounded-[24px] bg-[#FFF4EC] p-7 sm:p-10 lg:p-9 xl:p-10",
