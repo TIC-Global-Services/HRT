@@ -1,197 +1,210 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
 import Image from "next/image";
-import { FolderLock } from "lucide-react";
+import type { ReactNode } from "react";
 import BlurText from "@/components/ui/BlurText";
+import { cn } from "@/lib/utils";
 
-// Orbit nodes with exact 72-degree equal spacing (360° / 5 = 72°) around the circle
-const orbitNodes = [
-  { label: "HRIS", angle: -90 },
-  { label: "LMS", angle: -18 },
-  { label: "SURVEYS", angle: 54 },
-  { label: "PAYROLL", angle: 126 },
-  { label: "ATS", angle: 198 },
+const securityControls = [
+  "Standard Encryption",
+  "RBAC",
+  "Audit Logs",
+  "Permission & Hierarchy Control",
+];
+
+function SystemPill({ children }: { children: ReactNode }) {
+  return (
+    <span className="rounded-full border border-[#FBE3D4] bg-[#FFF4ED] px-5 py-3 text-center font-geist-mono text-[13px] font-medium text-[#002E40] sm:text-sm">
+      {children}
+    </span>
+  );
+}
+
+// Dashed line with a glowing pulse that travels toward the Claripa mark.
+function GlowLine({ upward = false }: { upward?: boolean }) {
+  return (
+    <div aria-hidden="true" className="relative h-16 w-4 overflow-hidden sm:h-[72px]">
+      <span className="absolute inset-y-0 left-1/2 w-0.5 -translate-x-1/2 bg-[repeating-linear-gradient(to_bottom,#94A6AE_0_6px,transparent_6px_11px)]" />
+      <span
+        className={cn(
+          "absolute left-1/2 top-0 h-8 w-0.5 -translate-x-1/2 rounded-full from-transparent via-[#F8720C] to-[#FFB066] shadow-[0_0_10px_3px_rgba(248,114,12,0.55)] motion-reduce:hidden",
+          upward
+            ? "animate-[signal-up_1.8s_ease-in-out_infinite] bg-gradient-to-t"
+            : "animate-[signal-down_1.8s_ease-in-out_infinite] bg-gradient-to-b"
+        )}
+      />
+    </div>
+  );
+}
+
+function IntegrationsVisual() {
+  return (
+    <div className="flex flex-col items-center">
+      <SystemPill>HR Information Systems</SystemPill>
+      <GlowLine />
+      <div className="relative flex h-24 w-24 items-center justify-center">
+        <span
+          aria-hidden="true"
+          className="absolute inset-2 rounded-full bg-[#F8720C]/25 blur-xl animate-[signal-glow_1.8s_ease-in-out_infinite] motion-reduce:animate-none"
+        />
+        <Image
+          src="/claripa-queen-transparent.png"
+          alt="Claripa"
+          width={50}
+          height={95}
+          className="relative h-[76px] w-auto object-contain"
+        />
+      </div>
+      <GlowLine upward />
+      <SystemPill>Task Management Systems</SystemPill>
+    </div>
+  );
+}
+
+function ComplianceVisual() {
+  return (
+    <div className="flex w-full items-center justify-center gap-4 sm:gap-6">
+      {/* The ISO lettering is cut out of the artwork (made for the dark footer),
+          so a dark disc behind the centre keeps it readable here. */}
+      <div className="relative w-[46%] max-w-[180px]">
+        <span aria-hidden="true" className="absolute inset-[22%] rounded-full bg-[#0B1F27]" />
+        <Image
+          src="/iso-footer.png"
+          alt="ISO 27001 complied"
+          width={400}
+          height={400}
+          sizes="180px"
+          className="relative h-auto w-full"
+        />
+      </div>
+      <Image
+        src="/dpdp.png"
+        alt="Digital Personal Data Protection complied"
+        width={400}
+        height={400}
+        sizes="180px"
+        className="h-auto w-[46%] max-w-[180px] object-contain"
+      />
+    </div>
+  );
+}
+
+function SecurityVisual() {
+  return (
+    <div className="flex flex-col items-center gap-7">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 160 200"
+        fill="none"
+        stroke="#254F5F"
+        strokeWidth="1.75"
+        strokeLinejoin="round"
+        className="h-44 w-auto sm:h-48"
+      >
+        <path
+          d="M80 4C98 18 122 30 152 33c5 1 8 4 8 9v70c0 40-34 68-80 84C34 180 0 152 0 112V42c0-5 3-8 8-9C38 30 62 18 80 4Z"
+          transform="translate(4 2) scale(0.95)"
+          fill="#FFFFFF"
+        />
+        <path d="M58 92V76a22 22 0 0 1 44 0v16" strokeWidth="9" />
+        <path d="M58 92V76a22 22 0 0 1 44 0v16" stroke="#F1F4F5" strokeWidth="6" />
+        <rect x="46" y="90" width="68" height="52" rx="6" fill="#FFF4ED" />
+        <circle cx="80" cy="112" r="6" fill="#F8720C" stroke="none" />
+        <path d="M80 114v12" stroke="#F8720C" strokeWidth="4" strokeLinecap="round" />
+      </svg>
+
+      <ul className="flex flex-wrap justify-center gap-2">
+        {securityControls.map((control) => (
+          <li
+            key={control}
+            className="rounded-lg border border-[#EAE6DF] bg-white px-3 py-1.5 font-geist-mono text-[11px] font-medium text-[#254F5F] sm:text-xs"
+          >
+            {control}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+const pillars = [
+  {
+    title: "Connects with your systems",
+    description:
+      "Claripa works with your HR information systems and task management systems, so people and work data stay together.",
+    visual: <IntegrationsVisual />,
+  },
+  {
+    title: "ISO 27001 and DPDP complied",
+    description:
+      "Information security management and digital personal data protection standards, applied to your workforce data.",
+    visual: <ComplianceVisual />,
+  },
+  {
+    title: "Access controlled at every level",
+    description:
+      "Standard encryption, company email and password login, role-based access, audit logs and hierarchy-based permissions.",
+    visual: <SecurityVisual />,
+  },
 ];
 
 export default function IntegrationsTrust() {
-  const [radius, setRadius] = useState<number>(94);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (containerRef.current) {
-        const width = containerRef.current.offsetWidth;
-        const calculatedRadius = Math.min(98, Math.max(82, Math.round(width * 0.225)));
-        setRadius(calculatedRadius);
-      }
-    };
-    handleResize();
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
-
   return (
     <section
       id="integrations"
       aria-label="Integrations and Security"
-      className="relative w-full  py-8 sm:py-10 lg:py-12 overflow-hidden"
+      className="relative w-full overflow-hidden px-[5%] py-16 sm:py-20 lg:py-24"
     >
-      {/* Self-contained CSS for smooth continuous orbital rotation */}
       <style>{`
-        @keyframes orbit-cw {
-          from {
-            transform: rotate(0deg);
-          }
-          to {
-            transform: rotate(360deg);
-          }
+        @keyframes signal-down {
+          0% { translate: 0 -100%; }
+          100% { translate: 0 260%; }
         }
-        @keyframes orbit-ccw {
-          from {
-            transform: rotate(0deg);
-          }
-          to {
-            transform: rotate(-360deg);
-          }
+        @keyframes signal-up {
+          0% { translate: 0 260%; }
+          100% { translate: 0 -100%; }
         }
-        .animate-orbit-cw {
-          animation: orbit-cw 34s linear infinite;
-        }
-        .animate-orbit-ccw {
-          animation: orbit-ccw 34s linear infinite;
-        }
-        .orbit-container:hover .animate-orbit-cw,
-        .orbit-container:hover .animate-orbit-ccw {
-          animation-play-state: paused;
+        @keyframes signal-glow {
+          0%, 100% { opacity: 0.35; scale: 0.85; }
+          55% { opacity: 1; scale: 1.15; }
         }
       `}</style>
 
-      <div className="px-4 sm:px-6 lg:px-8 max-w-[1240px] mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 items-stretch">
-          {/* =========================================================================
-              CARD 1 (LEFT): INTEGRATIONS (Light Card with Smooth Rotating Orbit)
-              ========================================================================= */}
-          <div className="rounded-[28px] sm:rounded-[34px] bg-[#FAF8F4] border border-[#EAE6DF] p-5 sm:p-8 lg:p-9 flex flex-col  md:justify-between shadow-xs">
-            {/* Header Content */}
-            <div className="md:max-w-md w-full">
-              <div className="text-[11px] sm:text-xs font-geist-mono font-medium tracking-tight text-[#F8780C] uppercase mb-2.5 text-center md:text-left">
-                INTEGRATIONS
-              </div>
-              <BlurText
-                as="h3"
-                delay={20}
-                text={"Connect Claripa with Your\nExisting Systems"}
-                className="font-sora text-[28px] sm:text-2xl lg:text-[24px] hidden lg:block font-normal md:font-bold tracking-tight text-[#002E40] leading-[1.25] mb-2.5 whitespace-pre-line text-center md:text-left"
-              />
-              <BlurText
-                as="h3"
-                delay={20}
-                text={"Connect Claripa with Your Existing Systems"}
-                className="font-sora text-[28px] sm:text-2xl lg:text-[24px]  lg:hidden font-normal md:font-bold tracking-tight text-[#002E40] leading-[1.25] mb-2.5 whitespace-pre-line text-center md:text-left"
-              />
-              <BlurText
-                as="p"
-                delay={20}
-                text="Claripa connects with the HR systems you already use, so people data stays in one place."
-                className="font-sora text-sm sm:text-base text-[#62737A] leading-[1.2] tracking-tight text-center md:text-left"
-              />
+      <div className="w-full">
+        <div className="mb-10 grid gap-4 sm:mb-14 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <div className="mb-3 font-geist-mono text-xs font-medium uppercase tracking-tight text-brand-orange sm:text-sm">
+              Integrations, Security & Trust
             </div>
-
-            {/* Rotating Orbit Graphic matching the exact design */}
-            <div
-              ref={containerRef}
-              className="orbit-container relative w-full h-[215px] sm:h-[245px] lg:h-[255px] mt-3 sm:mt-5 flex items-center justify-center select-none overflow-hidden"
-            >
-              {/* Outer Dashed Orbit Circle (Rotates smoothly) */}
-              <div
-                className="relative rounded-full border-[1.5px] border-dashed border-[#C5D0D5] flex items-center justify-center animate-orbit-cw"
-                style={{
-                  width: radius * 2,
-                  height: radius * 2,
-                }}
-              >
-                {/* 5 Orbiting Pills centered exactly on the dashed orbit line */}
-                {orbitNodes.map((node) => {
-                  const rad = (node.angle * Math.PI) / 180;
-                  const x = radius * Math.cos(rad);
-                  const y = radius * Math.sin(rad);
-
-                  return (
-                    <div
-                      key={node.label}
-                      className="absolute left-1/2 top-1/2"
-                      style={{
-                        transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`,
-                      }}
-                    >
-                      {/* Counter-rotating container keeps text permanently upright and legible */}
-                      <div className="animate-orbit-ccw">
-                        <span className="inline-flex items-center justify-center px-2.5 py-1 sm:px-3 sm:py-1 rounded-full bg-[#FFF4ED] text-[#2D3E47] text-[10px] sm:text-[11px] font-geist-mono font-medium tracking-wide shadow-2xs border border-[#FBE3D4]/80 whitespace-nowrap">
-                          {node.label}
-                        </span>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-
-              {/* Center Core: Dark Navy Claripa Queen Badge */}
-              <div className="absolute z-10 w-13 h-13 sm:w-16 sm:h-16 rounded-[18px] sm:rounded-[22px] bg-[#0A2633] flex items-center justify-center shadow-[0_10px_22px_rgba(10,38,51,0.22)] transition-transform duration-300 hover:scale-105">
-                <Image
-                  src="/claripa-queen-transparent.png"
-                  alt="Claripa Queen"
-                  width={32}
-                  height={64}
-                  className="w-auto h-7 sm:h-10 object-contain"
-                  priority
-                />
-              </div>
-            </div>
+            <BlurText
+              as="h2"
+              delay={20}
+              text="Connected, compliant and secure by design"
+              className="max-w-xl font-sora text-[28px] font-normal leading-[1.15] tracking-[-0.035em] text-[#254F5F] sm:text-4xl lg:text-[42px]"
+            />
           </div>
+          <BlurText
+            as="p"
+            delay={20}
+            text="Claripa fits into the systems you already use and keeps workforce information protected, with clear control over who can see what."
+            className="max-w-xl font-sora text-sm leading-[1.5] text-[#62737A] sm:text-base lg:justify-self-end lg:pt-9"
+          />
+        </div>
 
-          {/* =========================================================================
-              CARD 2 (RIGHT): SECURITY & TRUST (Dark Card with Security Claims Box)
-              ========================================================================= */}
-          <div className="rounded-[28px] sm:rounded-[34px] bg-[#254F5F] border border-[#1E4351] text-white p-6 sm:p-8 lg:p-9 flex flex-col gap-20 justify-between shadow-xl">
-            {/* Header Content */}
-            <div className="max-w-lg">
-              <div className="text-[11px] sm:text-xs font-geist-mono font-medium tracking-wider text-[#FF7324] uppercase mb-2.5 text-center md:text-left">
-                SECURITY & TRUST
+        <div className="grid gap-x-6 gap-y-10 md:grid-cols-3">
+          {pillars.map((pillar) => (
+            <article key={pillar.title} className="flex flex-col">
+              <div className="flex min-h-[380px] items-center justify-center rounded-3xl border border-[#EAE6DF] bg-[#FBFAF7] p-6 sm:min-h-[420px]">
+                {pillar.visual}
               </div>
-              <BlurText
-                as="h3"
-                delay={20}
-                text={"Your Workforce Data\nDeserves Careful Protection"}
-                className="font-sora text-xl hidden lg:block sm:text-2xl lg:text-[24px] font-semibold tracking-tight text-white leading-[1.2] mb-2.5 whitespace-pre-line text-center md:text-left"
-              />
-              <BlurText
-                as="h3"
-                delay={20}
-                text={"Your Workforce Data Deserves Careful Protection"}
-                className="font-sora text-[28px] lg:hidden sm:text-2xl lg:text-[24px] font-normal tracking-tight text-[#ECE9E3] leading-[1.25] mb-2.5 whitespace-pre-line text-center md:text-left"
-              />
-              <BlurText
-                as="p"
-                delay={20}
-                text="Claripa is designed to support organisations in managing workforce information responsibly. Details about its security controls, data handling practices, and infrastructure should be communicated based on verified product and security information."
-                className="font-sora text-sm sm:text-base text-[#C5D2D8] leading-[1.3] text-center md:text-left"
-              />
-            </div>
-
-            {/* Bottom Security Claims Container Box matching screenshot */}
-            <div className="mt-6 sm:mt-8 rounded-[18px] sm:rounded-[22px] bg-white/[0.03] border border-[#395F6E] p-4 sm:p-5 transition-colors hover:border-[#4B7587]">
-              <div className="flex justify-center md:justify-start items-center gap-2 mb-2">
-                <FolderLock className="w-4 h-4 text-[#FF7324] shrink-0" strokeWidth={2} />
-                <span className="font-sora text-xs sm:text-base font-semibold text-white">
-                  Security claims
-                </span>
-              </div>
-              <p className="font-sora text-xs sm:text-sm text-[#ADB5BD] leading-[1.2] m-0 text-center md:text-left">
-                Ask Engineering/Security to confirm encryption, role-based access, data residency, compliance certifications and hosting details. Do not claim a control or certification unless verified.
+              <h3 className="mt-6 font-sora text-lg font-medium tracking-[-0.02em] text-[#002E40] sm:text-xl">
+                {pillar.title}
+              </h3>
+              <p className="mt-2 font-sora text-sm leading-[1.55] text-[#62737A]">
+                {pillar.description}
               </p>
-            </div>
-          </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>

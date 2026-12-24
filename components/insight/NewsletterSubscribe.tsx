@@ -12,8 +12,8 @@ export interface NewsletterSubscribeProps {
 
 export default function NewsletterSubscribe({
   eyebrow = "NEWSLETTER",
-  title = "Get people insights in your inbox.",
-  description = "Monthly. No spam. Unsubscribe anytime.",
+  title = "One useful people idea a month, in your inbox.",
+  description = "Short, practical and written for busy leaders. No spam. Unsubscribe anytime.",
   placeholder = "Add work email",
   buttonText = "Subscribe",
   action = "mailto:sales@claripa.com",
