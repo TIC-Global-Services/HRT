@@ -33,7 +33,7 @@ const defaultTeamMembers: TeamMember[] = [
     name: "Debashis Mukherjee",
     role: "Technical Advisor",
     imageSrc: "/founding_members/Debashis-Mukherjee.png",
-    linkedinUrl: "https://www.linkedin.com/in/debashis-mukherjee",
+    linkedinUrl: "https://www.linkedin.com/in/debashis-mukherjee-83608a1",
     bio: "Specializing in embedded software development, with expertise in Automotive Infotainment and Telematics. As a Senior Software Developer, he brings technical knowledge and development experience to support technology direction, engineering excellence, and product innovation",
   },
   {
