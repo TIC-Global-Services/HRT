@@ -15,7 +15,7 @@ export default function NewsletterSubscribe({
   title = "One useful people idea a month, in your inbox.",
   description = "Short, practical and written for busy leaders. No spam. Unsubscribe anytime.",
   placeholder = "Add work email",
-  buttonText = "Subscribe",
+  buttonText = "Send me the monthly idea",
   action = "mailto:sales@claripa.com",
 }: NewsletterSubscribeProps) {
   return (
