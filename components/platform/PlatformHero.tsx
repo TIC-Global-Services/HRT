@@ -1,209 +1,334 @@
 "use client";
 
-import DemoButton from "@/components/shared/DemoButton";
-import React, { useState, useEffect } from "react";
+import { Menu } from "lucide-react";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowUp, ArrowRight, Sparkles } from "lucide-react";
-import { BreadcrumbBadge } from "@/components/ui/Breadcrumb";
+import { useCallback, useEffect, useReducer, useRef, useState } from "react";
+import DemoButton from "@/components/shared/DemoButton";
 import FlutedGlassBackground from "@/components/shared/FlutedGlassBackground";
 import BlurText from "@/components/ui/BlurText";
+import { BreadcrumbBadge } from "@/components/ui/Breadcrumb";
+import { cn } from "@/lib/utils";
+import { steps } from "./hero-tour/steps";
+import { initialState, tourReducer, type Role } from "./hero-tour/story";
+import { Avatar, person, type PersonId } from "./hero-tour/ui";
 
-const PlatformHero: React.FC = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
+const LAST = steps.length; // position 0 is the opening, 1..LAST are the steps
+const SCROLL_PER_STEP = 50; // page scroll per step, in svh
+
+const roleViewer: Record<Role, PersonId> = { CEO: "Vikram", Manager: "Reena", Employee: "Maya", HR: "Farah" };
+
+// The old page fades out first, then the new one fades in.
+const fadeIn = "opacity-100 transition-opacity delay-150 duration-300 ease-out";
+const fadeOut = "invisible opacity-0 transition-[opacity,visibility] duration-150 ease-in";
+
+const clamp = (value: number, min = 0, max = 1) => Math.min(max, Math.max(min, value));
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+const smooth = (value: number, from: number, to: number) => {
+  const t = clamp((value - from) / (to - from));
+  return t * t * (3 - 2 * t);
+};
+
+export default function PlatformHero() {
+  const trackRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const boardRef = useRef<HTMLDivElement>(null);
+  const openingRef = useRef<HTMLDivElement>(null);
+  const glassRef = useRef<HTMLDivElement>(null);
+  const tabsRef = useRef<HTMLDivElement>(null);
+  const captionRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  const [step, setStep] = useState(0);
+  const [state, dispatch] = useReducer(tourReducer, initialState);
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollY = window.scrollY || window.pageYOffset || 0;
-      if (scrollY > 35) {
-        setIsScrolled(true);
-      } else if (scrollY < 15) {
-        setIsScrolled(false);
-      }
+    const track = trackRef.current;
+    const stage = stageRef.current;
+    const board = boardRef.current;
+    const opening = openingRef.current;
+    if (!track || !stage || !board || !opening) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let start = { x: 0, y: 0, scale: 1 };
+    let position = -1; // unknown until measured
+    let frame = 0;
+    let lastTime = 0;
+
+    const target = () => {
+      const top = parseFloat(getComputedStyle(stage).top) || 0;
+      const distance = track.offsetHeight - stage.offsetHeight;
+      const p = clamp((top - track.getBoundingClientRect().top) / distance) * LAST;
+      return reducedMotion.matches ? Math.round(p) : p;
     };
 
-    // Check initial scroll on mount
-    handleScroll();
+    const measure = () => {
+      const wide = stage.clientWidth >= 1024;
+      if (wide) {
+        stage.style.removeProperty("--board-top");
+      } else {
+        const captions = captionRefs.current.map((caption) => caption?.offsetHeight ?? 0);
+        stage.style.setProperty("--board-top", `${Math.max(...captions) + 28}px`);
+      }
+      // The dashboard keeps the height its content needs and scales down on short viewports.
+      const needed = board.offsetWidth >= 672 ? 640 : stage.clientHeight < 652 ? 460 : 500;
+      stage.style.setProperty("--fit", String(Math.min(1, board.offsetHeight / needed)));
+      start = {
+        x: stage.clientWidth / 2 - (board.offsetLeft + board.offsetWidth / 2),
+        y: opening.offsetTop + opening.offsetHeight + (wide ? 44 : 30) - board.offsetTop,
+        scale: wide ? 1.12 : 0.92,
+      };
+    };
 
+    const render = () => {
+      const p = position;
+
+      // The tilted dashboard turns to face the visitor, then stays where it is.
+      const t = smooth(p, 0.08, 0.8);
+      board.style.transform =
+        t === 1
+          ? "none"
+          : `translate(${start.x * (1 - t)}px, ${start.y * (1 - t)}px) rotateX(${22 * (1 - t)}deg) scale(${mix(start.scale, 1, t)})`;
+      board.style.opacity = "1";
+
+      const leave = 1 - smooth(p, 0.04, 0.36);
+      opening.style.opacity = String(leave);
+      opening.style.transform = `translateY(${-60 * (1 - leave)}px)`;
+      opening.style.visibility = leave > 0 ? "visible" : "hidden";
+      if (glassRef.current) {
+        glassRef.current.style.opacity = String(leave);
+        // Removing it from layout also pauses its WebGL loop, which only stops when off screen.
+        glassRef.current.style.display = leave > 0 ? "" : "none";
+      }
+      if (tabsRef.current) {
+        tabsRef.current.style.opacity = String(1 - leave);
+        tabsRef.current.style.visibility = leave < 1 ? "visible" : "hidden";
+      }
+      setStep(Math.round(p));
+    };
+
+    const tick = (now: number) => {
+      const goal = target();
+      const elapsed = lastTime ? Math.min(now - lastTime, 250) : 16;
+      lastTime = now;
+      position += (goal - position) * (reducedMotion.matches ? 1 : 1 - Math.exp(-elapsed / 90));
+      if (Math.abs(goal - position) < 0.0005) position = goal;
+      render();
+      frame = position === goal ? 0 : requestAnimationFrame(tick);
+    };
+
+    const handleScroll = () => {
+      if (frame || position < 0) return;
+      lastTime = 0;
+      frame = requestAnimationFrame(tick);
+    };
+
+    const resize = new ResizeObserver(() => {
+      measure();
+      position = target();
+      render();
+    });
+    resize.observe(stage);
+    resize.observe(opening);
+    captionRefs.current.forEach((caption) => caption && resize.observe(caption));
     window.addEventListener("scroll", handleScroll, { passive: true });
+
     return () => {
+      resize.disconnect();
       window.removeEventListener("scroll", handleScroll);
+      cancelAnimationFrame(frame);
     };
   }, []);
 
+  const goTo = useCallback((index: number) => {
+    const track = trackRef.current;
+    const stage = stageRef.current;
+    if (!track || !stage) return;
+    const top = parseFloat(getComputedStyle(stage).top) || 0;
+    const distance = track.offsetHeight - stage.offsetHeight;
+    window.scrollTo({
+      top: window.scrollY + track.getBoundingClientRect().top - top + (index / LAST) * distance,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth",
+    });
+  }, []);
+
+  const current = Math.max(step, 1);
+  const viewerId = current === LAST ? roleViewer[state.role] : steps[current - 1].who;
+  const viewer = person(viewerId);
+
   return (
-    <section className="relative w-full pt-12 pb-24 md:pt-16 md:pb-32 overflow-hidden ">
-      {/* Background Hero Blinds Layer (Interactive WebGL2 Shader preserving exact design shape) */}
-      <div className="absolute inset-0 z-0 pointer-events-none select-none overflow-hidden flex justify-center">
-        <div className="relative w-full max-w-[1400px] h-[550px] sm:h-[700px] md:h-[860px] lg:h-[980px] -top-6 sm:-top-10 md:-top-14">
-          {/* Instant SSR/first-paint fallback */}
-          <Image
-            src="/hero-gradient-blinds.png"
-            alt="Claripa Hero Ambient Blinds Background"
-            fill
-            priority
-            sizes="(max-width: 1400px) 100vw, 1400px"
-            className="object-contain object-top pointer-events-none"
-          />
-          {/* Live interactive WebGL2 Shader Layer */}
-          <div className="absolute inset-0">
-            <FlutedGlassBackground />
+    // No overflow-hidden on this section: it would stop the stage from pinning.
+    <section
+      ref={trackRef}
+      aria-label="Claripa platform tour"
+      className="relative w-full"
+      style={{ height: `calc(100svh + ${LAST * SCROLL_PER_STEP}svh)` }}
+    >
+      <div
+        ref={stageRef}
+        className="sticky top-[68px] h-[calc(100svh-68px)] min-h-[560px] overflow-clip bg-surface-warm [--board-top:212px] [perspective-origin:50%_40%] [perspective:1500px] sm:top-[72px] sm:h-[calc(100svh-72px)] lg:[--board-top:max(24px,calc((100svh-72px-660px)/2))]"
+      >
+        <div ref={glassRef} aria-hidden="true" className="pointer-events-none absolute inset-0 flex justify-center">
+          <div className="relative -top-6 h-[550px] w-full max-w-[1400px] sm:-top-10 sm:h-[700px] lg:-top-14 lg:h-[900px]">
+            <Image
+              src="/hero-gradient-blinds.png"
+              alt=""
+              fill
+              priority
+              sizes="(max-width: 1400px) 100vw, 1400px"
+              className="object-contain object-top"
+            />
+            <div className="absolute inset-0">
+              <FlutedGlassBackground />
+            </div>
           </div>
         </div>
 
-        {/* Soft bottom fade right above the dashboard */}
-        <div
-          className="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-white via-white/80 to-transparent pointer-events-none"
-          aria-hidden="true"
-        />
-      </div>
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* 1. Top Breadcrumb Pill Tag matching Image 2 */}
-        <div className="flex justify-center mb-4 md:mb-6">
+        {/* Opening */}
+        <div ref={openingRef} className="absolute inset-x-0 top-0 z-10 flex flex-col items-center px-[5%] pt-8 text-center lg:pt-10">
           <BreadcrumbBadge
             label="THE FUTURE OF PEOPLE DECISIONS"
             dotColor="#F8720C"
-            className="shadow-xs hover:border-slate-300"
-          />
-        </div>
-
-        {/* 2. Headline matching Image 2 */}
-        <div className="text-center max-w-5xl mx-auto">
-          <BlurText
-            as="h1"
-            delay={20}
-            trigger="load"
-            text={"From Performance Data to People\nIntelligence"}
-            className="text-3xl sm:text-5xl lg:text-6xl font-sora font-normal text-[#002E40] tracking-[-0.035em] leading-[1.08] lg:whitespace-pre-line hidden lg:block"
+            className="mb-4 shadow-xs hover:border-slate-300 md:mb-5"
           />
           <BlurText
             as="h1"
             delay={20}
             trigger="load"
-            text={"From Performance Data to People Intelligence"}
-            className="text-3xl sm:text-5xl lg:text-6xl font-sora font-normal text-[#002E40] tracking-[-0.035em] leading-[1.08] lg:whitespace-pre-line  lg:hidden"
+            text="From Performance Data to People Intelligence"
+            className="max-w-4xl text-balance font-sora text-[34px] font-normal leading-[1.08] tracking-[-0.035em] text-[#002E40] sm:text-5xl lg:text-6xl"
           />
-
-          {/* 3. Subtitle matching Image 2 */}
           <BlurText
             as="p"
             delay={20}
             trigger="load"
             text="Claripa is an AI-powered workforce intelligence platform that transforms people data into actionable insights, helping organisations improve performance and make better people decisions."
-            className="mt-4 sm:mt-6 text-sm sm:text-base md:text-lg font-sora text-[#62737A] max-w-4xl mx-auto leading-[1.3] tracking-tight font-normal"
+            className="mt-4 max-w-3xl font-sora text-sm font-normal leading-[1.4] tracking-tight text-[#495B64] sm:text-base md:text-lg"
           />
-
-          {/* 4. Action Buttons matching Image 2 */}
-          <div className="mt-6 sm:mt-6 flex flex-col flex-col-reverse md:flex-wrap items-center justify-center gap-3 sm:gap-4">
+          <div className="mt-5">
             <DemoButton />
-            {/* <Link
-              href="/platform"
-              className="inline-flex items-center justify-center gap-1.5 bg-white/90 hover:bg-white border border-slate-300/80 hover:border-slate-400 text-slate-800 text-xs sm:text-sm font-semibold tracking-tight font-geist uppercase px-7 sm:px-8 py-3.5 rounded-full shadow-xs transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]"
-            >
-              <span>EXPLORE PLATFORM</span>
-              <ArrowUpRight className="w-4 h-4 text-slate-600" />
-            </Link> */}
           </div>
         </div>
 
-        {/* 5. Dashboard Preview Container with 3 Floating Indicator Cards matching Image 2 */}
-        <div className="relative max-w-5xl lg:max-w-[1100px] mx-auto mt-12 sm:mt-16 md:mt-10">
-          {/* Main Mockup Frame */}
-          <div className="relative rounded-2xl sm:rounded-3xl lg:rounded-[38px] overflow-hidden isolate [transform:translateZ(0)] shadow-[0_25px_60px_-15px_rgba(0,46,64,0.12)] border border-[#DCE8EC] h-[250px] sm:h-[400px] md:h-[500px] lg:h-[700px]">
-            <Image
-              src="/claripa-dashboard-curved.png"
-              alt="Claripa AI Dashboard - Welcome back, Maya"
-              fill
-              priority
-              className="object-cover object-top rounded-2xl sm:rounded-3xl lg:rounded-[36px]"
-            />
-          </div>
+        {/* One dashboard. Scrolling moves through its pages. */}
+        <div
+          ref={boardRef}
+          className="absolute left-3 top-(--board-top) h-[calc(100%-var(--board-top)-68px)] w-[calc(100%-24px)] origin-top opacity-0 transition-opacity duration-500 sm:left-[5%] sm:max-h-[660px] sm:w-[90%] lg:h-[min(calc(100%-48px),660px)] lg:w-[calc(90%-clamp(270px,25vw,380px)-4vw)]"
+        >
+          <div className="flex h-[calc(100%/var(--fit,1))] w-[calc(100%/var(--fit,1))] origin-top-left scale-(--fit) flex-col rounded-[22px] bg-[#E0ECF2] p-2 text-[#142938] shadow-[0_30px_70px_-20px_rgba(20,56,70,0.35)] sm:rounded-[28px] sm:p-4">
+            <div className="flex shrink-0 items-center gap-3 px-1.5 pb-2 max-sm:[@media(max-height:720px)]:hidden sm:pb-3.5">
+              <span aria-hidden="true" className="hidden size-8 items-center justify-center rounded-lg bg-white text-[#254F5F] lg:flex">
+                <Menu className="size-4" />
+              </span>
+              <Image
+                src="/claripa_logo.png"
+                alt=""
+                width={200}
+                height={200}
+                className="h-6 w-20 object-cover sm:h-7 sm:w-24"
+              />
+              <span aria-hidden="true" className="hidden h-6 w-px bg-[#B7CAD3] sm:block" />
+              <span className="hidden text-sm sm:block">Performance</span>
+              <span className="rounded-full bg-white/70 px-2.5 py-1 text-[10px] text-[#62737A] sm:text-[11px]">Sample data</span>
+              <span key={viewer.name} className="ml-auto flex animate-sig-fade items-center gap-3 text-right leading-tight">
+                <span>
+                  <span className="block text-[11px] font-medium sm:text-xs">{viewer.name}</span>
+                  <span className="block text-[10px] text-[#62737A] sm:text-[11px]">{viewer.role}</span>
+                </span>
+                <Avatar id={viewerId} />
+              </span>
+            </div>
 
-          {/* Floating Card 1: Left - "New hire on track" */}
-          <div
-            className={`absolute -left-2 sm:-left-2 lg:-left-10 top-[20%] sm:top-[32%] z-20 transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] will-change-transform ${isScrolled
-              ? "opacity-100 scale-100 translate-x-0 translate-y-0"
-              : "opacity-0 scale-50 -translate-x-8 translate-y-6 pointer-events-none"
-              }`}
-            style={{ transitionDelay: isScrolled ? "100ms" : "0ms" }}
-          >
-            <div className="animate-float-1">
-              <div className="bg-white/95 backdrop-blur-md border border-slate-100 shadow-[0_14px_30px_rgba(0,0,0,0.09)] rounded-2xl px-3.5 py-3 md:px-4 md:py-3.5 flex items-center gap-3 transition-transform hover:scale-[1.03]">
-                <div className="w-6 h-6 sm:w-9 sm:h-9 rounded-full bg-[#16A34A] text-white flex items-center justify-center shrink-0 shadow-xs">
-                  <ArrowUp className="w-4 h-4 stroke-[2.75]" />
-                </div>
-                <div className="text-left">
-                  <div className="text-[11px] sm:text-[13px] font-bold text-slate-900 leading-snug">
-                    New hire on track
+            <div className="flex min-h-0 flex-1 gap-3">
+              <nav aria-label="Platform tour" className="relative hidden w-14 shrink-0 flex-col items-center gap-3 rounded-2xl bg-white py-3 lg:flex">
+                {steps.map(({ name, title, icon: Icon }, index) => (
+                  <button
+                    key={name}
+                    type="button"
+                    aria-label={`${name}: ${title}`}
+                    aria-current={step === index + 1 ? "step" : undefined}
+                    onClick={() => goTo(index + 1)}
+                    title={title}
+                    className="flex size-10 cursor-pointer items-center justify-center rounded-full text-[#62737A] transition-colors duration-300 hover:bg-[#EEF3F5] aria-[current=step]:bg-[#254F5F] aria-[current=step]:text-white"
+                  >
+                    <Icon className="size-[18px]" />
+                  </button>
+                ))}
+              </nav>
+
+              <div className="@container relative min-h-0 min-w-0 flex-1 overflow-clip rounded-xl sm:rounded-2xl">
+                {steps.map(({ name, Scene }, index) => (
+                  <div
+                    key={name}
+                    inert={step !== index + 1}
+                    className={cn("absolute inset-0", current === index + 1 ? fadeIn : fadeOut)}
+                  >
+                    <Scene state={state} dispatch={dispatch} active={step === index + 1} onNext={() => goTo(index + 2)} />
                   </div>
-                  <div className="text-[8px] sm:text-[11px] font-medium text-slate-500 mt-0.5">
-                    Week 3 · Design team
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>
+        </div>
 
-          {/* Floating Card 2: Bottom-Left - "Ask Claripa" peach card */}
+        {/* Step text */}
+        {steps.map((item, index) => (
           <div
-            className={`absolute -left-1 sm:-left-2 lg:-left-8 -bottom-20 sm:-bottom-10 md:-bottom-12 z-20 transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] will-change-transform ${isScrolled
-              ? "opacity-100 scale-100 translate-x-0 translate-y-0"
-              : "opacity-0 scale-50 -translate-x-6 translate-y-10 pointer-events-none"
-              }`}
-            style={{ transitionDelay: isScrolled ? "280ms" : "0ms" }}
+            key={item.name}
+            ref={(node) => {
+              captionRefs.current[index] = node;
+            }}
+            className={cn(
+              step === index + 1 ? fadeIn : fadeOut,
+              "absolute inset-x-[5%] top-4 z-10 lg:inset-y-0 lg:left-auto lg:flex lg:w-[clamp(270px,25vw,380px)] lg:flex-col lg:justify-center"
+            )}
           >
-            <div className="animate-float-2">
-              <div className="bg-[#FFF6EF] border border-[#FED7AA]/80 shadow-[0_18px_36px_rgba(240,106,37,0.14)] rounded-2xl p-4 sm:p-5 max-w-[280px] sm:max-w-[340px] text-left transition-transform hover:scale-[1.02]">
-                <div className="flex items-center gap-1.5 text-slate-900">
-                  <Sparkles className="w-4 h-4 text-[#F06A25] fill-[#F06A25]" />
-                  <span className="text-[10px] sm:text-[13px] font-bold tracking-tight">
-                    Ask Claripa
-                  </span>
-                </div>
-                <p className="text-[10px] sm:text-xs text-slate-700 leading-[1.2] tracking-tight font-normal mt-2">
-                  2 people on your team show early disengagement signals. A growth
-                  conversation this week is recommended.
-                </p>
-                <Link
-                  href="/solution-details"
-                  className="inline-flex items-center gap-1 text-[10px] sm:text-xs font-semibold text-[#EA580C] hover:text-[#C2410C] mt-2.5 transition-colors group"
+            {item.problem && (
+              <p className="mb-2 text-xs text-[#62737A] max-lg:[@media(max-height:720px)]:hidden sm:text-sm lg:mb-4 lg:text-base">
+                <span
+                  className={cn(
+                    "bg-[linear-gradient(#F8720C,#F8720C)] bg-[position:0_55%] bg-no-repeat transition-[background-size] delay-300 duration-700",
+                    step === index + 1 ? "bg-[length:100%_2px]" : "bg-[length:0%_2px]"
+                  )}
                 >
-                  <span>View suggested actions</span>
-                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                </Link>
+                  {item.problem}
+                </span>
+              </p>
+            )}
+            <h2 className="text-balance font-sora text-2xl font-normal leading-[1.1] tracking-[-0.035em] text-[#254F5F] sm:text-4xl lg:text-[clamp(30px,2.9vw,44px)]">
+              {item.title}
+            </h2>
+            <p className="mt-2 font-sora text-[13px] leading-[1.4] text-[#62737A] sm:text-base lg:mt-4 lg:leading-[1.5]">{item.text}</p>
+            <p className="mt-2 font-geist-mono text-xs font-medium text-[#C2500A] max-lg:[@media(max-height:720px)]:hidden lg:mt-6 lg:text-sm">
+              {item.tryIt}
+            </p>
+            {index === LAST - 1 && (
+              <div className="mt-6 hidden lg:block">
+                <DemoButton />
               </div>
-            </div>
+            )}
           </div>
+        ))}
 
-          {/* Floating Card 3: Right - "Manager attention needed" */}
-          <div
-            className={`absolute -right-2 sm:-right-6 lg:-right-10 top-[45%] sm:top-[48%] z-20 transition-all duration-700 ease-[cubic-bezier(0.34,1.56,0.64,1)] will-change-transform ${isScrolled
-              ? "opacity-100 scale-100 translate-x-0 translate-y-0"
-              : "opacity-0 scale-50 translate-x-8 translate-y-6 pointer-events-none"
-              }`}
-            style={{ transitionDelay: isScrolled ? "460ms" : "0ms" }}
-          >
-            <div className="animate-float-3">
-              <div className="bg-white/95 backdrop-blur-md border border-slate-100 shadow-[0_14px_30px_rgba(0,0,0,0.09)] rounded-2xl px-3.5 py-3 md:px-4 md:py-3.5 flex items-center gap-3 transition-transform hover:scale-[1.03]">
-                <div className="w-6 h-6 sm:w-9 sm:h-9 rounded-xl bg-[#F06A25] text-white flex items-center justify-center shrink-0 font-black text-sm sm:text-base shadow-xs select-none">
-                  !
-                </div>
-                <div className="text-left">
-                  <div className="text-[10px] sm:text-[13px] font-bold text-slate-900 leading-snug">
-                    Manager attention needed
-                  </div>
-                  <div className="text-[8px] sm:text-[11px] font-medium text-slate-500 mt-0.5">
-                    Sales · sentiment dipping
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+        {/* The dashboard sidebar becomes a tab bar on small screens */}
+        <div
+          ref={tabsRef}
+          role="group"
+          aria-label="Go to step"
+          className="invisible absolute inset-x-3 bottom-2 z-10 flex justify-between rounded-2xl bg-white p-1 opacity-0 shadow-[0_8px_24px_-10px_rgba(20,56,70,0.35)] sm:inset-x-[5%] lg:hidden"
+        >
+          {steps.map(({ name, title, icon: Icon }, index) => (
+            <button
+              key={name}
+              type="button"
+              aria-label={`${name}: ${title}`}
+              aria-current={step === index + 1 ? "step" : undefined}
+              onClick={() => goTo(index + 1)}
+              className="flex h-11 min-w-0 flex-1 cursor-pointer items-center justify-center rounded-xl text-[#62737A] transition-colors duration-300 aria-[current=step]:bg-[#254F5F] aria-[current=step]:text-white"
+            >
+              <Icon className="size-5" />
+            </button>
+          ))}
         </div>
       </div>
     </section>
   );
-};
-
-export default PlatformHero;
+}
