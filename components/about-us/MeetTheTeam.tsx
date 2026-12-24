@@ -24,24 +24,10 @@ export interface MeetTheTeamProps {
 const defaultTeamMembers: TeamMember[] = [
   {
     name: "Anil Kumar",
-    role: "CEO / Founder",
+    role: "Co-Founder",
     imageSrc: "/founding_members/Anil_Kumar.png",
     linkedinUrl: "https://www.linkedin.com/in/anil-kumar-55b2463b/",
     bio: "Empowering Growth, Enabling Transformation emphasizes fostering continuous growth, driving innovation, and enabling meaningful transformation for individuals and organizations.",
-  },
-  {
-    name: "Debashis Mukherjee",
-    role: "Technical Advisor",
-    imageSrc: "/founding_members/Debashis-Mukherjee.png",
-    linkedinUrl: "https://www.linkedin.com/in/debashis-mukherjee-83608a1",
-    bio: "Specializing in embedded software development, with expertise in Automotive Infotainment and Telematics. As a Senior Software Developer, he brings technical knowledge and development experience to support technology direction, engineering excellence, and product innovation",
-  },
-  {
-    name: "Dr. Partha Datta",
-    role: "Business Strategy Advisor",
-    imageSrc: "/founding_members/Partha-Datta.png",
-    linkedinUrl: "https://www.linkedin.com/in/parthadatta",
-    bio: "Provides strategic guidance on business direction, organizational growth, and long-term value creation. His advisory role supports strategic planning, business alignment, and translating organizational priorities into actionable initiatives.",
   },
   {
     name: "Poonam Dhanavati",
@@ -50,8 +36,20 @@ const defaultTeamMembers: TeamMember[] = [
     linkedinUrl: "https://www.linkedin.com/in/poonam-dhanavati-3591755/",
     bio: "Responsible for driving business growth, managing client relationships, and leading the firm's overall strategic direction to achieve organizational goals.",
   },
- 
-
+  {
+    name: "Debashis Mukherjee",
+    role: "Technical Advisor",
+    imageSrc: "/founding_members/Debashis-Mukherjee.png",
+    linkedinUrl: "https://www.linkedin.com/in/debashis-mukherjee-83608a1",
+    bio: "Provides technical direction and expertise, translating product vision into scalable solutions, robust architecture and effective technology execution.",
+  },
+  {
+    name: "Dr. Partha Datta",
+    role: "Business Strategy Advisor",
+    imageSrc: "/founding_members/Partha-Datta.png",
+    linkedinUrl: "https://www.linkedin.com/in/parthadatta",
+    bio: "Provides strategic guidance on business direction, organizational growth, and long-term value creation. His advisory role supports strategic planning, business alignment, and translating organizational priorities into actionable initiatives.",
+  },
   // {
   //   name: "Tanvi Ingale",
   //   role: "Senior Talent Acquisition Specialist",
