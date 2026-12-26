@@ -17,8 +17,9 @@ import {
   AlertCircle,
   Home,
 } from "lucide-react";
+import { submitForm } from "@/lib/submitForm";
 
-// 10MB maximum file size
+// 10MB maximum file size; keep in step with google-apps-script/Code.gs
 const MAX_FILE_SIZE = 10 * 1024 * 1024;
 const ACCEPTED_FILE_EXTENSIONS = [".pdf", ".doc", ".docx"];
 
@@ -45,7 +46,7 @@ export const applicationFormSchema = z.object({
       (val) => typeof window !== "undefined" && val instanceof File,
       { message: "Please upload your resume (PDF, DOC or DOCX)" }
     )
-    .refine((file) => file && file.size <= MAX_FILE_SIZE, "Resume file size must be less than 10MB")
+    .refine((file) => file && file.size <= MAX_FILE_SIZE, "Resume file size must be 10MB or less")
     .refine((file) => {
       if (!file) return false;
       const name = file.name.toLowerCase();
@@ -218,17 +219,16 @@ export default function ApplicationForm() {
     setSubmitError(null);
 
     try {
-      // Simulate submission network delay
-      await new Promise((resolve) => setTimeout(resolve, 800));
-      console.log("Profile submitted successfully:", {
-        fullName: data.fullName,
-        email: data.email,
-        phone: data.phone,
-        location: data.location,
-        resume: selectedFile?.name,
-        linkedinUrl: data.linkedinUrl,
-        consent: data.consent,
-      });
+      const body = new FormData();
+      body.set("fullName", data.fullName);
+      body.set("email", data.email);
+      body.set("phone", data.phone);
+      body.set("location", data.location);
+      body.set("linkedinUrl", data.linkedinUrl ?? "");
+      body.set("additionalInfo", data.additionalInfo ?? "");
+      body.set("consent", "on");
+      body.set("resume", data.resume);
+      await submitForm("careers", body);
 
       setIsSubmitted(true);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -505,7 +505,7 @@ export default function ApplicationForm() {
                     Upload Resume / CV
                   </p>
                   <p className="font-sans text-xs text-[#6B7280] mt-0.5">
-                    PDF, DOC or DOCX
+                    PDF, DOC or DOCX, up to 10MB
                   </p>
                 </div>
               ) : (

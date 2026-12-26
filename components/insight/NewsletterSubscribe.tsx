@@ -1,5 +1,9 @@
-import { ArrowUpRight, Mail } from "lucide-react";
+"use client";
+
+import { ArrowUpRight, Loader2, Mail } from "lucide-react";
+import HoneypotField from "@/components/shared/HoneypotField";
 import BlurText from "@/components/ui/BlurText";
+import { useFormSubmit } from "@/hooks/useFormSubmit";
 
 export interface NewsletterSubscribeProps {
   eyebrow?: string;
@@ -7,7 +11,6 @@ export interface NewsletterSubscribeProps {
   description?: string;
   placeholder?: string;
   buttonText?: string;
-  action?: string;
 }
 
 export default function NewsletterSubscribe({
@@ -16,8 +19,9 @@ export default function NewsletterSubscribe({
   description = "Short, practical and written for busy leaders. No spam. Unsubscribe anytime.",
   placeholder = "Add work email",
   buttonText = "Subscribe",
-  action = "mailto:sales@claripa.com",
 }: NewsletterSubscribeProps) {
+  const { onSubmit, error, pending, success } = useFormSubmit("newsletter");
+
   return (
     <section className="py-12 sm:py-16 md:py-20">
       <div className="w-[min(1200px,calc(100%-32px))] sm:w-[min(1200px,calc(100%-48px))] mx-auto flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 sm:gap-8 bg-white p-6 sm:p-8 md:p-10 lg:p-12 rounded-[24px] sm:rounded-[30px] border border-[#E3E8EA] shadow-[0_4px_24px_rgba(0,0,0,0.03)]">
@@ -42,11 +46,11 @@ export default function NewsletterSubscribe({
           />
         </div>
         <form
-          action={action}
           className="w-full lg:w-[480px] lg:shrink-0"
-          encType="text/plain"
           method="post"
+          onSubmit={onSubmit}
         >
+          <HoneypotField />
           <label className="sr-only" htmlFor="insights-email">
             Email address
           </label>
@@ -56,7 +60,7 @@ export default function NewsletterSubscribe({
               <Mail aria-hidden="true" className="h-4 w-4 shrink-0 text-[#8B9DA6]" />
               <input
                 id="insights-email"
-                name="Email"
+                name="email"
                 placeholder={placeholder}
                 required
                 type="email"
@@ -66,15 +70,25 @@ export default function NewsletterSubscribe({
             </div>
             <button
               type="submit"
-              className="inline-flex h-11.5 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#002e40] px-5 font-mono text-[11px] font-semibold uppercase tracking-wider text-white shadow-xs transition-colors hover:bg-[#174453] sm:h-9 sm:text-[11px]"
+              disabled={pending || success}
+              className="inline-flex h-11.5 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-full bg-[#002e40] px-5 font-mono text-[11px] font-semibold uppercase tracking-wider text-white shadow-xs transition-colors hover:bg-[#174453] disabled:pointer-events-none disabled:opacity-70 sm:h-9 sm:text-[11px]"
             >
-              <span>{buttonText}</span>
-              <ArrowUpRight
-                aria-hidden="true"
-                className="h-4 w-4 shrink-0"
-              />
+              <span>{success ? "Subscribed" : pending ? "Sending…" : buttonText}</span>
+              {pending ? (
+                <Loader2 aria-hidden="true" className="h-4 w-4 shrink-0 animate-spin" />
+              ) : (
+                !success && <ArrowUpRight aria-hidden="true" className="h-4 w-4 shrink-0" />
+              )}
             </button>
           </div>
+          <p
+            role="status"
+            className={`font-sora text-sm sm:px-4 ${error ? "text-red-700" : "text-[#254f5f]"} ${
+              error || success ? "mt-3" : ""
+            }`}
+          >
+            {error ?? (success && "You’re on the list. Thanks for subscribing.")}
+          </p>
         </form>
       </div>
     </section>

@@ -3,11 +3,13 @@
 import { useState } from "react";
 import BlurText from "@/components/ui/BlurText";
 import FormFooter from "@/components/shared/FormFooter";
+import FormSuccess from "@/components/shared/FormSuccess";
 import {
   formCardClass,
   formControlClass,
   formLabelClass,
 } from "@/components/shared/formStyles";
+import { useFormSubmit } from "@/hooks/useFormSubmit";
 
 export interface DemoFormProps {
   inquiries?: string[];
@@ -20,15 +22,24 @@ export default function DemoForm({
   inquiries = defaultInquiries,
 }: DemoFormProps) {
   const [activeInquiry, setActiveInquiry] = useState(inquiries[0] || "Demo");
+  const { onSubmit, error, pending, success } = useFormSubmit("demo");
+
+  if (success) {
+    return (
+      <FormSuccess
+        title="Your request is in."
+        message="We’ll contact you within one business day. Check your inbox for a confirmation."
+      />
+    );
+  }
 
   return (
     <form
       className={formCardClass}
-      action="mailto:sales@claripa.com"
       method="post"
-      encType="text/plain"
+      onSubmit={onSubmit}
     >
-      <input name="Inquiry" type="hidden" value={activeInquiry} />
+      <input name="interest" type="hidden" value={activeInquiry} />
       <div className="flex items-start justify-between gap-4 mb-[26px]">
         <div>
           <span className="flex items-center gap-2 m-0 text-brand-orange font-geist-mono text-xs font-medium tracking-[0.02em] uppercase">
@@ -71,7 +82,7 @@ export default function DemoForm({
           First name*
           <input
             autoComplete="given-name"
-            name="First name"
+            name="firstName"
             placeholder="First name"
             required
             className={formControlClass}
@@ -81,7 +92,7 @@ export default function DemoForm({
           Last name*
           <input
             autoComplete="family-name"
-            name="Last name"
+            name="lastName"
             placeholder="Last name"
             required
             className={formControlClass}
@@ -91,7 +102,7 @@ export default function DemoForm({
           Work email*
           <input
             autoComplete="email"
-            name="Work email"
+            name="email"
             placeholder="name@company.com"
             required
             type="email"
@@ -102,7 +113,7 @@ export default function DemoForm({
           Phone*
           <input
             autoComplete="tel"
-            name="Phone"
+            name="phone"
             placeholder="+91 00000 00000"
             required
             type="tel"
@@ -113,7 +124,7 @@ export default function DemoForm({
           Company*
           <input
             autoComplete="organization"
-            name="Company"
+            name="company"
             placeholder="Company name"
             required
             className={formControlClass}
@@ -123,7 +134,7 @@ export default function DemoForm({
           Company size*
           <select
             defaultValue=""
-            name="Company size"
+            name="companySize"
             required
             className={formControlClass}
           >
@@ -141,7 +152,7 @@ export default function DemoForm({
           Country*
           <select
             defaultValue=""
-            name="Country"
+            name="country"
             required
             className={formControlClass}
           >
@@ -157,7 +168,7 @@ export default function DemoForm({
         <label className={`sm:col-span-2 ${formLabelClass}`}>
           Message
           <textarea
-            name="Message"
+            name="message"
             placeholder="Tell us about your teams and what you’d like to explore."
             rows={4}
             className={`${formControlClass} resize-y`}
@@ -165,7 +176,7 @@ export default function DemoForm({
         </label>
       </div>
 
-      <FormFooter submitText="Request demo" />
+      <FormFooter submitText="Request demo" pending={pending} error={error} />
     </form>
   );
 }

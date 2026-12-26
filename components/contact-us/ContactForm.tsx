@@ -1,18 +1,32 @@
+"use client";
+
 import BlurText from "@/components/ui/BlurText";
 import FormFooter from "@/components/shared/FormFooter";
+import FormSuccess from "@/components/shared/FormSuccess";
 import {
   formCardClass,
   formControlClass,
   formLabelClass,
 } from "@/components/shared/formStyles";
+import { useFormSubmit } from "@/hooks/useFormSubmit";
 
 export default function ContactForm() {
+  const { onSubmit, error, pending, success } = useFormSubmit("contact");
+
+  if (success) {
+    return (
+      <FormSuccess
+        title="Your message has been sent."
+        message="We’ll reply within one business day. Check your inbox for a confirmation."
+      />
+    );
+  }
+
   return (
     <form
       className={formCardClass}
-      action="mailto:sales@claripa.com?subject=Contact%20enquiry"
       method="post"
-      encType="text/plain"
+      onSubmit={onSubmit}
     >
       <div className="mb-[26px]">
         <span className="flex items-center gap-2 m-0 text-brand-orange font-geist-mono text-xs font-medium tracking-[0.02em] uppercase">
@@ -32,7 +46,7 @@ export default function ContactForm() {
           First name*
           <input
             autoComplete="given-name"
-            name="First name"
+            name="firstName"
             placeholder="First name"
             required
             className={formControlClass}
@@ -42,7 +56,7 @@ export default function ContactForm() {
           Last name*
           <input
             autoComplete="family-name"
-            name="Last name"
+            name="lastName"
             placeholder="Last name"
             required
             className={formControlClass}
@@ -52,7 +66,7 @@ export default function ContactForm() {
           Email*
           <input
             autoComplete="email"
-            name="Email"
+            name="email"
             placeholder="name@company.com"
             required
             type="email"
@@ -63,7 +77,7 @@ export default function ContactForm() {
           Phone*
           <input
             autoComplete="tel"
-            name="Phone"
+            name="phone"
             placeholder="+91 00000 00000"
             required
             type="tel"
@@ -73,7 +87,7 @@ export default function ContactForm() {
         <label className={`sm:col-span-2 ${formLabelClass}`}>
           Message (optional)
           <textarea
-            name="Message"
+            name="message"
             placeholder="How can we help you?"
             rows={4}
             className={`${formControlClass} resize-y`}
@@ -81,7 +95,7 @@ export default function ContactForm() {
         </label>
       </div>
 
-      <FormFooter submitText="Send message" />
+      <FormFooter submitText="Send message" pending={pending} error={error} />
     </form>
   );
 }
