@@ -10,7 +10,7 @@ interface DemoButtonProps {
 }
 
 export default function DemoButton({
-  href = "/contact-us",
+  href = "/book-a-demo",
   children = "BOOK A DEMO",
   className = "px-7 sm:px-8 py-3.5 text-xs sm:text-sm",
 }: DemoButtonProps) {

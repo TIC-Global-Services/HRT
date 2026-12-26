@@ -1,6 +1,5 @@
 import PageIntro from "@/components/shared/PageIntro";
-import Image from "next/image";
-import { MessageSquare, Tag, ThumbsUp } from "lucide-react";
+import { Clock, MessageSquare, Users, type LucideIcon } from "lucide-react";
 import BlurText from "@/components/ui/BlurText";
 
 
@@ -8,38 +7,33 @@ export interface ContactHeroProps {
   eyebrow?: string;
   title?: string;
   description?: string;
-  promiseKicker?: string;
-  promiseTitle?: string;
-  promiseSubtitle?: string;
+  benefits?: { icon: LucideIcon; title: string; description: string }[];
 }
+
+const contactBenefits = [
+  {
+    icon: MessageSquare,
+    title: "General enquiries",
+    description: "Ask us anything about Claripa and how we work.",
+  },
+  {
+    icon: Users,
+    title: "The right person",
+    description: "Your message goes to the team best placed to help.",
+  },
+  {
+    icon: Clock,
+    title: "A quick reply",
+    description: "Expect to hear from us within one business day.",
+  },
+];
 
 export default function ContactHero({
   eyebrow = "CONTACT US",
   title = "Let’s talk",
   description = "Tell us what you need and the right person will get back to you within one business day.",
-  promiseKicker = "Personalised demo",
-  promiseTitle = "See Claripa set up around your teams and the signals that matter to you.",
-  promiseSubtitle = "Name, Role · Company",
+  benefits = contactBenefits,
 }: ContactHeroProps) {
-  const benefits = [
-    {
-      icon: MessageSquare,
-      title: promiseKicker,
-      description: promiseTitle,
-    },
-    {
-      icon: ThumbsUp,
-      title: "Time with an HR expert",
-      description:
-        "Talk through your performance challenges with a consultant.",
-    },
-    {
-      icon: Tag,
-      title: "Transparent pricing",
-      description: "Get a plan that fits your size and scope.",
-    },
-  ];
-
   return (
     <div className="flex flex-col min-w-0 w-full max-w-2xl mx-auto lg:max-w-none">
       <PageIntro
@@ -59,7 +53,7 @@ export default function ContactHero({
                 <Icon aria-hidden="true" size={20} strokeWidth={1.6} />
               </span>
               <span className="flex flex-col gap-0.5">
-                <strong className="text-[#002e40] font-sora text-base font-semibold leading-tight">
+                <strong className="text-[#002e40] font-sora text-base sm:text-lg font-semibold leading-tight">
                   <BlurText as="span" text={benefitTitle} trigger="load" delay={20} />
                 </strong>
                 <BlurText
@@ -67,7 +61,7 @@ export default function ContactHero({
                   text={benefitDescription}
                   trigger="load"
                   delay={20}
-                  className="text-[#62737a] font-sora text-sm leading-[1.3]"
+                  className="text-[#62737a] font-sora text-[15px] sm:text-base leading-[1.4]"
                 />
               </span>
             </li>

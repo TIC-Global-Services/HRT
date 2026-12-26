@@ -99,7 +99,7 @@ export const allSolutions: SolutionDetailData[] = [
       description:
         "Connect organizational objectives with team priorities and individual contributions. Claripa helps you create aligned goals, track performance and identify gaps before they impact business outcomes.",
       talkText: "BOOK A DEMO",
-      talkHref: "/contact-us",
+      talkHref: "/book-a-demo",
       overviewText: "WATCH OVERVIEW",
       overviewHref: "#the-solution",
       dashboard: {
@@ -266,7 +266,7 @@ export const allSolutions: SolutionDetailData[] = [
       subtitle:
         "Discover how Claripa connects organizational objectives, team OKRs, and performance insights so every priority stays on track.",
       buttonText: "BOOK A DEMO",
-      buttonHref: "/contact-us",
+      buttonHref: "/book-a-demo",
     },
   },
   {
@@ -287,7 +287,7 @@ export const allSolutions: SolutionDetailData[] = [
       description:
         "Give teams a clearer view of execution by connecting daily tasks with organizational objectives. Claripa helps identify delays, monitor progress and support timely follow-ups.",
       talkText: "BOOK A DEMO",
-      talkHref: "/contact-us",
+      talkHref: "/book-a-demo",
       overviewText: "WATCH OVERVIEW",
       overviewHref: "#the-solution",
       dashboard: {
@@ -454,7 +454,7 @@ export const allSolutions: SolutionDetailData[] = [
       subtitle:
         "Discover how Claripa connects daily execution, OKR progress, and contextual nudges to keep teams aligned and accountable.",
       buttonText: "BOOK A DEMO",
-      buttonHref: "/contact-us",
+      buttonHref: "/book-a-demo",
     },
   },
   {
@@ -475,7 +475,7 @@ export const allSolutions: SolutionDetailData[] = [
       description:
         "Understand employee capabilities, identify skill gaps and uncover development opportunities. Claripa helps organizations create focused development plans that support individual growth and future workforce needs.",
       talkText: "BOOK A DEMO",
-      talkHref: "/contact-us",
+      talkHref: "/book-a-demo",
       overviewText: "WATCH OVERVIEW",
       overviewHref: "#the-solution",
       dashboard: {
@@ -642,7 +642,7 @@ export const allSolutions: SolutionDetailData[] = [
       subtitle:
         "Discover how Claripa uncovers skill gaps and turns development insights into focused employee growth.",
       buttonText: "BOOK A DEMO",
-      buttonHref: "/contact-us",
+      buttonHref: "/book-a-demo",
     },
   },
   {
@@ -663,7 +663,7 @@ export const allSolutions: SolutionDetailData[] = [
       description:
         "Help managers understand team performance, identify concerns and have more meaningful employee conversations. Claripa brings performance summaries, check-in insights and AI-assisted coaching into everyday management.",
       talkText: "BOOK A DEMO",
-      talkHref: "/contact-us",
+      talkHref: "/book-a-demo",
       overviewText: "WATCH OVERVIEW",
       overviewHref: "#the-solution",
       dashboard: {
@@ -830,7 +830,7 @@ export const allSolutions: SolutionDetailData[] = [
       subtitle:
         "Discover how Claripa brings performance summaries, check-in insights, and AI-assisted coaching into everyday management.",
       buttonText: "BOOK A DEMO",
-      buttonHref: "/contact-us",
+      buttonHref: "/book-a-demo",
     },
   },
   {
@@ -851,7 +851,7 @@ export const allSolutions: SolutionDetailData[] = [
       description:
         "Turn disconnected workforce information into meaningful insights. Claripa helps leaders understand performance trends, identify emerging concerns and make more informed organizational decisions.",
       talkText: "BOOK A DEMO",
-      talkHref: "/contact-us",
+      talkHref: "/book-a-demo",
       overviewText: "WATCH OVERVIEW",
       overviewHref: "#the-solution",
       dashboard: {
@@ -1019,7 +1019,7 @@ export const allSolutions: SolutionDetailData[] = [
       subtitle:
         "Discover how Claripa turns disconnected HR signals into organization-wide performance intelligence.",
       buttonText: "BOOK A DEMO",
-      buttonHref: "/contact-us",
+      buttonHref: "/book-a-demo",
     },
   },
   {
@@ -1041,7 +1041,7 @@ export const allSolutions: SolutionDetailData[] = [
       description:
         "Understand what's affecting employee performance and identify the development support needed to improve it. Claripa connects performance signals with skill and competency insights to guide more focused interventions.",
       talkText: "BOOK A DEMO",
-      talkHref: "/contact-us",
+      talkHref: "/book-a-demo",
       overviewText: "WATCH OVERVIEW",
       overviewHref: "#the-solution",
       dashboard: {
@@ -1208,7 +1208,7 @@ export const allSolutions: SolutionDetailData[] = [
       subtitle:
         "Discover how Claripa links performance signals with skill insights to guide focused employee development.",
       buttonText: "BOOK A DEMO",
-      buttonHref: "/contact-us",
+      buttonHref: "/book-a-demo",
     },
   },
 ];

@@ -56,7 +56,7 @@ export default function SolutionDetailHero({
   title = "Align every goal with the\nbigger picture.",
   description = "Connect organizational objectives with team priorities and individual contributions. Claripa helps you create aligned goals, track performance and identify gaps before they impact business outcomes.",
   talkText = "BOOK A DEMO",
-  talkHref = "/contact-us",
+  talkHref = "/book-a-demo",
   overviewText = "WATCH OVERVIEW",
   overviewHref = "#the-solution",
   dashboard = defaultDashboard,

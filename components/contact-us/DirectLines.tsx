@@ -66,7 +66,7 @@ export default function DirectLines({
 }: DirectLinesProps) {
   return (
     <section className="py-12 sm:py-16 md:py-20 lg:py-24 bg-[#F7F6F3]">
-      <div className="container mx-auto px-[5%]">
+      <div className="px-[5%]">
         {/* Section Header */}
         <div className="mb-8 md:mb-10 flex flex-col items-center text-center lg:items-start lg:text-left">
           <div className="flex items-center justify-center lg:justify-start gap-2 mb-2.5 sm:mb-3">

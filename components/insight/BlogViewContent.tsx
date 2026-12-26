@@ -523,7 +523,7 @@ export default function BlogViewContent({ blog }: BlogViewContentProps) {
                   className="font-sora text-xs sm:text-[13.5px] text-white/95 leading-[1.55] mb-6"
                 />
                 <Link
-                  href={blog.ctaCard?.buttonHref || "/contact-us"}
+                  href={blog.ctaCard?.buttonHref || "/book-a-demo"}
                   className="w-full inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-full bg-white text-[#F06A25] font-mono text-xs sm:text-[13px] font-bold uppercase tracking-wider shadow-xs hover:bg-orange-50 transition-all cursor-pointer"
                 >
                   <span>{blog.ctaCard?.buttonText || "BOOK A DISCOVERY CALL"}</span>

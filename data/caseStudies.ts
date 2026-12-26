@@ -27,7 +27,7 @@ export const allCaseStudies: BlogPost[] = [
       description:
         "Discover how Claripa unifies performance signals and predicts flight risk before it impacts your bottom line.",
       buttonText: "BOOK A DISCOVERY CALL",
-      buttonHref: "/contact-us",
+      buttonHref: "/book-a-demo",
     },
     sections: [
       {
@@ -175,7 +175,7 @@ export const allCaseStudies: BlogPost[] = [
   //     description:
   //       "Discover how Claripa unifies performance signals and predicts flight risk before it impacts your bottom line.",
   //     buttonText: "BOOK A DISCOVERY CALL",
-  //     buttonHref: "/contact-us",
+  //     buttonHref: "/book-a-demo",
   //   },
   //   sections: [
   //     {
@@ -305,7 +305,7 @@ export const allCaseStudies: BlogPost[] = [
       description:
         "Discover how Claripa unifies performance signals and predicts flight risk before it impacts your bottom line.",
       buttonText: "BOOK A DISCOVERY CALL",
-      buttonHref: "/contact-us",
+      buttonHref: "/book-a-demo",
     },
     sections: [
       {

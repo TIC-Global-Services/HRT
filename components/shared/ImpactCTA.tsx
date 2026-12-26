@@ -15,7 +15,7 @@ export default function ImpactCTA({
   title = "Make Your Next Move.",
   description = "Book a personalised walkthrough and see what Claripa sees in your organisation.",
   buttonText = "Book a Demo",
-  buttonHref = "/contact-us",
+  buttonHref = "/book-a-demo",
 }: ImpactCTAProps) {
   return (
     <section className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 my-9 md:my-14 p-7 md:p-11 rounded-[22px] bg-surface-cream">
