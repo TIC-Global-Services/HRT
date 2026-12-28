@@ -74,9 +74,9 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col font-sans text-foreground selection:bg-[#FED7AA] selection:text-[#9A3412]">
         <SmoothScroller>
           <Navabar />
+          <CookieConsentBanner />
           <main className="flex-1 w-full max-w-full min-w-0">{children}</main>
           <Footer />
-          <CookieConsentBanner />
         </SmoothScroller>
       </body>
     </html>

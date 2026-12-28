@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useSyncExternalStore } from "react";
+import React, { useEffect, useRef, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform, type MotionValue } from "motion/react";
 import { Check } from "lucide-react";
@@ -136,7 +136,7 @@ export interface SolutionFinderProps {
   solutions?: SolutionItem[];
 }
 
-// Pinning needs a wide, tall enough screen and motion allowed. Otherwise the cards are a plain list.
+// The fixed-height deck needs a wide, tall screen and motion allowed.
 const PIN_QUERY =
   "(min-width: 1180px) and (min-height: 720px) and (prefers-reduced-motion: no-preference)";
 
@@ -157,17 +157,17 @@ function SolutionCard({
 }) {
   return (
     <article
-      className={`grid overflow-hidden rounded-[24px] sm:rounded-[30px] bg-white border border-[#EAE8E3] shadow-[0_-8px_30px_rgba(0,46,64,0.08)] ${
-        pinned ? "h-full grid-cols-[1.7fr_1fr] grid-rows-[minmax(0,1fr)]" : "md:grid-cols-[1.35fr_1fr]"
+      className={`grid h-full rounded-[24px] sm:rounded-[30px] bg-white border border-[#EAE8E3] shadow-[0_-8px_30px_rgba(0,46,64,0.08)] ${
+        pinned ? "overflow-hidden grid-cols-[1.7fr_1fr] grid-rows-[minmax(0,1fr)]" : "max-md:grid-rows-[auto_1fr] md:grid-cols-[1.35fr_1fr] max-[375px]:[--card-padding:1rem] max-[375px]:[--card-image-height:162px]"
       }`}
     >
       <div
-        className={`flex flex-col justify-center ${pinned ? "px-10 py-3" : "p-6 sm:p-9"}`}
+        className={`flex flex-col ${pinned ? "justify-center px-10 py-3" : "p-6 sm:p-9 md:justify-center motion-safe:max-sm:p-[var(--card-padding,1.25rem)] motion-safe:sm:max-md:p-7"}`}
       >
         <p className="font-geist-mono text-xs sm:text-sm font-semibold tracking-wider text-brand-orange uppercase">
           {String(index + 1).padStart(2, "0")} · {solution.kicker}
         </p>
-        <h3 className="mt-2 font-sora text-[22px] sm:text-[28px] font-normal tracking-[-0.03em] leading-[1.18] text-[#254F5F]">
+        <h3 className="mt-2 font-sora text-[22px] max-[375px]:text-xl sm:text-[28px] font-normal tracking-[-0.03em] leading-[1.18] text-[#254F5F]">
           {solution.title}
         </h3>
         <p className="mt-2 font-sans text-sm sm:text-base leading-[1.4] text-[#62737A]">
@@ -194,7 +194,7 @@ function SolutionCard({
         </ul>
 
         {solution.outcome && (
-          <p className="mt-3 rounded-xl bg-[#FFF4EB] border border-[#FCE1CB] px-4 py-2.5 font-sans text-sm leading-snug text-[#374B54]">
+          <p className="hidden md:block mt-3 rounded-xl bg-[#FFF4EB] border border-[#FCE1CB] px-4 py-2.5 font-sans text-sm leading-snug text-[#374B54]">
             <span className="font-semibold text-brand-orange">Outcome: </span>
             {solution.outcome}
           </p>
@@ -202,7 +202,7 @@ function SolutionCard({
       </div>
 
       <div
-        className={`relative overflow-hidden bg-[#E9EEF0] ${pinned ? "m-3 rounded-[20px]" : "h-36 sm:h-64 md:h-auto order-first md:order-last"}`}
+        className={`relative overflow-hidden bg-[#E9EEF0] ${pinned ? "m-3 rounded-[20px]" : "h-36 sm:h-64 md:h-auto motion-safe:max-sm:h-[var(--card-image-height,186px)] motion-safe:sm:max-md:h-[250px] order-first md:order-last rounded-t-[23px] sm:rounded-t-[29px] md:rounded-tl-none md:rounded-br-[29px]"}`}
       >
         <Image
           src={solution.imageSrc}
@@ -303,11 +303,28 @@ export default function SolutionFinder({
   description = "Six steps, from understanding your business to improving performance cycle after cycle.",
   solutions = defaultSolutions,
 }: SolutionFinderProps) {
+  const flowDeckRef = useRef<HTMLOListElement>(null);
   const pinned = useSyncExternalStore(
     subscribeToPinQuery,
     () => window.matchMedia(PIN_QUERY).matches,
     () => false,
   );
+
+  useEffect(() => {
+    const deck = flowDeckRef.current;
+    if (!deck) return;
+
+    // Let tall cards scroll into view before they stick behind the next card.
+    const observer = new ResizeObserver((entries) => {
+      for (const { target, borderBoxSize } of entries) {
+        const card = target as HTMLElement;
+        const height = borderBoxSize?.[0]?.blockSize ?? card.offsetHeight;
+        card.style.setProperty("--stack-card-height", `${height}px`);
+      }
+    });
+    for (const card of deck.children) observer.observe(card, { box: "border-box" });
+    return () => observer.disconnect();
+  }, [pinned, solutions]);
 
   const header = (
     <div className="flex flex-col items-center text-center max-w-6xl mx-auto shrink-0">
@@ -338,9 +355,18 @@ export default function SolutionFinder({
       ) : (
         <div className="py-16 sm:py-20 px-[5%]">
           {header}
-          <ol className="mt-10 flex flex-col gap-6 sm:gap-8 w-full max-w-[1080px] mx-auto">
+          <ol
+            ref={flowDeckRef}
+            className="isolate mt-10 grid auto-rows-fr gap-6 sm:gap-8 motion-safe:max-lg:gap-12 w-full max-w-[1080px] mx-auto [--stack-nav:68px] sm:[--stack-nav:72px]"
+          >
             {solutions.map((solution, index) => (
-              <li key={solution.title}>
+              <li
+                key={solution.title}
+                className="motion-safe:max-lg:sticky max-[375px]:[--stack-card-inset:4px]"
+                style={{
+                  top: `min(calc(var(--stack-nav) + 8px + ${index} * var(--stack-card-inset, 6px)), calc(100svh - var(--stack-card-height, 0px) - 16px - ${solutions.length - 1 - index} * var(--stack-card-inset, 6px)))`,
+                }}
+              >
                 <SolutionCard solution={solution} index={index} />
               </li>
             ))}
