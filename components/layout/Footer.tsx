@@ -356,7 +356,7 @@ const Footer: React.FC = () => {
                     href="/insight"
                     className="text-white/90 hover:text-white transition-colors"
                   >
-                    Case Studies
+                    Use Cases
                   </Link>
                 </li>
                 {/* <li>

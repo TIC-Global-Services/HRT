@@ -11,7 +11,7 @@ import WhereWeAre from "@/components/about-us/WhereWeAre";
 
 export const metadata = {
   title: "About Us",
-  description: "Learn about the mission, leadership, and team behind Claripa AI.",
+  description: "Learn about the mission, leadership, and team behind Claripa.",
 };
 
 export default function AboutUsPage() {

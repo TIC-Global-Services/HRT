@@ -18,112 +18,33 @@ export interface InsightCardItem {
   ctaText: string;
 }
 
-// Map real featured blogs and case studies from data datasets
-const blog1 = allBlogs.find((b) => b.slug === "hidden-cost-employee-disengagement") || allBlogs[0];
-const blog2 = allBlogs.find((b) => b.slug === "rethinking-performance-management-ai-era") || allBlogs[1];
-const blog3 = allBlogs.find((b) => b.slug === "onboarding-reimagined-predictive-assimilation") || allBlogs[2];
+const useCaseCards: InsightCardItem[] = allCaseStudies.map((useCase) => ({
+  id: useCase.id,
+  date: useCase.date,
+  category: useCase.category,
+  title: useCase.title,
+  href: `/insight/${useCase.slug}`,
+  imageSrc: useCase.image,
+  ctaText: "READ THE FULL USE CASE",
+}));
 
-const case1 = allCaseStudies.find((c) => c.slug === "software-services-firm-attrition-transformation") || allCaseStudies[0];
-const case2 = allCaseStudies.find((c) => c.slug === "semiconductor-design-center-engineering-ramp-up") || allCaseStudies[1];
-const case3 = allCaseStudies.find((c) => c.slug === "automotive-gcc-india-performance-visibility") || allCaseStudies[2];
-
-// Paired slides for Desktop: each slide contains 1 featured blog and 1 featured case study
-export const insightSlides: InsightCardItem[][] = [
-  // Slide 1: Attrition & Disengagement
-  [
+export const insightSlides: InsightCardItem[][] = useCaseCards.map((useCase, index) => {
+  const blog = allBlogs[index];
+  return [
     {
-      id: blog1.id,
-      date: blog1.date,
+      id: blog.id,
+      date: blog.date,
       category: "BLOG POST",
-      title: blog1.title,
-      href: `/insight/${blog1.slug}`,
-      imageSrc: blog1.image,
+      title: blog.title,
+      href: `/insight/${blog.slug}`,
+      imageSrc: blog.image,
       ctaText: "READ THE FULL ARTICLE",
     },
-    {
-      id: case1.id,
-      date: case1.date,
-      category: "CASE STUDY",
-      title: case1.title,
-      href: `/insight/${case1.slug}`,
-      imageSrc: case1.image,
-      ctaText: "READ THE FULL CASE STUDY",
-    },
-  ],
-  // Slide 2: AI & Performance Management
-  [
-    {
-      id: blog2.id,
-      date: blog2.date,
-      category: "BLOG POST",
-      title: blog2.title,
-      href: `/insight/${blog2.slug}`,
-      imageSrc: blog2.image,
-      ctaText: "READ THE FULL ARTICLE",
-    },
-    {
-      id: case3.id,
-      date: case3.date,
-      category: "CASE STUDY",
-      title: case3.title,
-      href: `/insight/${case3.slug}`,
-      imageSrc: case3.image,
-      ctaText: "READ THE FULL CASE STUDY",
-    },
-  ],
-  // Slide 3: Onboarding & Engineering Acceleration
-  [
-    {
-      id: blog3.id,
-      date: blog3.date,
-      category: "BLOG POST",
-      title: blog3.title,
-      href: `/insight/${blog3.slug}`,
-      imageSrc: blog3.image,
-      ctaText: "READ THE FULL ARTICLE",
-    },
-    {
-      id: case2.id,
-      date: case2.date,
-      category: "CASE STUDY",
-      title: case2.title,
-      href: `/insight/${case2.slug}`,
-      imageSrc: case2.image,
-      ctaText: "READ THE FULL CASE STUDY",
-    },
-  ],
-];
+    useCase,
+  ];
+});
 
-// 3 Mobile Cards matching exact visual specifications
-export const mobileInsightCards: InsightCardItem[] = [
-  {
-    id: case3.id,
-    date: "APR 22, 2025",
-    category: "CASE STUDY",
-    title: "GCC Performance Across Engineering",
-    href: `/insight/${case3.slug}`,
-    imageSrc: case2.image,
-    ctaText: "READ THE FULL CASE STUDY",
-  },
-  {
-    id: case2.id,
-    date: case2.date,
-    category: "CASE STUDY",
-    title: "How a Semiconductor Design Center Accelerated Engineering Ramp-Up",
-    href: `/insight/${case2.slug}`,
-    imageSrc: case2.image,
-    ctaText: "READ THE FULL CASE STUDY",
-  },
-  {
-    id: case1.id,
-    date: case1.date,
-    category: "CASE STUDY",
-    title: "Software Services Firm Attrition Transformation Story",
-    href: `/insight/${case1.slug}`,
-    imageSrc: case1.image,
-    ctaText: "READ THE FULL CASE STUDY",
-  },
-];
+export const mobileInsightCards: InsightCardItem[] = useCaseCards;
 
 // Flat list for any consumer expecting insightsData
 export const insightsData: InsightCardItem[] = insightSlides.flat();

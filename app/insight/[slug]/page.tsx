@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: blog.title,
       description: blog.subtitle,
       url: `https://claripa.ai/insight/${blog.slug}`,
-      siteName: "Claripa AI",
+      siteName: "Claripa",
       images: [
         {
           url: blog.image,

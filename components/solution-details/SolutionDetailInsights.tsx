@@ -123,7 +123,7 @@ export default function SolutionDetailInsights({
                           className="font-sora text-white text-2xl sm:text-[28px] font-normal leading-snug tracking-tight mb-4 group-hover:text-[#F8780C] transition-colors"
                         />
                         <span className="inline-flex items-center gap-1.5 font-geist-mono text-xs uppercase tracking-wider text-white/95 group-hover:text-white transition-colors font-medium">
-                          READ THE FULL CASE STUDY <ArrowUpRight size={15} />
+                          READ THE FULL USE CASE <ArrowUpRight size={15} />
                         </span>
                       </div>
                     </Link>

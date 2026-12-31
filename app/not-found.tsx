@@ -3,7 +3,7 @@ import { Home, Compass } from "lucide-react";
 import { BreadcrumbBadge } from "@/components/ui/Breadcrumb";
 
 export const metadata = {
-  title: "404 - Page Not Found | Claripa AI",
+  title: "404 - Page Not Found | Claripa",
   description: "The page you are looking for could not be found.",
 };
 

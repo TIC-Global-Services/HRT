@@ -68,7 +68,7 @@ export const BreadcrumbBadge: React.FC<{
 };
 
 /**
- * 2. Top Announcement Bar (e.g. "New | Claripa AI: The future of people decisions is here ↗")
+ * 2. Top Announcement Bar (e.g. "New | Claripa: The future of people decisions is here ↗")
  */
 export const AnnouncementBar: React.FC<{
   badgeText?: string;
@@ -78,7 +78,7 @@ export const AnnouncementBar: React.FC<{
   onClick?: () => void;
 }> = ({
   badgeText = "New",
-  text = "Claripa AI: The future of people decisions is here",
+  text = "Claripa: The future of people decisions is here",
   href = "/platform",
   className = "",
   onClick,

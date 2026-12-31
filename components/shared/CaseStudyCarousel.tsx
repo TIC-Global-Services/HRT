@@ -49,7 +49,7 @@ export interface CaseStudyCarouselProps {
   /** Auto-advance interval in ms (pauses on hover) */
   autoAdvanceMs?: number;
 
-  /** Aria label prefix for pagination dots, e.g. "Go to case study" */
+  /** Aria label prefix for pagination dots, e.g. "Go to use case" */
   dotAriaLabelPrefix?: string;
 }
 
@@ -62,12 +62,12 @@ export default function CaseStudyCarousel({
   description,
   ctaLabel,
   ctaHref,
-  cardLinkLabel = "READ THE FULL CASE STUDY",
+  cardLinkLabel = "READ THE FULL USE CASE",
   sectionId,
   ariaLabel,
   className,
   autoAdvanceMs = 6000,
-  dotAriaLabelPrefix = "Go to case study",
+  dotAriaLabelPrefix = "Go to use case",
 }: CaseStudyCarouselProps) {
   const [currentIndex, setCurrentIndex] = useState<number>(0);
   const [isPaused, setIsPaused] = useState<boolean>(false);

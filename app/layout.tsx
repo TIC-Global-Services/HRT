@@ -24,8 +24,8 @@ const sora = Sora({
 
 export const metadata: Metadata = {
   title: {
-    default: "Claripa AI | The Future of People Decisions",
-    template: "%s | Claripa AI",
+    default: "Claripa | The Future of People Decisions",
+    template: "%s | Claripa",
   },
   description:
     "Claripa connects workforce data, performance signals and AI-powered intelligence to help HR leaders see what matters, understand what's next and act with confidence.",
@@ -37,20 +37,20 @@ export const metadata: Metadata = {
     "Employee Retention",
     "Performance Signals",
   ],
-  authors: [{ name: "Claripa AI" }],
+  authors: [{ name: "Claripa" }],
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://claripa.ai"),
   openGraph: {
-    title: "Claripa AI | The Future of People Decisions",
+    title: "Claripa | The Future of People Decisions",
     description:
       "Claripa connects workforce data, performance signals and AI-powered intelligence to help HR leaders see what matters.",
     url: "https://claripa.ai",
-    siteName: "Claripa AI",
+    siteName: "Claripa",
     locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Claripa AI | The Future of People Decisions",
+    title: "Claripa | The Future of People Decisions",
     description:
       "Claripa connects workforce data, performance signals and AI-powered intelligence to help HR leaders see what matters.",
   },

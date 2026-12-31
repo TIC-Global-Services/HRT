@@ -2,415 +2,256 @@ import type { BlogPost } from "./blogs";
 
 export const allCaseStudies: BlogPost[] = [
   {
-    id: "case-study-1",
-    slug: "software-services-firm-attrition-transformation",
-    blogNumber: 1,
-    title: "How a 350-person software firm reduce attrition in 12 months",
-    subtitle:
-      "For this mid-sized software services firm, losing engineers with 3-5 years of tenure had become the organization's most persistent and most costly  people problem.",
-    category: "CASE STUDY",
-    topic: "Services",
-    isFeatured: true,
-    date: "MARCH 12, 2026",
-    readTime: "5 min read",
-    author: {
-      name: "Claripa Customer Intelligence",
-      role: "Enterprise Delivery & Workforce Strategy",
-      avatar: "/team.jpg",
+    "id": "use-case-1",
+    "slug": "software-services-firm-attrition-transformation",
+    "blogNumber": 1,
+    "title": "How a growing software firm can keep its experienced engineers",
+    "subtitle": "Picture a software services firm of about 350 people. Its engineers with three to five years of experience know the clients, the code and the history behind both. When one of them leaves, the team loses far more than a pair of hands.",
+    "category": "USE CASE",
+    "topic": "Services",
+    "isFeatured": true,
+    "date": "MARCH 12, 2026",
+    "readTime": "5 min read",
+    "author": {
+      "name": "Claripa",
+      "role": "Performance Management",
+      "avatar": "/team.jpg"
     },
-    image: "/case-study-1.png",
-    coverImageAlt:
-      "Software services leadership and engineering team collaborating in a modern office",
-    ctaCard: {
-      eyebrow: "WORKFORCE INTELLIGENCE",
-      title: "See where your workforce stands today",
-      description:
-        "Discover how Claripa unifies performance signals and predicts flight risk before it impacts your bottom line.",
-      buttonText: "BOOK A DISCOVERY CALL",
-      buttonHref: "/book-a-demo",
+    "image": "/case-study-1.png",
+    "coverImageAlt": "Software services leadership and engineering team collaborating in a modern office",
+    "ctaCard": {
+      "eyebrow": "USE CASE",
+      "title": "Want to hear concerns before the exit interview?",
+      "description": "This use case is an illustrative scenario. It shows how Claripa can be used and does not describe a specific client or its results.",
+      "buttonText": "Book a demo",
+      "buttonHref": "/book-a-demo"
     },
-    sections: [
+    "sections": [
       {
-        id: "overview",
-        title: "Overview",
-        blocks: [
+        "id": "the-situation",
+        "title": "The situation",
+        "blocks": [
           {
-            type: "paragraph",
-            text: "For this mid-sized software services firm, losing engineers with 3-5 years of tenure had become the organization's most persistent and most costly  people problem.",
+            "type": "paragraph",
+            "text": "Picture a software services firm of about 350 people. Its engineers with three to five years of experience know the clients, the code and the history behind both. When one of them leaves, the team loses far more than a pair of hands."
           },
           {
-            type: "paragraph",
-            text: "These engineers owned client relationships, understood the codebases deeply and carried the institutional knowledge. Their departures went beyond backfilling roles - teams were stretched, project timelines slipped and client trust often had to be rebuilt",
-          },
-          {
-            type: "paragraph",
-            text: "What made the situation harder was the lack of early visibility.",
-          },
-          {
-            type: "paragraph",
-            text: "Exit conversations consistently pointed to familiar themes- limited growth visibility, feeling undervalued, better opportunities. But by the time these insights surfaced, the decision to leave had already been made.",
-          },
-          {
-            type: "paragraph",
-            text: "The signals had existed much earlier.",
-          },
-          {
-            type: "paragraph",
-            text: "The organization simply had no way to read them in time.",
-          },
-        ],
+            "type": "paragraph",
+            "text": "Leadership usually hears the real reasons in the exit interview. By then, the decision has been made."
+          }
+        ]
       },
       {
-        id: "the-challenge",
-        title: "The Challenge",
-        blocks: [
+        "id": "the-challenge",
+        "title": "The challenge",
+        "blocks": [
           {
-            type: "bullet-list",
-            items: [
-              "Flight risk was invisible; there was no way to identify who was disengaging before they decided to leave",
-              "Team health was a black box; managers relied on informal cues that were inconsistent and often too late",
-              "Performance conversations happened too infrequently; high-potential employees stagnated and the window for intervention closed without anyone noticing",
-            ],
-          },
-        ],
+            "type": "bullet-list",
+            "items": [
+              "Concerns surface late. There is no regular point at which an engineer’s frustration or stalled growth becomes visible.",
+              "Conversations are too far apart. Performance and career discussions happen once or twice a year, around the review cycle.",
+              "Team health is hard to see. HR and leadership rely on anecdotes to know which teams need support."
+            ]
+          }
+        ]
       },
       {
-        id: "the-Claripa-engagement",
-        title: "The Claripa Engagement",
-        blocks: [
+        "id": "how-claripa-can-help",
+        "title": "How Claripa can help",
+        "blocks": [
           {
-            type: "paragraph",
-            text: "Claripa's intelligence modules were deployed with a focused lens on the 3–5 year engineer cohort  (the population driving the attrition pattern). Within 60 days, the platform identified 20+ engineers showing early signs of risk, despite being seen as stable contributors.",
+            "type": "paragraph",
+            "text": "For managers: a steady rhythm of conversations. Goals, progress updates and feedback sit in one place, with reminders that keep check-ins on schedule. Managers walk in knowing what has moved and what needs discussing."
           },
           {
-            type: "paragraph",
-            text: "None had raised concerns formally. Without intervention, most would have remained invisible until resignation.",
+            "type": "paragraph",
+            "text": "For engineers: a clear view of where they stand. Each engineer can see how their goals connect to the team’s and the firm’s. Feedback arrives through the year, so growth conversations don’t wait for the annual review."
           },
           {
-            type: "paragraph",
-            text: "For each individual, the right person received the right prompt at the right time - not a report, not a dashboard, but something actionable.",
-          },
-          {
-            type: "comparison-table",
-            table: {
-              headers: ["Stakeholder", "Actionable Intelligence Delivered"],
-              rows: [
-                [
-                  "Managers",
-                  "Received timely alerts and guided prompts to initiate meaningful conversations before risk escalated",
-                ],
-                [
-                  "HR",
-                  "Received prioritized intervention signals across compensation, development dimensions",
-                ],
-                [
-                  "Employees",
-                  "Received personalized development visibility and internal growth pathways (many seeing this for the first time in their tenure)",
-                ],
-              ],
-            },
-          },
-        ],
+            "type": "paragraph",
+            "text": "For HR and leadership: a view across teams. Dashboards show where check-ins are happening, where goals have stalled and where a manager may need support. HR can start a conversation while there is still time to change the outcome."
+          }
+        ]
       },
       {
-        id: "what-changed",
-        title: "WHAT CHANGED",
-        blocks: [
+        "id": "what-it-could-look-like-in-practice",
+        "title": "What it could look like in practice",
+        "blocks": [
           {
-            type: "bullet-list",
-            items: [
-              "Voluntary attrition in the 3–5 year cohort fell significantly (by 34%), the most significant improvement the organization had recorded",
-              "Average time between meaningful performance conversations dropped from 6 months to under 3 weeks",
-              "Compensation gaps were addressed proactively for multiple individuals, before any of them had initiated external conversations",
-            ],
-          },
-          {
-            type: "quote",
-            quote: {
-              text: "We went from finding out at the exit interview to finding out months earlier- when we could still do something about it. That shift alone changed everything.",
-              author: "DIRECTOR, OPERATIONS",
-            },
-          },
-          {
-            type: "paragraph",
-            text: "Attrition in experienced talent cohorts is rarely sudden. The signals are present long before a resignation arrives, that goes unaddressed. The difference between losing your best people and keeping them is often not a policy or a pay revision. It is the intelligence to see what's happening early enough to act.",
-          },
-        ],
+            "type": "bullet-list",
+            "items": [
+              "An engineer’s goal progress slows and two check-ins are missed.",
+              "The manager sees this on the dashboard and sets up a conversation.",
+              "The engineer shares that the role has stopped stretching them.",
+              "The manager and HR agree a new project and a development goal.",
+              "Progress is reviewed at the next check-in, not at year end."
+            ]
+          }
+        ]
       },
       {
-        id: "ready-to-see-what-Claripa-surfaces-in-your-organization",
-        title: "Ready to see what Claripa surfaces in your organization?",
-        blocks: [
+        "id": "what-to-measure",
+        "title": "What to measure",
+        "blocks": [
           {
-            type: "paragraph",
-            text: "Speak with Our Team",
-          },
-        ],
+            "type": "bullet-list",
+            "items": [
+              "Voluntary attrition among engineers with three to five years of experience",
+              "Average time between meaningful performance conversations",
+              "Share of planned check-ins completed",
+              "Share of engineers with an active development goal"
+            ]
+          }
+        ]
       },
-    ],
+      {
+        "id": "where-to-start",
+        "title": "Where to start",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Claripa Guided suits firms that already have a performance process and need a platform to run it. If the process itself needs a rethink, Claripa Transform adds consulting and a performance blueprint."
+          }
+        ]
+      },
+      {
+        "id": "about-this-use-case",
+        "title": "About this use case",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "This use case is an illustrative scenario. It shows how Claripa can be used and does not describe a specific client or its results."
+          }
+        ]
+      }
+    ]
   },
-  // {
-  //   id: "case-study-2",
-  //   slug: "semiconductor-design-center-engineering-ramp-up",
-  //   blogNumber: 2,
-  //   title: "How a Semiconductor Design Center Accelerated Engineering Ramp-Up",
-  //   subtitle:
-  //     "A semiconductor design center was scaling rapidly, hiring 60+ specialized engineers over an 18-month period across design, verification and embedded systems roles.",
-  //   category: "CASE STUDY",
-  //   topic: "Semiconductor Engineering Center",
-  //   isFeatured: true,
-  //   date: "MARCH 04, 2026",
-  //   readTime: "5 min read",
-  //   author: {
-  //     name: "Claripa Customer Intelligence",
-  //     role: "Enterprise Delivery & Workforce Strategy",
-  //     avatar: "/team.jpg",
-  //   },
-  //   image: "/case-study-2.png",
-  //   coverImageAlt:
-  //     "Engineer holding a semiconductor processor above an engineering test board",
-  //   ctaCard: {
-  //     eyebrow: "WORKFORCE INTELLIGENCE",
-  //     title: "See where your workforce stands today",
-  //     description:
-  //       "Discover how Claripa unifies performance signals and predicts flight risk before it impacts your bottom line.",
-  //     buttonText: "BOOK A DISCOVERY CALL",
-  //     buttonHref: "/book-a-demo",
-  //   },
-  //   sections: [
-  //     {
-  //       id: "overview",
-  //       title: "Overview",
-  //       blocks: [
-  //         {
-  //           type: "paragraph",
-  //           text: "A semiconductor design center was scaling rapidly, hiring 60+ specialized engineers over an 18-month period across design, verification and embedded systems roles.",
-  //         },
-  //         {
-  //           type: "paragraph",
-  //           text: "While hiring velocity increased, leadership noticed that new hires were taking longer than expected to contribute meaningfully to the engineering programs. The ramp-up cycle often extended, with significant variation across teams. Also, early attrition within the first year was higher than expected, exceeding industry benchmarks for similar talent profiles.",
-  //         },
-  //         {
-  //           type: "paragraph",
-  //           text: "Post-exit feedback consistently pointed to the same root causes- poor onboarding structure and unclear early role expectations.",
-  //         },
-  //       ],
-  //     },
-  //     {
-  //       id: "the-challenge",
-  //       title: "The Challenge",
-  //       blocks: [
-  //         {
-  //           type: "paragraph",
-  //           text: "Onboarding for engineering hires was largely informal, driven by checklist, peer support and individual manager practices.",
-  //         },
-  //         {
-  //           type: "paragraph",
-  //           text: "This led to:",
-  //         },
-  //         {
-  //           type: "bullet-list",
-  //           items: [
-  //             "Inconsistent onboarding experiences across teams",
-  //             "Limited visibility into early-stage progress and engagement",
-  //             "Delayed identification of integration gaps and disengagement signals",
-  //           ],
-  //         },
-  //         {
-  //           type: "paragraph",
-  //           text: "By the time issues surfaced, both productivity delays and attrition risks had already materialized.",
-  //         },
-  //       ],
-  //     },
-  //     {
-  //       id: "Claripa-engagement",
-  //       title: "Claripa Engagement",
-  //       blocks: [
-  //         {
-  //           type: "paragraph",
-  //           text: "Working closely with HR and engineering leadership, Claripa established a structured visibility layer across the onboarding journey, giving the organization a consistent, real-time view of how new hires were progressing across teams.",
-  //         },
-  //         {
-  //           type: "paragraph",
-  //           text: "Early integration signals were surfaced well before they would have appeared through traditional channels. Within the first two to three weeks of each new hire's start date, the platform was already identifying who was integrating on track and who was showing early friction based on behavioral signals, not purely on surveys.",
-  //         },
-  //         {
-  //           type: "paragraph",
-  //           text: "The right conversations happened earlier. Role clarity gaps were addressed before they became disengagement. Managers had specific, timely context rather than generic reminders. HR had a cohort-level view of assimilation health for the first time.",
-  //         },
-  //       ],
-  //     },
-  //     {
-  //       id: "what-changed",
-  //       title: "What Changed",
-  //       blocks: [
-  //         {
-  //           type: "bullet-list",
-  //           items: [
-  //             "New hire attrition in the first 6 months fell by 28%",
-  //             "Time-to-meaningful-contribution dropped by 40% (from ~5–6 months to under 3.5)",
-  //             "3× increase in structured early check-in frequency",
-  //           ],
-  //         },
-  //         {
-  //           type: "paragraph",
-  //           text: "For the first time, the quality of a new hire's onboarding experience was consistent across teams regardless of which manager a new hire reported to.",
-  //         },
-  //         {
-  //           type: "paragraph",
-  //           text: "In a market where specialized engineering talent is scarce and costly to replace, that consistency became a measurable business advantage.",
-  //         },
-  //       ],
-  //     },
-  //     {
-  //       id: "explore-onboarding-intelligence-with-Claripa",
-  //       title: "Explore Onboarding Intelligence with Claripa",
-  //       blocks: [
-  //         {
-  //           type: "paragraph",
-  //           text: "If your organization is scaling hiring but struggling with ramp-up consistency or early attrition, we'd be glad to show you what this could look like in your context.",
-  //         },
-  //         {
-  //           type: "paragraph",
-  //           text: "Speak With Our Team",
-  //         },
-  //       ],
-  //     },
-  //   ],
-  // },
   {
-    id: "case-study-3",
-    slug: "automotive-gcc-india-performance-visibility",
-    blogNumber: 3,
-    title:
-      "How an automotive GCC got clear sight of performance across engineering programs",
-    subtitle:
-      "An Indian Automotive GCC supported multiple global engineering programs across software, electronics and digital engineering teams.",
-    category: "CASE STUDY",
-    topic: "Automotive GCC",
-    isFeatured: true,
-    date: "FEBRUARY 24, 2026",
-    readTime: "6 min read",
-    author: {
-      name: "Claripa Customer Intelligence",
-      role: "Enterprise Delivery & Workforce Strategy",
-      avatar: "/team.jpg",
+    "id": "use-case-2",
+    "slug": "automotive-gcc-india-performance-visibility",
+    "blogNumber": 2,
+    "title": "How an automotive GCC can see performance clearly across engineering programs",
+    "subtitle": "Picture an automotive Global Capability Center in India. Its software, electronics and digital engineering teams support vehicle programs around the world. Each team depends on the others to deliver.",
+    "category": "USE CASE",
+    "topic": "Automotive GCC",
+    "isFeatured": true,
+    "date": "FEBRUARY 24, 2026",
+    "readTime": "5 min read",
+    "author": {
+      "name": "Claripa",
+      "role": "Performance Management",
+      "avatar": "/team.jpg"
     },
-    image: "/case-study-3.png",
-    coverImageAlt:
-      "Engineering leaders aligning global program priorities and performance metrics on a team board",
-    ctaCard: {
-      eyebrow: "WORKFORCE INTELLIGENCE",
-      title: "See where your workforce stands today",
-      description:
-        "Discover how Claripa unifies performance signals and predicts flight risk before it impacts your bottom line.",
-      buttonText: "BOOK A DISCOVERY CALL",
-      buttonHref: "/book-a-demo",
+    "image": "/case-study-3.png",
+    "coverImageAlt": "Engineering leaders aligning global program priorities and performance metrics on a team board",
+    "ctaCard": {
+      "eyebrow": "USE CASE",
+      "title": "Want a clearer view across your engineering programs?",
+      "description": "This use case is an illustrative scenario. It shows how Claripa can be used and does not describe a specific client or its results.",
+      "buttonText": "Book a demo",
+      "buttonHref": "/book-a-demo"
     },
-    sections: [
+    "sections": [
       {
-        id: "overview",
-        title: "Overview",
-        blocks: [
+        "id": "the-situation",
+        "title": "The situation",
+        "blocks": [
           {
-            type: "paragraph",
-            text: "An Indian Automotive GCC supported multiple global engineering programs across software, electronics and digital engineering teams.",
+            "type": "paragraph",
+            "text": "Picture an automotive Global Capability Center in India. Its software, electronics and digital engineering teams support vehicle programs around the world. Each team depends on the others to deliver."
           },
           {
-            type: "paragraph",
-            text: "The organization had strong talent and well-defined delivery expectations. However, its performance management approach had not evolved at the same pace. Performance conversations were largely periodic, driven by review cycles rather than ongoing alignment. While teams were delivering, there was limited visibility into how individual contributions were tracking against evolving business priorities.",
-          },
-          {
-            type: "paragraph",
-            text: "As the organization scaled, this gap became more visible. It began to impact both team alignment and individual engagement, with delayed recognition of high contributors and slower response to emerging performance shifts.",
-          },
-        ],
+            "type": "paragraph",
+            "text": "Performance, however, is still managed through an annual review. Program priorities can shift several times before anyone revisits a goal."
+          }
+        ]
       },
       {
-        id: "the-challenge",
-        title: "The Challenge",
-        blocks: [
+        "id": "the-challenge",
+        "title": "The challenge",
+        "blocks": [
           {
-            type: "paragraph",
-            text: "Performance was being managed, but not continuously understood, and with no unified view, limiting visibility into how performance was evolving.",
-          },
-          {
-            type: "paragraph",
-            text: "This resulted in-",
-          },
-          {
-            type: "bullet-list",
-            items: [
-              "Fragmented Goal Alignment: Organizational priorities did not consistently translate into team and individual goals, leading to gaps in ownership",
-              "Periodic Performance Conversations: Performance conversations were anchored to review cycles, with limited structured feedback or course correction in between",
-              "Limited Visibility into Performance Trends: There was no clear, ongoing view of progress, making early signs of misalignment or stagnation hard to identify",
-              "Reactive Interventions: By the time performance gaps became visible, they had often already impacted delivery outcomes or team effectiveness",
-            ],
-          },
-        ],
+            "type": "bullet-list",
+            "items": [
+              "Goals are disconnected. Teams on the same program set goals separately, so priorities can pull in different directions.",
+              "Feedback is infrequent. Most performance conversations happen only in the formal review cycle.",
+              "Trends are hard to see. Leaders can’t easily tell which teams are progressing and which have stalled.",
+              "Action comes late. Gaps often come to light through an escalation or a missed milestone."
+            ]
+          }
+        ]
       },
       {
-        id: "the-Claripa-engagement",
-        title: "The Claripa Engagement",
-        blocks: [
+        "id": "how-claripa-can-help",
+        "title": "How Claripa can help",
+        "blocks": [
           {
-            type: "paragraph",
-            text: "Claripa first aligned the performance management foundation by bringing clarity to goal setting, OKRs and tracking mechanisms.",
+            "type": "paragraph",
+            "text": "Connect goals from the center to the individual. Goals cascade from the organisation to the team and then to each engineer. Teams on a shared program can see what they are working towards together."
           },
           {
-            type: "paragraph",
-            text: "Building on this, Performance Management Intelligence Module was deployed to create a continuous, real-time view of performance across teams. By analysing multiple workforce signals, the system surfaced patterns that would otherwise remain hidden.",
+            "type": "paragraph",
+            "text": "Keep performance moving between reviews. Progress updates, feedback and reminders make check-ins part of the working month. When a program priority changes, the goal can change with it."
           },
           {
-            type: "paragraph",
-            text: "This brought into focus-",
-          },
-          {
-            type: "bullet-list",
-            items: [
-              "Early signs of performance plateau in critical contributors",
-              "Where goal progression was slowing or deviating across teams",
-              "Misalignment between goals and role expectations",
-              "Uneven performance distribution across similar roles or teams",
-            ],
-          },
-          {
-            type: "paragraph",
-            text: "More importantly, these insights were not static dashboards, they translated into timely nudges, prompts and visibility cues embedded into the workflow for the key stakeholders (HR and managers), enabling faster, more informed decisions.",
-          },
-        ],
+            "type": "paragraph",
+            "text": "Give each role the view it needs. Employees see their own goals and feedback, while managers see their team’s progress. HR and leadership see patterns across teams and programs."
+          }
+        ]
       },
       {
-        id: "what-changed",
-        title: "WHAT CHANGED",
-        blocks: [
+        "id": "what-it-could-look-like-in-practice",
+        "title": "What it could look like in practice",
+        "blocks": [
           {
-            type: "paragraph",
-            text: "Within the first few months of implementation, the organization saw-",
-          },
-          {
-            type: "bullet-list",
-            items: [
-              "25-30% improvement in goal alignment across teams",
-              "2x increase in frequency of meaningful performance conversations",
-              "Significant reduction in performance-related escalations",
-              "Faster identification and resolution of performance gaps",
-            ],
-          },
-        ],
+            "type": "bullet-list",
+            "items": [
+              "A global program moves a software release forward.",
+              "The GCC lead updates the center’s goal, and the software and electronics teams adjust theirs.",
+              "Midway through the quarter, the dashboard shows progress slowing in one team.",
+              "The manager uses the next check-in to find the cause, a skills gap in testing.",
+              "The team gets support before the milestone is at risk."
+            ]
+          }
+        ]
       },
       {
-        id: "explore-performance-intelligence-with-Claripa",
-        title: "Explore Performance Intelligence with Claripa",
-        blocks: [
+        "id": "what-to-measure",
+        "title": "What to measure",
+        "blocks": [
           {
-            type: "paragraph",
-            text: "Speak with Our Team",
-          },
-        ],
+            "type": "bullet-list",
+            "items": [
+              "Share of team goals linked to a program or center goal",
+              "Number of performance conversations held outside the formal review",
+              "Time taken to identify and act on a performance gap",
+              "Number of performance-related escalations"
+            ]
+          }
+        ]
       },
-    ],
-  },
+      {
+        "id": "where-to-start",
+        "title": "Where to start",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "Claripa Transform suits centers that need to build or redesign their performance system, starting with the framework. Claripa Partner adds ongoing leadership advisory as the center grows."
+          }
+        ]
+      },
+      {
+        "id": "about-this-use-case",
+        "title": "About this use case",
+        "blocks": [
+          {
+            "type": "paragraph",
+            "text": "This use case is an illustrative scenario. It shows how Claripa can be used and does not describe a specific client or its results."
+          }
+        ]
+      }
+    ]
+  }
 ];
 
 export interface CaseStudyStat {
@@ -428,83 +269,11 @@ export interface CaseStudyItem {
   stats: CaseStudyStat[];
 }
 
-const caseStudyMetricsMap: Record<
-  string,
-  {
-    category: string;
-    stats: CaseStudyStat[];
-  }
-> = {
-  "software-services-firm-attrition-transformation": {
-    category: "SOFTWARE SERVICES",
-    stats: [
-      {
-        value: "34%",
-        label: "Reduction in voluntary attrition across 3–5 yr cohort",
-        highlighted: true,
-      },
-      {
-        value: "< 3 wks",
-        label: "Average time between meaningful performance check-ins",
-        highlighted: false,
-      },
-    ],
-  },
-  "semiconductor-design-center-engineering-ramp-up": {
-    category: "SEMICONDUCTOR ENGINEERING",
-    stats: [
-      {
-        value: "40%",
-        label: "Faster time to meaningful engineering contribution",
-        highlighted: true,
-      },
-      {
-        value: "28%",
-        label: "Reduction in first-six-month new-hire attrition",
-        highlighted: false,
-      },
-    ],
-  },
-  "automotive-gcc-india-performance-visibility": {
-    category: "AUTOMOTIVE GCC",
-    stats: [
-      {
-        value: "25–30%",
-        label: "Improvement in cross-team goal alignment",
-        highlighted: true,
-      },
-      {
-        value: "2×",
-        label: "Increase in frequency of meaningful performance conversations",
-        highlighted: false,
-      },
-    ],
-  },
-};
-
-export const caseStudiesData: CaseStudyItem[] = allCaseStudies.map((study) => {
-  const metrics = caseStudyMetricsMap[study.slug] || {
-    category: study.topic ? `${study.topic} · CASE STUDY` : study.category,
-    stats: [
-      {
-        value: study.statsHighlight?.value || "—",
-        label: study.statsHighlight?.label || "Measurable business outcome",
-        highlighted: true,
-      },
-      {
-        value: "100%",
-        label: "Visibility into team performance signals",
-        highlighted: false,
-      },
-    ],
-  };
-
-  return {
-    id: study.id,
-    category: metrics.category,
-    title: study.title,
-    href: `/insight/${study.slug}`,
-    imageSrc: study.image,
-    stats: metrics.stats,
-  };
-});
+export const caseStudiesData: CaseStudyItem[] = allCaseStudies.map((study) => ({
+  id: study.id,
+  category: `${study.topic} · USE CASE`,
+  title: study.title,
+  href: `/insight/${study.slug}`,
+  imageSrc: study.image,
+  stats: [],
+}));

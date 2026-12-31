@@ -23,7 +23,7 @@ export interface LibraryArticleItem {
 export const defaultCategories = [
   "ALL",
   "BLOGS",
-  "CASE STUDIES",
+  "USE CASES",
 ];
 
 export const defaultTopics = [
@@ -52,13 +52,13 @@ function mapPostToLibraryItem(
   };
 }
 
-// Map all 6 official blogs and 3 product case studies to library items
+// Map all 6 official blogs and 3 product use cases to library items
 export const blogLibraryArticles: LibraryArticleItem[] = allBlogs.map((b) =>
   mapPostToLibraryItem(b, "BLOGS", "READ FULL ARTICLE")
 );
 
 export const caseStudyLibraryArticles: LibraryArticleItem[] = allCaseStudies.map((cs) =>
-  mapPostToLibraryItem(cs, "CASE STUDY", "READ THE FULL CASE STUDY")
+  mapPostToLibraryItem(cs, "USE CASE", "READ THE FULL USE CASE")
 );
 
 export const defaultLibraryArticles: LibraryArticleItem[] = [
@@ -80,7 +80,7 @@ export default function InsightsLibrary({
   articles = defaultLibraryArticles,
   searchQuery,
   onSearchQueryChange,
-  searchPlaceholder = "Search articles, case studies...",
+  searchPlaceholder = "Search articles, use cases...",
   categories = defaultCategories,
   topics = defaultTopics,
   className = "",
@@ -107,7 +107,7 @@ export default function InsightsLibrary({
       const matchesCategory = (() => {
         if (selectedCategory === "ALL") return true;
         const cat = article.category.toUpperCase();
-        if (selectedCategory === "CASE STUDIES") return cat.includes("CASE");
+        if (selectedCategory === "USE CASES") return cat.includes("USE CASE");
         if (selectedCategory === "BLOGS") return cat.includes("BLOG");
         return cat === selectedCategory;
       })();
@@ -150,7 +150,7 @@ export default function InsightsLibrary({
             className="shrink-0 text-[#8B9DA6] mr-2.5 sm:mr-3"
           />
           <input
-            aria-label="Search articles and case studies"
+            aria-label="Search articles and use cases"
             onChange={(event) => handleSearchChange(event.target.value)}
             placeholder={searchPlaceholder}
             type="search"

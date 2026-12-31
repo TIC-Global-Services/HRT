@@ -31,15 +31,15 @@ export async function generateMetadata({
     title: solution.metadata.title,
     description: solution.metadata.description,
     openGraph: {
-      title: `${solution.metadata.title} | Claripa AI`,
+      title: `${solution.metadata.title} | Claripa`,
       description: solution.metadata.description,
       url: `https://claripa.ai/solution-details/${solution.slug}`,
-      siteName: "Claripa AI",
+      siteName: "Claripa",
       type: "website",
     },
     twitter: {
       card: "summary_large_image",
-      title: `${solution.metadata.title} | Claripa AI`,
+      title: `${solution.metadata.title} | Claripa`,
       description: solution.metadata.description,
     },
   };

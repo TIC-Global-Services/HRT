@@ -25,7 +25,7 @@ export const defaultArticles: ArticleItem[] = [...allCaseStudies, ...allBlogs]
     date: item.date,
     image: item.image,
     href: `/insight/${item.slug}`,
-    cta: item.category === "CASE STUDY" ? "READ THE FULL CASE STUDY" : "READ FULL ARTICLE",
+    cta: item.category === "USE CASE" ? "READ THE FULL USE CASE" : "READ FULL ARTICLE",
     isFeatured: item.isFeatured === true,
   }))
   .filter((item) => item.isFeatured);
@@ -172,7 +172,7 @@ export default function FeaturedInsights({
                 />
 
                 <span className="inline-flex items-center gap-2 text-white font-mono text-[11px] sm:text-xs tracking-wider uppercase font-medium group-hover:text-[#F8750C] transition-colors">
-                  {article.cta || "READ THE FULL CASE STUDY"}
+                  {article.cta || "READ THE FULL USE CASE"}
                   <span className="text-sm font-sans transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
                     →
                   </span>
@@ -257,7 +257,7 @@ export default function FeaturedInsights({
               />
 
               <span className="inline-flex items-center gap-2 text-white font-mono text-[11px] sm:text-xs tracking-wider uppercase font-medium group-hover:text-[#F8750C] transition-colors">
-                {article.cta || "READ THE FULL CASE STUDY"}
+                {article.cta || "READ THE FULL USE CASE"}
                 <span className="text-sm font-sans transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">
                   →
                 </span>

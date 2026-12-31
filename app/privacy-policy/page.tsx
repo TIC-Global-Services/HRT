@@ -3,9 +3,9 @@ import Link from "next/link";
 import BlurText from "@/components/ui/BlurText";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | Claripa AI",
+  title: "Privacy Policy | Claripa",
   description:
-    "Learn how Claripa AI collects, uses, and protects your information, and how we handle cookies and analytics.",
+    "Learn how Claripa collects, uses, and protects your information, and how we handle cookies and analytics.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -33,7 +33,7 @@ export default function PrivacyPolicyPage() {
           <section className="space-y-3">
             <h2 className="text-xl font-semibold text-[#002E40]">1. Introduction</h2>
             <p>
-              Claripa AI (&quot;Claripa&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) is committed to protecting your privacy. This Privacy Policy describes how we collect, use, and protect your personal information when you visit our website or interact with our workforce intelligence platform.
+              Claripa (&quot;Claripa&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) is committed to protecting your privacy. This Privacy Policy describes how we collect, use, and protect your personal information when you visit our website or interact with our workforce intelligence platform.
             </p>
           </section>
 

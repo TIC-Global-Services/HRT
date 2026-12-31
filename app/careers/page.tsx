@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import ApplicationForm from "@/components/careers/ApplicationForm";
 
 export const metadata: Metadata = {
-  title: "Join Our Talent Network | Claripa AI & HRT Consulting",
+  title: "Join Our Talent Network | Claripa & HRT Consulting",
   description:
     "Submit your profile and resume to the HRT Talent Network. Explore career opportunities with Claripa and HRT Consulting.",
 };

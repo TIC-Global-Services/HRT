@@ -167,7 +167,7 @@ const Navabar: React.FC = () => {
         <div className="max-w-7xl mx-auto">
           <AnnouncementBar
             badgeText="New"
-            text="Claripa AI: The future of people decisions is here"
+            text="Claripa: The future of people decisions is here"
             href="/platform"
           />
         </div>
