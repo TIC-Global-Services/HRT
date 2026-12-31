@@ -21,7 +21,7 @@ export default function PlatformPage() {
       {/* <Tools /> */}
       {/* <BetterPeople /> */}
       {/* <TrustedByTeams /> */}
-      <IntegrationsTrust />
+      {/* <IntegrationsTrust /> */}
       {/* <Insights /> */}
     </div>
   )

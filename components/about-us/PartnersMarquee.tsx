@@ -7,9 +7,9 @@ const partners = [
   { name: "Copper Chimney", src: "/about/partners/copper-chimney.png", w: 498, h: 264 },
   { name: "Adecco", src: "/about/partners/adecco.png", w: 465, h: 261 },
   { name: "HTPC", src: "/about/partners/htpc.png", w: 345, h: 345 },
-  { name: "Hansa Group", src: "/about/partners/hansa-group.png", w: 720, h: 186 },
+  // { name: "Hansa Group", src: "/about/partners/hansa-group.png", w: 720, h: 186 },
   { name: "Decor", src: "/about/partners/decor.png", w: 471, h: 324 },
-  { name: "Hallmark Services", src: "/about/partners/hallmark-services.png", w: 471, h: 363 },
+  // { name: "Hallmark Services", src: "/about/partners/hallmark-services.png", w: 471, h: 363 },
   { name: "L.I.F.E Group", src: "/about/partners/life-group.png", w: 624, h: 375 },
   { name: "Greaves Technologies", src: "/about/partners/greaves-technologies.png", w: 804, h: 327 },
   { name: "Panbulk", src: "/about/partners/panbulk.png", w: 603, h: 252 },
@@ -23,7 +23,7 @@ const partners = [
   { name: "K Hospitality", src: "/about/partners/k-hospitality.png", w: 681, h: 213 },
   { name: "SCOPE", src: "/about/partners/scope.png", w: 189, h: 243 },
   { name: "Cozentus", src: "/about/partners/cozentus.png", w: 636, h: 111 },
-  { name: "ANI Pharmaceuticals", src: "/about/partners/ani-pharmaceuticals.png", w: 375, h: 168 },
+  { name: "ANI Pharmaceuticals", src: "/about/partners/ANIP_BIG.png", w: 375, h: 168 },
   { name: "iValue", src: "/about/partners/ivalue.png", w: 510, h: 117 },
 ];
 
